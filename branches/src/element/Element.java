@@ -7,5 +7,12 @@ public class Element {
     private int posX;
     private int posY;
 
-    
+    public Element(String charactere, int posX, int posY){
+        this.charactere = charactere;
+        this.posX = posX;
+        this.posY = posY;
+
+        // Etat est initialisé à faux lors de la construction de la grille
+        this.etat = false;
+    }
 }
