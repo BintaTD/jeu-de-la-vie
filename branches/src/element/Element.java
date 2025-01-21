@@ -35,4 +35,13 @@ public class Element {
     public int getPosX(){
         return this.posX;
     }
+
+    /**
+     * guetteur de l'attribut posY
+     * 
+     * @return le numéro de la colonne de l'element
+     */
+    public int getPosY(){
+        return this.posY;
+    }
 }
