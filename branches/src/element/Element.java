@@ -17,7 +17,7 @@ public class Element {
     }
 
     /**
-     * getteur de l'attribut etat
+     * guetteur de l'attribut etat
      * true = vivant 
      * false = mort
      * 
@@ -25,5 +25,14 @@ public class Element {
      */
     public boolean getEtat(){
         return this.etat;
+    }
+
+    /**
+     * guetteur de l'attribut posX
+     * 
+     * @return le numéro de la ligne de l'element 
+     */
+    public int getPosX(){
+        return this.posX;
     }
 }
