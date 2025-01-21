@@ -15,4 +15,15 @@ public class Element {
         // Etat est initialisé à faux lors de la construction de la grille
         this.etat = false;
     }
+
+    /**
+     * getteur de l'attribut etat
+     * true = vivant 
+     * false = mort
+     * 
+     * @return l'etat de l'element
+     */
+    public boolean getEtat(){
+        return this.etat;
+    }
 }
