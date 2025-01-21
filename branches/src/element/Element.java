@@ -63,4 +63,21 @@ public class Element {
         return this.charactere;
     }
 
+    /**
+     * compare les deux element selon le type et position dans la grille
+     * 
+     * @return si l'element comparé est le même 
+     */
+    @Override
+    public boolean equals(Object obj){
+        if ( ! (obj instanceof Element)){ // ce n'est pas un Element
+            return false;
+        }
+        else if (obj.getClass() != this.getClass()){ // test si c'est de la même class 
+            return false;
+        }
+        return this.posX == obj.getPosX() && this.posY == obj.getPosY();
+    }
+
+
 }
