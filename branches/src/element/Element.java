@@ -80,6 +80,4 @@ public class Element {
         return this.posX == elt.posX && this.posY == elt.posY;
     }
 
-
-
 }
