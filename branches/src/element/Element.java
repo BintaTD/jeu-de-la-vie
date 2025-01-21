@@ -76,8 +76,10 @@ public class Element {
         else if (obj.getClass() != this.getClass()){ // test si c'est de la même class 
             return false;
         }
-        return this.posX == obj.getPosX() && this.posY == obj.getPosY();
+        Element elt = (Element) obj;
+        return this.posX == elt.posX && this.posY == elt.posY;
     }
+
 
 
 }
