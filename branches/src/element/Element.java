@@ -53,4 +53,14 @@ public class Element {
         this.etat = !etat;
     }
 
+    /**
+     * donne la chaine de charractere de element 
+     * 
+     * @return la chaine de l'element
+     */
+    @Override
+    public String toString(){
+        return this.charactere;
+    }
+
 }
