@@ -44,4 +44,13 @@ public class Element {
     public int getPosY(){
         return this.posY;
     }
+
+    /**
+     * modifie la valeur d'etat 
+     * passe de true à false et inversement
+     */
+    public void setEtat(){
+        this.etat = !etat;
+    }
+
 }
