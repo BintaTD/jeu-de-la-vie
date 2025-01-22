@@ -2,7 +2,7 @@ package element;
 
 public class Human extends Element{
 
-    public Human(int posX, int posY){
-        super("test", posX, posY);
+    public Human(int position){
+        super("test", position);
     }
 }
