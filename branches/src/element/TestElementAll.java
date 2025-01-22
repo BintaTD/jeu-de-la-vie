@@ -35,6 +35,16 @@ public class TestElementAll{
         }
     }
 
+    public void testEquals(){
+        System.out.println("Début test equals de Element");
+        int j = 0;
+        for (int i=0; i<50; i++){
+            Element test1 = new Element(null, i);
+            Element test2 = new Element(null, j);
+            assert test1.equals(test2) == true : "Erreur sur equals de Element";
+            j++;
+        }
+    }
 
 
     public static void main(String[] args){
@@ -46,5 +56,6 @@ public class TestElementAll{
         test.tesPosition();
         test.testSetEtat();
         test.toString();
+        test.testEquals();
     }
 }
