@@ -46,6 +46,17 @@ public class TestElementAll{
         }
     }
 
+    public void testHashCode(){
+        System.out.println("Début test hashCode de Element");
+        int j = 0;
+        for (int i=0; i<50; i++){
+            Element test1 = new Element(null, i);
+            Element test2 = new Element(null, j);
+            assert test1.hashCode() == test2.hashCode() : "Erreur sur hashCode de Element";
+            j++;
+        }
+    }
+
 
     public static void main(String[] args){
         //exécuter avec java -cp build/ -ea element.testElementAll 
@@ -57,5 +68,6 @@ public class TestElementAll{
         test.testSetEtat();
         test.toString();
         test.testEquals();
+        test.testHashCode();
     }
 }
