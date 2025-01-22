@@ -66,7 +66,7 @@ public class Element {
             return false;
         }
         Element elt = (Element) obj;
-        return this.posX == elt.posX && this.posY == elt.posY;
+        return this.position == elt.position;
     }
 
 }
