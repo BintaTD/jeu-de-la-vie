@@ -26,21 +26,12 @@ public class Element {
     }
 
     /**
-     * guetteur de l'attribut posX
+     * guetteur de l'attribut position
      * 
-     * @return le numéro de la ligne de l'element 
+     * @return la position de l'element dans la grille
      */
-    public int getPosX(){
-        return this.posX;
-    }
-
-    /**
-     * guetteur de l'attribut posY
-     * 
-     * @return le numéro de la colonne de l'element
-     */
-    public int getPosY(){
-        return this.posY;
+    public int getPosition(){
+        return this.position;
     }
 
     /**
