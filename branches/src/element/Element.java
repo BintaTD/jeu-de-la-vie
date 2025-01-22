@@ -4,13 +4,11 @@ public class Element {
 
     private String charactere;
     private boolean etat;
-    private int posX;
-    private int posY;
+    private int position;
 
-    public Element(String charactere, int posX, int posY){
+    public Element(String charactere, int position){
         this.charactere = charactere;
-        this.posX = posX;
-        this.posY = posY;
+        this.position = position;
 
         // Etat est initialisé à faux lors de la construction de la grille
         this.etat = false;
