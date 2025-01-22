@@ -22,5 +22,6 @@ public class TestElementAll{
         System.out.println("Début des tests");
         TestElementAll test = new TestElementAll();
         test.testGetEtat();
+        test.tesPosition();
     }
 }
