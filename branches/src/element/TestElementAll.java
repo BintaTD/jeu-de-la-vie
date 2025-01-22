@@ -27,6 +27,14 @@ public class TestElementAll{
         }
     }
 
+    public void testToString(){
+        System.out.println("Début test toString de Element");
+        for (int i=0; i<50; i++){
+            Element test = new Element(String.valueOf(i), 0);
+            assert String.valueOf(i).equals(test.toString()) : "Erreur sur toString de Element";
+        }
+    }
+
 
 
     public static void main(String[] args){
