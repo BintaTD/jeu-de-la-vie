@@ -16,6 +16,19 @@ public class TestElementAll{
         }
     }
 
+    public void testSetEtat(){
+        System.out.println("Début test setEtat de Element");
+        for (int i=0; i<50; i++){
+            boolean var = false;
+            Element test = new Element(null, 0);
+            assert var == test.getEtat() : "Erreur avant le setEtat de Element";
+            test.setEtat();
+            assert !var == test.getEtat() : "Erreur après le setEtat de Element";
+        }
+    }
+
+
+
     public static void main(String[] args){
         //exécuter avec java -cp build/ -ea element.testElementAll 
 
