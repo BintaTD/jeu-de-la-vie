@@ -69,4 +69,13 @@ public class Element {
         return this.position == elt.position;
     }
 
+    /**
+     * donne la valeur qui représente l'objet 
+     * 
+     * @return la position de l'element dans la grille
+     */
+    @Override
+    public int hashCode(){
+        return this.position;
+    }
 }
