@@ -36,5 +36,6 @@ public class TestElementAll{
         TestElementAll test = new TestElementAll();
         test.testGetEtat();
         test.tesPosition();
+        test.testSetEtat();
     }
 }
