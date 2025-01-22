@@ -45,5 +45,6 @@ public class TestElementAll{
         test.testGetEtat();
         test.tesPosition();
         test.testSetEtat();
+        test.toString();
     }
 }
