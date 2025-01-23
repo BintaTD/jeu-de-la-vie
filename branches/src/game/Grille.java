@@ -1,41 +1,38 @@
 package game;
-
+import element.Element;
 
 public class Grille{
 
+    //Nombre de ligne et de colonnes de la grille
     protected int nb_ligne;
-
     protected int nb_colonne;
-
+    //Tableau 2D représentant la grille
     protected Element[][]grille;
     
-	
+	//Cpnstructeur de la classe
 	public Grille(int nb_ligne,int nb_colonne) {
 
 		this.nb_ligne=nb_ligne;
         this.nb_colonne=nb_colonne;
-        this.grille=new Element [50][50];
+        this.grille=new Element [nb_ligne][nb_colonne];//Initialisation de la grille
         
 	}
 
-
-
-
-    public Element get_grille(){
-    
+    //Methode retournant toute la grille
+    public Element [][] getGrille(){
         return this.grille;  
     }
-
+    //Retourne le nombre de ligne de la grille
     public int getNbLigne(){
-    
         return this.nb_ligne;  
     }
 
+    //Retourne le nombre de colonne de la grille
     public int getNbColonne(){
-    
         return this.nb_colonne;  
     }
 
+    //Retourne les coordonnées (ligne,colonne) d'un index donné
     public int [] get_cordonnee(int nombre){
         int []res=new int [2];
         res[0]=nombre/nb_colonne; 
@@ -43,11 +40,10 @@ public class Grille{
         return res;
     }
 
+    //Calcule le nombre de voisins vivants autour d'une cellule
     public int nb_voisins(int ligne , int colonne){
-
         int nb=-1;
         for(int i=ligne-1; i<=ligne+1; i++){
-        
             for(int j=colonne-1; j<colonne+1; j++){
                     if(grille[i][j].getEtat()){
                         nb++;
@@ -57,8 +53,8 @@ public class Grille{
         return nb;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
     }
 
-    
-    public Element copy(){
+    //Retourne une copie de la grille
+    public Grille copy(){
         Grille copie=new Grille(this.nb_ligne, this.nb_colonne);
         for(int i=0; i<nb_ligne; i++){
             for(int j=0; j<nb_colonne; j++){
