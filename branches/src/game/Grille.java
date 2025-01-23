@@ -40,12 +40,6 @@ public class Grille{
         return res;
     }
 
-    //Ajoute un element a la grille a une position donnéé
-    public void setElement(int position, Element element){
-        int []res=getCoordonnee(position);
-        this.grille[res[0]][res[1]]=element;
-    }
-
     //Retourne l'element de la position donnée
     public Element getElement(int position){
         int []res=getCoordonnee(position);
