@@ -30,5 +30,13 @@ public class TestGrille{
         int voisin=grille.nbVoisins(2,2);
         assert voisin==3  : "Erreur dans nbVoisins";
     }
+
+    public void testCopy(){
+        Grille grille = new Grille(5,5);
+        Element element=new Element("Cellule1",6);
+        Grille copie=grille.copy();
+        assert copie.getElement(6)==element  : "Erreur dans copy";
+        assert copie!=grille : "Ereur dans copy";
+    }
     
 }
