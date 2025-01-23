@@ -9,5 +9,10 @@ public class TestGrille{
         assert grille.getElement()==null : "Erreur dans le constructeur : grille mal initialisée";
     }
 
+    public void testGetCoordonnee(){
+        Grille grille = new Grille(50,50);
+        int [] coord = grille.getCoordonnee(12);
+        assert coord[0]==0 && coord[1]==12 : "Erreur dans getCoordonnee";
+    }
     
 }
