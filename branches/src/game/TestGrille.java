@@ -22,7 +22,7 @@ public class TestGrille{
         assert grille.getElement(20)==element  : "Erreur dans getElement ou dans SetElement";
     }
 
-    public void testGetElement(){
+    public void testNbVoisins(){
         Grille grille = new Grille(5,5);
         Element element=new Element("Cellule1",6);
         Element element1=new Element("Cellule2",7);
@@ -37,6 +37,20 @@ public class TestGrille{
         Grille copie=grille.copy();
         assert copie.getElement(6)==element  : "Erreur dans copy";
         assert copie!=grille : "Ereur dans copy";
+    }
+
+    public static void main(String[] args){
+        
+
+        System.out.println("Début des tests Grille");
+        TestGrille test = new TestGrille();
+        test.testConstructor();
+        test.testGetCoordonnee();
+        test.testGetElement();
+        test.testNbVoisins();
+        test.testCopy();
+        System.out.println("All test ok");
+        
     }
     
 }
