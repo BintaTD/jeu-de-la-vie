@@ -14,5 +14,11 @@ public class TestGrille{
         int [] coord = grille.getCoordonnee(12);
         assert coord[0]==0 && coord[1]==12 : "Erreur dans getCoordonnee";
     }
+
+    /*public void testNbVoisins(){
+        Grille grille = new Grille(50,50);
+        int [] coord = grille.getCoordonnee(12);
+        assert coord[0]==0 && coord[1]==12 : "Erreur dans getCoordonnee";
+    }*/
     
 }

@@ -33,15 +33,20 @@ public class Grille{
     }
 
     //Retourne les coordonnées (ligne,colonne) d'un index donné
-    public int [] get_cordonnee(int nombre){
+    public int [] getCoordonnee(int nombre){
         int []res=new int [2];
         res[0]=nombre/nb_colonne; 
         res[1]=nombre%nb_colonne;
         return res;
     }
 
+    //Ajoute un element a la grille a une position donnéé
+    public void setElement(int position, Element element){
+        int []res=getCoordonnee(position);
+        this.grille[res[0]][res[1]]=element;
+    }
     //Calcule le nombre de voisins vivants autour d'une cellule
-    public int nb_voisins(int ligne , int colonne){
+    public int nbVoisins(int ligne , int colonne){
         int nb=-1;
         for(int i=ligne-1; i<=ligne+1; i++){
             for(int j=colonne-1; j<colonne+1; j++){
