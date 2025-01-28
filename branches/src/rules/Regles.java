@@ -31,7 +31,8 @@ public class Regles{
     }
 
     private boolean contient(int[] liste, int n)
-    {/*Fonction pour regarder si un  */
+    {/*Fonction pour regarder si un chiffre est dans la liste */
+        
         for(int i=0;i<liste.length;i++)
         {
             if (liste[i]==n)
@@ -45,15 +46,16 @@ public class Regles{
     public int evolution(int voisins)
     {
         if(contient(naissance,voisins))
-        {
+        {/*Si le nombre de voisins est propice a une naissance */
             return 1;
         }
 
         if(contient(mort,voisins))
-        {
+        {/*Si le nombre de voisins est propice a une mort */
             return 2;
         }
-
+        
+        /*Sinon rien */
         return 0;
     }
 }

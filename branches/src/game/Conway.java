@@ -1,7 +1,7 @@
 package game;
+import rules.Regles;
 
-
-public class Conway{
+public class Conway extends Grille{
 
 
     private Regles regles;
