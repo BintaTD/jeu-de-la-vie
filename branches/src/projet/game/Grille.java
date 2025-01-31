@@ -1,5 +1,5 @@
-package game;
-import element.Element;
+package projet.game;
+import projet.element.Element;
 
 public class Grille{
 

@@ -1,2 +1,2 @@
-Dossier branches/build :
-	Zone de compilation du code de src dans branches
+Dossier build de branches :
+	Zone de classe de branches
