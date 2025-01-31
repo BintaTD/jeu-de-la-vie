@@ -1,5 +1,5 @@
 package game;
-
+import element.Element;
 public class TestGrille{
     
     public void testConstructor(){
