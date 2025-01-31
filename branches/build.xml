@@ -25,19 +25,19 @@
 </target>
 
 <target name="run" description="execution" depends="compile">
-	<java classname="TestGrille" fork="true">
+	<java classname="game.TestGrille" fork="true">
 		<classpath refid="projet.classpath"/>
 	</java>
 </target>
 
 <target name="lance" description="execution" depends="compile">
-	<java classname="TestElement" fork="true">
+	<java classname="element.TestElementAll" fork="true">
 		<classpath refid="projet.classpath"/>
 	</java>
 </target>
 
 <target name="test" description="execution" depends="compile">
-	<java classname="TestConway" fork="true">
+	<java classname="game.TestConway" fork="true">
 		<classpath refid="projet.classpath"/>
 	</java>
 </target>

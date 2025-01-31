@@ -1,12 +1,8 @@
-<<<<<<< HEAD
-package game;
-import element.Element;
-=======
 package projet.game;
 
 import projet.element.Element;
 
->>>>>>> 6870eeb20516595425e8b1b37c832c259d7fb2e5
+
 public class TestGrille{
     
     public void testConstructor(){
