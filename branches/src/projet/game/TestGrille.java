@@ -1,4 +1,6 @@
-package game;
+package projet.game;
+
+import projet.element.Element;
 
 public class TestGrille{
     

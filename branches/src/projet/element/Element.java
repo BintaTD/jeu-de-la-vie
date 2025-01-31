@@ -1,4 +1,4 @@
-package element;
+package projet.element;
 
 public class Element {
 
