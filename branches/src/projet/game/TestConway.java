@@ -2,7 +2,10 @@
 package projet.game;
 
 import projet.rules.Regles;
+<<<<<<< HEAD
 import projet.element.Element;
+=======
+>>>>>>> cefc27b (patch problème de merge avec les package)
 
 public class TestConway {
 

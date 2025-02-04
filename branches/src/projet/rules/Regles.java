@@ -33,11 +33,15 @@ public class Regles{
         return this.mort;
     }
 
+<<<<<<< HEAD
 
     
 
     public boolean contient(int[] liste, int n)
 
+=======
+    public boolean contient(int[] liste, int n)
+>>>>>>> cefc27b (patch problème de merge avec les package)
     {/*Fonction pour regarder si un chiffre est dans la liste */
         
         for(int i=0;i<liste.length;i++)
