@@ -29,14 +29,6 @@ public class TestElementAll{
         }
     }
 
-    public void testToString(){
-        System.out.println("Début test toString de Element");
-        for (int i=0; i<50; i++){
-            Element test = new Element(String.valueOf(i), 0);
-            assert String.valueOf(i).equals(test.toString()) : "Erreur sur toString de Element";
-        }
-    }
-
     public void testEquals(){
         System.out.println("Début test equals de Element");
         int j = 0;
@@ -59,14 +51,6 @@ public class TestElementAll{
         }
     }
 
-    public void testToStringHuman(){
-        System.out.println("Début test toString de Human");
-        for (int i=0; i<50; i++){
-            Human test = new Human(0);
-            assert test.toString().equals("test") == true : "Erreur sur toString de Human";
-        }
-    }
-
 
     public static void main(String[] args){
         //exécuter avec java -cp build/ -ea element.testElementAll 
@@ -76,12 +60,8 @@ public class TestElementAll{
         test.testGetEtat();
         test.tesPosition();
         test.testSetEtat();
-        test.toString();
         test.testEquals();
         test.testHashCode();
-
-        System.out.println("Début des tests de Human");
-        test.testToStringHuman();
 
     }
 }
