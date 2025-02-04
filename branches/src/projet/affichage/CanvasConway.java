@@ -1,6 +1,9 @@
 package projet.affichage;
 
-public class CanvasConway {
+import java.awt.*;
+
+public class CanvasConway extends Canvas{
 
     
+
 }
