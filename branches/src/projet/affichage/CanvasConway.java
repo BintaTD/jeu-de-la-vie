@@ -19,4 +19,11 @@ public class CanvasConway extends Canvas{
         this.marge = marge;
     }
 
+    public CanvasConway(Conway jeu){
+        super();
+        this.jeu = jeu;
+        this.couleurFond = Color.WHITE;
+        this.tailleCase = 40;
+        this.marge = 0;
+    }
 }
