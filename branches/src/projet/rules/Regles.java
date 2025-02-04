@@ -1,4 +1,4 @@
-package rules;
+package projet.rules;
 
 
 public class Regles{
@@ -33,11 +33,11 @@ public class Regles{
         return this.mort;
     }
 
-<<<<<<< HEAD
+
+    
+
     public boolean contient(int[] liste, int n)
-=======
-    private boolean contient(int[] liste, int n)
->>>>>>> 5c3cb60182006fe69b2c151c65014c0f9c38a598
+
     {/*Fonction pour regarder si un chiffre est dans la liste */
         
         for(int i=0;i<liste.length;i++)

@@ -1,7 +1,7 @@
 
-package game;
+package projet.game;
 
-import rules.Regles;
+import projet.rules.Regles;
 
 public class TestConway {
 

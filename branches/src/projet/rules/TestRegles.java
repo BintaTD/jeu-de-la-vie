@@ -1,4 +1,4 @@
-package rules;
+package projet.rules;
 
 import java.util.*;
 
