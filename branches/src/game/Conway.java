@@ -1,7 +1,10 @@
 package game;
 import rules.Regles;
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 5c3cb60182006fe69b2c151c65014c0f9c38a598
 public class Conway extends Grille{
 
 
