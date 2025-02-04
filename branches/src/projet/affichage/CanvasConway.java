@@ -35,4 +35,13 @@ public class CanvasConway extends Canvas{
     public int longeurCanvas(){
         return 2*this.marge + this.jeu.getNbLigne() * this.tailleCase;
     }
+
+    /**
+     * calcul la largeur du canvas selon la marge et la taille des cases
+     * 
+     * @return la largeur du canvas 
+     */
+    public int largeurCanvas(){
+        return 2*this.marge + this.jeu.getNbColonne() * this.tailleCase;
+    }
 }
