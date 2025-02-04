@@ -1,7 +1,8 @@
 package game;
+import rules.Regles;
 
 
-public class Conway{
+public class Conway extends Grille{
 
 
     private Regles regles;
@@ -9,8 +10,9 @@ public class Conway{
 
 
 
-    public Conway (Regles regles, int nb_vivants )
+    public Conway (Regles regles, int nb_vivants , int nb_ligne,int nb_colonne )
     {/*Accesseurs */
+        super(nb_ligne,nb_colonne);
         this.regles=regles;
         this.nb_vivants=nb_vivants;
     }
@@ -22,31 +24,38 @@ public class Conway{
         return this.nb_vivants;
     }
 
+    
 
 
-    public void Coup(Grille grille)
+    public void Coup()
     {/*Fait evoluer la gille à son prochait etat */
 
-        Grille copie_grille=grille.copy();
+        Grille copieGrille=copy();
 
-        for(int i=0;i<(grille.this.nb_ligne*grille.this.nb_colonne);i++)
-        {
-            /*On calcule le Nombre de voisins de la case */
-            int voisins=grille.nb_voisins(i);
+        int c=0;
 
-            /*Et on en deduit son futur état */
-            int futur_etat=regles.evolution(voisins);
+        for (int i = 0; i < nb_ligne; i++) {
+            for (int j = 0; j < nb_colonne; j++) {
+                int nb_voisins=nbVoisins(i,j);
+                int futurEtat=this.regles.evolution(nb_voisins);
 
+                boolean etatActuel =getElement(c).getEtat();
 
+                if (futurEtat == 1 && !etatActuel ){
+                    System.out.println("naissance de la case " + (c) +" qui a "+ nb_voisins+ " voisins");
+                    copieGrille.switchElement(c);
+                }
 
-            if(futur_etat > 0)
-            {/*De toute façon il n'y a que deux etat donc le fait que la case doit mourrir ou naitre n'a pas d'importance */
-                copie_grille.getcase(i).setEtat();
+                if (futurEtat == 2 && etatActuel ){
+                    System.out.println("mort de la case " + (c)+" qui a "+ nb_voisins+ " voisins");
+                    copieGrille.switchElement(c);
+                }
+
+                c++;
             }
-
         }
 
-        grille = copie_grille;
+        this.grille=copieGrille.getGrille();
 
     }
 }
