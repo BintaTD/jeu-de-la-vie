@@ -25,6 +25,8 @@ public class CanvasConway extends Canvas{
         this.couleurFond = Color.WHITE;
         this.tailleCase = 40;
         this.marge = 0;
+
+        setSize(new Dimension(this.largeurCanvas(), this.longeurCanvas()));
     }
 
     /**
@@ -44,4 +46,8 @@ public class CanvasConway extends Canvas{
     public int largeurCanvas(){
         return 2*this.marge + this.jeu.getNbColonne() * this.tailleCase;
     }
+
+
+
+
 }
