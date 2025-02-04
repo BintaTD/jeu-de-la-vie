@@ -34,29 +34,9 @@ public class Grille{
         }
     }
 
-    public void remplirGrille() {
-        for (int i = 0; i < nb_ligne; i++) {
-            for (int j = 0; j < nb_colonne; j++) {
-                grille[i][j]=new Element("H", i+j);
-                if (grille[i][j].getEtat()==false){
-                    grille[i][j].setEtat();
-                }
-            }
-            
-        }
-    }
+    
 
-    public void viderGrille() {
-        for (int i = 0; i < nb_ligne; i++) {
-            for (int j = 0; j < nb_colonne; j++) {
-                grille[i][j]=new Element("H", i+j);
-                if (grille[i][j].getEtat()==true){
-                    grille[i][j].setEtat();
-                }
-            }
-            
-        }
-    }
+    
 
 
     //Methode retournant toute la grille

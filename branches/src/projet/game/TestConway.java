@@ -2,6 +2,7 @@
 package projet.game;
 
 import projet.rules.Regles;
+import projet.element.Element;
 
 public class TestConway {
 
@@ -9,9 +10,58 @@ public class TestConway {
     int [] vivant={4,5,6};
     int [] mort={0,1,7,8};
     Regles r = new Regles(naissance,vivant,mort);
-    Grille g = new Grille(10, 10);
+    
     Conway test = new Conway(r, 0, 10, 10);
 
+
+    public void testNaissance(){
+
+        System.out.println("Début test Naissance");
+
+        test.viderGrille();
+
+        test.afficherGrille();
+        test.naissance(1, 1);
+        test.naissance(8, 1);
+        test.naissance(1, 8);
+        test.naissance(8, 8);
+        System.out.println("=============================");
+
+        test.afficherGrille();
+
+        assert test.grille[1][1].getEtat()==true : "Erreur Naissance test 1";
+        assert test.grille[8][1].getEtat()==true : "Erreur Naissance test 2";
+        assert test.grille[1][8].getEtat()==true : "Erreur Naissance test 3";
+        assert test.grille[8][8].getEtat()==true : "Erreur Naissance test 4";
+
+        System.out.println("test Naissance carré");
+        System.out.println("=============================");
+        System.out.println("=============================");
+    }
+
+    public void testNaissanceAlea(){
+
+        System.out.println("Début test NaissanceAlea");
+
+        test.viderGrille();
+
+        test.naissanceAleatoire(5);
+
+        assert test.getNbVivant()==5:"Erreur NaissanceAlea test 1";
+
+        test.naissanceAleatoire(5);
+
+        assert test.getNbVivant()==10:"Erreur NaissanceAlea test 2";
+
+        test.naissanceAleatoire(50);
+
+        assert test.getNbVivant()==60:"Erreur NaissanceAlea test 3";
+
+        System.out.println("=============================");
+
+        test.afficherGrille();
+        System.out.println("test NaissanceAlea carré");
+    }
 
 
     public void testCoup(){
@@ -43,6 +93,8 @@ public class TestConway {
     public static void main(String[] args) {
 
         TestConway a =new TestConway();
+        a.testNaissance();
+        a.testNaissanceAlea();
         a.testCoup();
     }
     

@@ -1,4 +1,9 @@
 package projet.game;
+import projet.element.Element;
+import projet.element.Human;
+
+import java.util.Random;
+
 import projet.rules.Regles;
 
 public class Conway extends Grille{
@@ -18,23 +23,87 @@ public class Conway extends Grille{
 
 
 
-    public int GetNbVivant()
+    public int getNbVivant()
     {/*Retourne le nombre de Cases vivantes */
         return this.nb_vivants;
     }
 
-    
+    /*Remplir une grille avec des huimais*/
+    public void remplirGrille() {
+        for (int i = 0; i < this.nb_ligne; i++) {
+            for (int j = 0; j < this.nb_colonne; j++) {
+                this.grille[i][j]=new Human(i+j);
+                if (this.grille[i][j].getEtat()==false){
+                    this.grille[i][j].setEtat();
+                }
+            }
+            
+        }
+        this.nb_vivants=this.nb_colonne*this.nb_ligne;
+    }
+
+
+    public void viderGrille() {
+        for (int i = 0; i < this.nb_ligne; i++) {
+            for (int j = 0; j < this.nb_colonne; j++) {
+                this.grille[i][j]=new Human(i+j);
+                if (this.grille[i][j].getEtat()==true){
+                    this.grille[i][j].setEtat();
+                }
+            }
+            
+        }
+        this.nb_vivants=0;
+    }
+
+    public void naissance(int i,int j){
+        
+        
+
+        if (this.grille[i][j].getEtat()==false){
+            this.grille[i][j].setEtat();
+        }
+
+        this.nb_vivants+=1;
+
+    }
+
+    public void naissanceAleatoire(int n){
+
+        int i=0;
+        Random rand = new Random();
+
+
+        while (i<n) {
+            int case_aleatoire= rand.nextInt(this.nb_colonne*this.nb_ligne);
+            int[] coor=getCoordonnee(case_aleatoire);
+            int l= coor[0];
+            int c=coor[1];
+            
+            while (this.grille[l][c].getEtat()) {
+                case_aleatoire= rand.nextInt(this.nb_colonne*this.nb_ligne);
+
+                coor=getCoordonnee(case_aleatoire);
+                l=coor[0];
+                c=coor[1];
+            }
+
+            naissance(l, c);
+            i++;
+        }
+
+    }
 
 
     public void Coup()
     {/*Fait evoluer la gille à son prochait etat */
 
-        Grille copieGrille=copy();
+        Grille copieGrille=this.copy();
 
         int c=0;
 
-        for (int i = 0; i < nb_ligne; i++) {
-            for (int j = 0; j < nb_colonne; j++) {
+        for (int i = 0; i < this.nb_ligne; i++) {
+            for (int j = 0; j < this.nb_colonne; j++) {
                 int nb_voisins=nbVoisins(i,j);
                 int futurEtat=this.regles.evolution(nb_voisins);
 
@@ -43,11 +112,14 @@ public class Conway extends Grille{
                 if (futurEtat == 1 && !etatActuel ){
                     System.out.println("naissance de la case " + (c) +" qui a "+ nb_voisins+ " voisins");
                     copieGrille.switchElement(c);
+                    this.nb_vivants+=1;
+                    
                 }
 
                 if (futurEtat == 2 && etatActuel ){
                     System.out.println("mort de la case " + (c)+" qui a "+ nb_voisins+ " voisins");
                     copieGrille.switchElement(c);
+                    this.nb_vivants-=1;
                 }
 
                 c++;
