@@ -37,6 +37,15 @@ public class Element {
     }
 
     /**
+     * geutteur de l'attribut couleur
+     * 
+     * @return
+     */
+    public Color getCouleur(){
+        return this.couleur;
+    }
+
+    /**
      * modifie la valeur d'etat 
      * passe de true à false et inversement
      */
