@@ -18,6 +18,12 @@ public class TestGrille{
         assert coord[0]==1 && coord[1]==2 : "Erreur dans getCoordonnee";
     }
 
+    public void testGetNombre(){
+        Grille grille = new Grille(10,10);
+        int coord = grille.getnombre(1,2);
+        assert coord==12 : "Erreur dans getCoordonnee";
+    }
+
     public void testGetElement(){
         Grille grille = new Grille(10,10);
         Element element=new Element("Cellule",20);
@@ -49,6 +55,7 @@ public class TestGrille{
         TestGrille test = new TestGrille();
         test.testConstructor();
         test.testGetCoordonnee();
+        test.testGetNombre();
         test.testGetElement();
         test.testNbVoisins();
         test.testCopy();

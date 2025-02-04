@@ -60,7 +60,11 @@ public class Grille{
         res[1]=nombre%nb_colonne;
         return res;
     }
-
+    //retourne les nombres a partir des coordonnées données
+    public int getnombre(int ligne, int colonne){
+        int nombre=ligne*nb_colonne+colonne;
+        return nombre;
+    }
     //Retourne l'element de la position donnée
     public Element getElement(int position){
         int []res=getCoordonnee(position);
