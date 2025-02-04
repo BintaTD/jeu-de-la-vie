@@ -1,17 +1,19 @@
 package projet.element;
 
+import java.awt.Color;
+
 public class TestElementAll{
 
     public void testGetEtat(){
         System.out.println("Début test getEtat de Element");
-        Element test = new Element("test", 0);
+        Element test = new Element(Color.BLUE, 0);
         assert test.getEtat() == false : "Erreur dans getEtat : mauvaise initialisation";
     }
 
     public void tesPosition(){
         System.out.println("Début test getPosition de Element");
         for (int i=0; i < 50; i++){
-            Element test = new Element ("test", i);
+            Element test = new Element (Color.BLUE, i);
             assert test.getPosition() == i : "Erreur sur getPosition";
         }
     }
