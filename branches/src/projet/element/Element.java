@@ -45,16 +45,6 @@ public class Element {
     }
 
     /**
-     * donne la chaine de charractere de element 
-     * 
-     * @return la chaine de l'element
-     */
-    @Override
-    public String toString(){
-        return this.charactere;
-    }
-
-    /**
      * compare les deux element selon le type et position dans la grille
      * 
      * @return si l'element comparé est le même 
