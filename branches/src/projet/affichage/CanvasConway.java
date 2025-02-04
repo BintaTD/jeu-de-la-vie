@@ -11,8 +11,12 @@ public class CanvasConway extends Canvas{
     private int tailleCase;
     private int marge;
 
-    public CanvasConway(){
+    public CanvasConway(Conway jeu, Color fond, int tailleCase, int marge){
         super();
+        this.jeu = jeu;
+        this.couleurFond = fond;
+        this.tailleCase = tailleCase;
+        this.marge = marge;
     }
 
 }
