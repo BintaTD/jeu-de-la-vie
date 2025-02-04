@@ -1,5 +1,5 @@
-package projet.game;
-import projet.element.Element;
+package game;
+import element.Element;
 
 public class Grille{
 
@@ -17,6 +17,47 @@ public class Grille{
         this.grille=new Element [nb_ligne][nb_colonne];//Initialisation de la grille
         
 	}
+
+    public void afficherGrille() {
+        for (int i = 0; i < nb_ligne; i++) {
+            for (int j = 0; j < nb_colonne; j++) {
+
+                if (grille[i][j].getEtat()==false){
+                    System.out.print("0 ");
+                }
+                else{
+                    System.out.print("H ");
+                }
+                    
+            }
+            System.out.println();
+        }
+    }
+
+    public void remplirGrille() {
+        for (int i = 0; i < nb_ligne; i++) {
+            for (int j = 0; j < nb_colonne; j++) {
+                grille[i][j]=new Element("H", i+j);
+                if (grille[i][j].getEtat()==false){
+                    grille[i][j].setEtat();
+                }
+            }
+            
+        }
+    }
+
+    public void viderGrille() {
+        for (int i = 0; i < nb_ligne; i++) {
+            for (int j = 0; j < nb_colonne; j++) {
+                grille[i][j]=new Element("H", i+j);
+                if (grille[i][j].getEtat()==true){
+                    grille[i][j].setEtat();
+                }
+            }
+            
+        }
+    }
+
 
     //Methode retournant toute la grille
     public Element [][] getGrille(){
@@ -46,17 +87,24 @@ public class Grille{
         return this.grille[res[0]][res[1]];
     }
 
+    public void switchElement(int position){
+        getElement(position).setEtat();
+    }
+
     //Calcule le nombre de voisins vivants autour d'une cellule
-    public int nbVoisins(int ligne , int colonne){
-        int nb=-1;
-        for(int i=ligne-1; i<=ligne+1; i++){
-            for(int j=colonne-1; j<colonne+1; j++){
-                    if(grille[i][j].getEtat()){
+    public int nbVoisins(int ligne, int colonne) {
+        int nb = 0; // Initialisation correcte
+        for (int i = ligne - 1; i <= ligne + 1; i++) {
+            for (int j = colonne - 1; j <= colonne + 1; j++) {
+                // Vérifier que i et j sont bien dans les bornes de la grille
+                if (i >= 0 && i < this.nb_ligne && j >= 0 && j < this.nb_colonne) {
+                    if (grille[i][j] != null && grille[i][j].getEtat()) {
                         nb++;
                     }
+                }
             }
         }
-        return nb;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+        return nb;
     }
 
     //Retourne une copie de la grille
