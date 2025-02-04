@@ -26,4 +26,13 @@ public class CanvasConway extends Canvas{
         this.tailleCase = 40;
         this.marge = 0;
     }
+
+    /**
+     * calcul la longueur du canvas selon la marge et la taille des cases
+     * 
+     * @return la longueur du canvas 
+     */
+    public int longeurCanvas(){
+        return 2*this.marge + this.jeu.getNbLigne() * this.tailleCase;
+    }
 }
