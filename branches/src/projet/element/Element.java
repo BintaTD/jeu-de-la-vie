@@ -1,13 +1,15 @@
 package projet.element;
 
+import java.awt.Color;
+
 public class Element {
 
-    private String charactere;
+    private Color couleur;
     private boolean etat;
     private int position;
 
-    public Element(String charactere, int position){
-        this.charactere = charactere;
+    public Element(Color couleur, int position){
+        this.couleur = couleur;
         this.position = position;
 
         // Etat est initialisé à faux lors de la construction de la grille
