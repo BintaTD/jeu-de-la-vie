@@ -3,6 +3,8 @@ package projet.affichage;
 import java.awt.*;
 
 import projet.game.Conway;
+import projet.game.Grille;
+import projet.element.Element;
 
 public class CanvasConway extends Canvas{
 
@@ -47,7 +49,38 @@ public class CanvasConway extends Canvas{
         return 2*this.marge + this.jeu.getNbColonne() * this.tailleCase;
     }
 
+    /**
+     * fonction qui dessine le canvas avec tout les élements
+     * 
+     * @param g un element graphics
+     */
+    public void paint(Graphics g){
+        int x = this.marge;
+        int y = this.marge;
 
+        for (int i=0; i < this.jeu.getNbLigne(); i++){
+            for (int j=0; j< this.jeu.getNbColonne(); j++){
+                //récupérartion de l'element
+                Element elt = this.jeu.getElement(this.jeu.getnombre(i, j));
+                //On regarde si l'element est vivant
+                if(elt.getEtat()){
+                    // Element est vivant => affichage de sa couleur 
+                    g.setColor(elt.getCouleur());
+                    g.fillRect(x, y, this.tailleCase, this.tailleCase);
+                }
+                else{
+                    // Element non vivant => couleur de fond 
+                    g.setColor(this.couleurFond);
+                    g.fillRect(x, y, this.tailleCase, this.tailleCase);
+                }
+                // avancement du x pour tracer le prochain
+                x = x + this.tailleCase;
+            }
+            // remise à marge de x et saut de ligne pour y
+            x = this.marge;
+            y = y + this.tailleCase;
+        }
+    }
 
 
 }
