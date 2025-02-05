@@ -1,4 +1,6 @@
 package projet.game;
+import java.awt.Color;
+
 import projet.element.Element;
 
 public class Grille{
