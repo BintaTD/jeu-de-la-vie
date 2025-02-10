@@ -54,7 +54,10 @@ public class CanvasConway extends Canvas{
      * 
      * @param g un element graphics
      */
+    @Override
     public void paint(Graphics g){
+        super.paint(g);
+
         int x = this.marge;
         int y = this.marge;
 
