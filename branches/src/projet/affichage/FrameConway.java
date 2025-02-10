@@ -18,5 +18,15 @@ public class FrameConway extends JFrame{
         this.canvas = canvas;
     }
 
+    public void init(){
+        this.setSize(this.canvas.longeurCanvas() + FrameConway.MARGE, this.canvas.largeurCanvas() + FrameConway.MARGE);
+        this.add(this.canvas);
+
+        this.pack();
+        this.setVisible(true);
+
+        // Pour fermer la page 
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    }
 
 }
