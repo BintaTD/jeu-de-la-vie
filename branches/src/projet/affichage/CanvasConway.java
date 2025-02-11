@@ -62,7 +62,7 @@ public class CanvasConway extends Canvas{
         for (int i=0; i < this.jeu.getNbLigne(); i++){
             for (int j=0; j< this.jeu.getNbColonne(); j++){
                 //récupérartion de l'element
-                Element elt = this.jeu.getElement(this.jeu.getnombre(i, j));
+                Element elt = this.jeu.getElement(this.jeu.getNombre(i, j));
                 //On regarde si l'element est vivant
                 if(elt.getEtat()){
                     // Element est vivant => affichage de sa couleur 

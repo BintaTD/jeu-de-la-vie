@@ -34,8 +34,12 @@ public class Regles{
     }
 
 
+    
 
-    public boolean contient(int[] liste, int n){
+    public boolean contient(int[] liste, int n)
+
+    {/*Fonction pour regarder si un chiffre est dans la liste */
+        
         for(int i=0;i<liste.length;i++)
         {
             if (liste[i]==n)
