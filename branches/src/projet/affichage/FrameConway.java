@@ -13,12 +13,15 @@ public class FrameConway extends JFrame{
 
     public FrameConway(CanvasConway canvas){
         super(FrameConway.NAME);
+
+        // Dimentionnage de la Frame en fonction du canvas
         this.setSize(canvas.longeurCanvas() + FrameConway.MARGE, canvas.largeurCanvas() + FrameConway.MARGE);
 
         Container cp = this.getContentPane();
         cp.setLayout(new BorderLayout());
         cp.add(canvas, BorderLayout.CENTER);
 
+        // Pour ajouter les éléments et rendre la frame visible
         this.pack();
         this.setVisible(true);
 
