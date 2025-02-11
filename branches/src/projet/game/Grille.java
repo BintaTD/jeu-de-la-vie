@@ -11,7 +11,7 @@ public class Grille{
     //Tableau 2D représentant la grille
     protected Element[][]grille;
     
-	//Cpnstructeur de la classe
+	//Constructeur de la classe
 	public Grille(int nb_ligne,int nb_colonne) {
 
 		this.nb_ligne=nb_ligne;
@@ -75,7 +75,7 @@ public class Grille{
     }
     //retourne les nombres a partir des coordonnées données
     public int getNombre(int ligne, int colonne){
-        int nombre=ligne*nb_colonne+colonne;
+        int nombre=ligne*this.nb_colonne+colonne;
         return nombre;
     }
     //Retourne l'element de la position donnée
@@ -110,7 +110,7 @@ public class Grille{
         for(int i=0; i<nb_ligne; i++){
             for(int j=0; j<nb_colonne; j++){
                 
-                int pos=getnombre(i, j);
+                int pos=getNombre(i, j);
 
                 copie.grille[i][j]=new Human(pos);
 

@@ -95,7 +95,7 @@ public class Conway extends Grille{
     }
 
 
-    public void coup()
+    public void Coup()
     {/*Fait evoluer la gille à son prochait etat */
 
         Grille copieGrille=this.copy();
