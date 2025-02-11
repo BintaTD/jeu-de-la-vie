@@ -2,7 +2,7 @@ package projet.game;
 import java.awt.Color;
 
 import projet.element.Element;
-
+import projet.element.Human;
 public class Grille{
 
     //Nombre de ligne et de colonnes de la grille
@@ -74,7 +74,7 @@ public class Grille{
         return res;
     }
     //retourne les nombres a partir des coordonnées données
-    public int getnombre(int ligne, int colonne){
+    public int getNombre(int ligne, int colonne){
         int nombre=ligne*nb_colonne+colonne;
         return nombre;
     }
@@ -109,7 +109,14 @@ public class Grille{
         Grille copie=new Grille(this.nb_ligne, this.nb_colonne);
         for(int i=0; i<nb_ligne; i++){
             for(int j=0; j<nb_colonne; j++){
-                copie.grille[i][j]=this.grille[i][j];
+                
+                int pos=getnombre(i, j);
+
+                copie.grille[i][j]=new Human(pos);
+
+                if (getElement(pos).getEtat()) {
+                    copie.grille[i][j].setEtat();
+                }
             }
         }
         return copie;
