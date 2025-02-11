@@ -1,11 +1,13 @@
 package projet.affichage;
 
-import java.util.EventListener;
 import javax.swing.JButton;
+
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 import projet.game.Conway;
 
-public class ButtonCoupConway extends JButton implements EventListener {
+public class ButtonCoupConway extends JButton implements ActionListener {
     
     private Conway jeu;
     private CanvasConway canvas;
@@ -17,5 +19,9 @@ public class ButtonCoupConway extends JButton implements EventListener {
         this.canvas = canvas;
     }
 
-
+    @Override
+    public void actionPerformed(ActionEvent e){
+        this.jeu.Coup();
+        this.canvas.repaint();
+    }
 }
