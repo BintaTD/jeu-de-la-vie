@@ -38,9 +38,7 @@ public class Grille{
 
     
 
-<<<<<<< HEAD
-    
-=======
+
     public void viderGrille() {
         for (int i = 0; i < nb_ligne; i++) {
             for (int j = 0; j < nb_colonne; j++) {
@@ -52,7 +50,6 @@ public class Grille{
             
         }
     }
->>>>>>> be1175b (Modif de la création d'Element dans viderGrille de Grille)
 
 
     //Methode retournant toute la grille
