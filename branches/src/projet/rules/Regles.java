@@ -3,6 +3,9 @@ package projet.rules;
 
 public class Regles{
 
+    private static int[] NAISSANCE = {3};
+    private static int[] VIVANT = {1,4,5,6,7,8};
+    private static int[] MORT = {2,3};
 
     private int[] naissance;
     private int[] vivant;
@@ -15,7 +18,9 @@ public class Regles{
         this.mort = mort;
     }
 
-    
+    public Regles(){
+        this(Regles.NAISSANCE, Regles.VIVANT, Regles.MORT);
+    }
 
 
     public int[] GetNaissance()
