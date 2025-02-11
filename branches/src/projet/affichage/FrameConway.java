@@ -11,14 +11,11 @@ public class FrameConway extends JFrame{
     private static String NAME = "Jeu de la vie";
     private static int MARGE = 30;
 
-    private CanvasConway canvas;
-
     public FrameConway(CanvasConway canvas){
         super(FrameConway.NAME);
-        this.canvas = canvas;
 
-        this.setSize(this.canvas.longeurCanvas() + FrameConway.MARGE, this.canvas.largeurCanvas() + FrameConway.MARGE);
-        this.add(this.canvas);
+        this.setSize(canvas.longeurCanvas() + FrameConway.MARGE, canvas.largeurCanvas() + FrameConway.MARGE);
+        this.add(canvas);
 
         this.pack();
         this.setVisible(true);
