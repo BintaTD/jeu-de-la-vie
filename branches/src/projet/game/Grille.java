@@ -110,7 +110,7 @@ public class Grille{
         for(int i=0; i<nb_ligne; i++){
             for(int j=0; j<nb_colonne; j++){
                 
-                int pos=getnombre(i, j);
+                int pos=getNombre(i, j);
 
                 copie.grille[i][j]=new Human(pos);
 

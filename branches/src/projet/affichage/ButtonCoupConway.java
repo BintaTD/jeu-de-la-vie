@@ -23,7 +23,7 @@ public class ButtonCoupConway extends JButton implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e){
-        this.jeu.Coup();
+        this.jeu.coup();
         this.canvas.repaint();
     }
 }
