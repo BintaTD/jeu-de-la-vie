@@ -11,15 +11,10 @@ public class ButtonCoupConway extends JButton implements EventListener {
     private CanvasConway canvas;
 
     public ButtonCoupConway(Conway jeu, CanvasConway canvas){
+        super("Coup");
+        
         this.jeu = jeu;
         this.canvas = canvas;
-
-        
-
-
-
-
-
     }
 
 
