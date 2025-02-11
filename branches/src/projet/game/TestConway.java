@@ -2,6 +2,8 @@
 package projet.game;
 
 import projet.rules.Regles;
+import projet.element.Element;
+
 
 import projet.element.Element;
 
@@ -77,7 +79,7 @@ public class TestConway {
 
         test.viderGrille();
         
-        for(int i=0; i < 5; i++){
+        for(int i=0; i < 30; i++){
             int l= (int)(Math.random() * 100);
             test.switchElement(l);
         }
