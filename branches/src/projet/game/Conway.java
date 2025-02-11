@@ -1,5 +1,4 @@
 package projet.game;
-<<<<<<< HEAD
 import projet.element.Element;
 import projet.element.Human;
 
@@ -7,10 +6,6 @@ import java.util.Random;
 
 import projet.rules.Regles;
 
-=======
-import projet.rules.Regles;
-
->>>>>>> cefc27b (patch problème de merge avec les package)
 public class Conway extends Grille{
 
 
