@@ -17,6 +17,8 @@ public class ButtonCoupConway extends JButton implements ActionListener {
         
         this.jeu = jeu;
         this.canvas = canvas;
+
+        this.addActionListener(this);
     }
 
     @Override
