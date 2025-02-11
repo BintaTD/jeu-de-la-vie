@@ -54,6 +54,8 @@ public class CanvasConway extends Canvas{
     public void paint(Graphics g){
         super.paint(g);
 
+        g.setColor(this.couleurFond);
+
         int x = this.marge;
         int y = this.marge;
 

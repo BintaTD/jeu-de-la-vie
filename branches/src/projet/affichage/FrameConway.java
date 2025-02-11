@@ -31,8 +31,10 @@ public class FrameConway extends JFrame{
         Conway jeu = new Conway(new Regles(r1, r2, r3), 2, 10, 10);
         jeu.remplirGrille();
         jeu.getGrille()[0][0].setEtat();
-        //CanvasConway canvas = new CanvasConway(jeu, Color.BLACK, 20, 50);
-        CanvasConway canvas = new CanvasConway(jeu);
+        jeu.getGrille()[5][5].setEtat();
+        CanvasConway canvas = new CanvasConway(jeu, Color.WHITE, 20, 10);
+        jeu.afficherGrille();
+        //CanvasConway canvas = new CanvasConway(jeu);
 
         FrameConway frame = new FrameConway(canvas);
 
