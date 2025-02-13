@@ -30,6 +30,8 @@ public class FrameConway extends JFrame{
 
         // Dimentionnage de la Frame en fonction du canvas
         this.setMinimumSize(new Dimension(this.longueur, this.largeur));
+
+        // Pour que la Frame ne soit pas plus grande que l'écran 
         Dimension tailleEcran = java.awt.Toolkit.getDefaultToolkit().getScreenSize(); 
         this.setMaximumSize(new Dimension((int) tailleEcran.getHeight(), (int) tailleEcran.getWidth()));
 
@@ -39,17 +41,6 @@ public class FrameConway extends JFrame{
 
         // ajout du canvas 
         cp.add(canvas, BorderLayout.CENTER);
-
-        //Pour gérer le reste de l'interface
-        JPanel block = new JPanel();
-        block.setLayout(new BorderLayout());
-        block.setSize(new Dimension(100, this.largeur));
-        block.setBackground(Color.RED);
-
-        bouton.setPreferredSize(new Dimension(80, 20)); // ne sert à rien
-
-        block.add(bouton, BorderLayout.SOUTH);
-        this.add(block, BorderLayout.EAST);
 
         // Pour ajouter les éléments et rendre la frame visible
         this.pack();
