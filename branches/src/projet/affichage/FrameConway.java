@@ -15,7 +15,7 @@ public class FrameConway extends JFrame{
     private int longueur;
     private int largeur;
 
-    public FrameConway(CanvasConway canvas, ButtonCoupConway bouton){
+    public FrameConway(CanvasConway canvas){
         super(FrameConway.NAME);
 
         this.longueur = 400;
@@ -61,7 +61,7 @@ public class FrameConway extends JFrame{
         ButtonCoupConway b = new ButtonCoupConway(jeu, canvas);
         //CanvasConway canvas = new CanvasConway(jeu);
 
-        FrameConway frame = new FrameConway(canvas, b);
+        FrameConway frame = new FrameConway(canvas);
 
         JFrame f = new JFrame("Commandes");
         ButtonCoupConway b2 = new ButtonCoupConway(jeu, canvas);
