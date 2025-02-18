@@ -55,6 +55,8 @@ public class FrameConway extends JFrame{
         jeu.remplirGrille();
         jeu.getGrille()[0][0].setEtat();
         jeu.getGrille()[5][5].setEtat();
+        jeu.getGrille()[5][0].setEtat();
+        jeu.getGrille()[6][5].setEtat();
         CanvasConway canvas = new CanvasConway(jeu, Color.WHITE, 20, 10);
         ButtonCoupConway b = new ButtonCoupConway(jeu, canvas);
         //CanvasConway canvas = new CanvasConway(jeu);
