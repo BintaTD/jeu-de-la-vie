@@ -1,7 +1,25 @@
 package projet.affichage;
 
+import java.awt.event.ActionListener;
 import javax.swing.JButton;
 
-public class ButtonLancerConway extends JButton{
+import projet.game.*;
+
+public class ButtonLancerConway extends JButton implements ActionListener{
     
+    private Conway jeu;
+    private Canvas canvas;
+    private Boolean etat;
+
+    public ButtonLancerConway(){
+        super("Lancer");
+
+        // etat sera là pour savoir si c'est lancé ou non 
+        this.etat = false;
+
+        this.jeu = jeu;
+        this.canvas = canvas;
+
+        this.addActionListener(this);
+    }
 }
