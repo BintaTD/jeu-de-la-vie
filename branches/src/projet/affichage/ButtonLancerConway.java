@@ -12,7 +12,7 @@ public class ButtonLancerConway extends JButton implements ActionListener{
     private Canvas canvas;
     private Boolean etat;
 
-    public ButtonLancerConway(){
+    public ButtonLancerConway(Conway jeu, Canvas canvas){
         super("Lancer");
 
         // etat sera là pour savoir si c'est lancé ou non 
