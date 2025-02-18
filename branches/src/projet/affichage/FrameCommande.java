@@ -16,6 +16,9 @@ public class FrameCommande extends JFrame {
         // Ajout du bouton coup à la Frame
         cp.add(new ButtonCoupConway(jeu, canvas));
 
+        // Ajout du bouton de lancement de la boucle 
+        cp.add(new ButtonLancerConway(jeu, canvas));
+
         //Pour la gestion de la fermeture de la Frame
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
@@ -23,4 +26,6 @@ public class FrameCommande extends JFrame {
         this.setVisible(true);
 
     }
+
+
 }
