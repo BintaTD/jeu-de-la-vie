@@ -12,7 +12,7 @@ public class FrameConway extends JFrame{
     private static String NAME = "Jeu de la vie";
     private static int MARGE = 30;
 
-    public FrameConway(CanvasConway canvas, ButtonCoupConway bouton,ButtonLigne ligne){
+    public FrameConway(CanvasConway canvas, ButtonCoupConway bouton){
         super(FrameConway.NAME);
 
         // Dimentionnage de la Frame en fonction du canvas
@@ -30,7 +30,6 @@ public class FrameConway extends JFrame{
         block.setLayout(new BorderLayout());
 
         block.add(bouton, BorderLayout.SOUTH);
-        block.add(ligne, BorderLayout.WEST);
         this.add(block, BorderLayout.EAST);
 
         // Pour ajouter les éléments et rendre la frame visible
@@ -51,11 +50,9 @@ public class FrameConway extends JFrame{
         jeu.getGrille()[5][5].setEtat();
         CanvasConway canvas = new CanvasConway(jeu, Color.WHITE, 20, 10);
         ButtonCoupConway b = new ButtonCoupConway(jeu, canvas);
-        ButtonLigne l = new ButtonLigne(jeu, canvas);
         //CanvasConway canvas = new CanvasConway(jeu);
 
-        FrameConway frame = new FrameConway(canvas, b,l);
-        
+        FrameConway frame = new FrameConway(canvas, b);
 
     }
 
