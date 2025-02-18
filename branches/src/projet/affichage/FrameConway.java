@@ -50,25 +50,4 @@ public class FrameConway extends JFrame{
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
 
-    public static void main(String[] args){
-        Conway jeu = new Conway(new Regles(), 2, 20, 10);
-        jeu.remplirGrille();
-        jeu.getGrille()[0][0].setEtat();
-        jeu.getGrille()[5][5].setEtat();
-        jeu.getGrille()[5][0].setEtat();
-        jeu.getGrille()[6][5].setEtat();
-        CanvasConway canvas = new CanvasConway(jeu, Color.WHITE, 20, 10);
-        ButtonCoupConway b = new ButtonCoupConway(jeu, canvas);
-        //CanvasConway canvas = new CanvasConway(jeu);
-
-        FrameConway frame = new FrameConway(canvas);
-
-        JFrame f = new JFrame("Commandes");
-        ButtonCoupConway b2 = new ButtonCoupConway(jeu, canvas);
-        f.add(b2);
-        f.pack();
-        f.setVisible(true);
-        f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-    }
-
 }
