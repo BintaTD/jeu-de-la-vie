@@ -1,7 +1,6 @@
 package projet.affichage;
 
 import java.awt.*;
-import java.io.IOException;
 
 import projet.game.*;
 
@@ -23,6 +22,20 @@ public class LancementConway {
         // Création de la Frame
         new FrameConway(canvas);
 
+        // Création de la Frame de commande 
+        new FrameCommande(jeu, canvas);
+
+    }
+
+    public static void main(String[] args){
+        Conway jeu = new Conway(new Regles(), 2, 20, 10);
+        jeu.remplirGrille();
+        jeu.getGrille()[0][0].setEtat();
+        jeu.getGrille()[5][5].setEtat();
+        jeu.getGrille()[5][0].setEtat();
+        jeu.getGrille()[6][5].setEtat();
+
+        new LancementConway(jeu, 1);
     }
 
 }
