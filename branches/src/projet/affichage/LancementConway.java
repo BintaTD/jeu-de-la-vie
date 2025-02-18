@@ -19,7 +19,9 @@ public class LancementConway {
             System.out.println("Numéro de version inconu, impossible de faire l'affichage. Version reçue : " + String.valueOf(version));
             System.exit(1);
         }
-        
+
+        // Création de la Frame
+        new FrameConway(canvas);
 
     }
 
