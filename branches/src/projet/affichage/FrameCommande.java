@@ -9,5 +9,18 @@ public class FrameCommande extends JFrame {
     
     public FrameCommande(Conway jeu, Canvas canvas){
         super("Commandes du jeu de la vie");
+
+        Container cp = this.getContentPane();
+        cp.setLayout(new GridLayout(1, 2));
+
+        // Ajout du bouton coup à la Frame
+        cp.add(new ButtonCoupConway(jeu, canvas));
+
+        //Pour la gestion de la fermeture de la Frame
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        this.pack();
+        this.setVisible(true);
+
     }
 }
