@@ -1,5 +1,6 @@
 package projet.affichage;
 
+import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JButton;
 
@@ -21,5 +22,10 @@ public class ButtonLancerConway extends JButton implements ActionListener{
         this.canvas = canvas;
 
         this.addActionListener(this);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e){
+        System.out.println("lancer");
     }
 }
