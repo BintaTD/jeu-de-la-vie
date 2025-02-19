@@ -1,5 +1,7 @@
 package projet.affichage;
 
+import java.awt.*;
+
 public interface CanvasAffichable {
 
      /**
@@ -15,5 +17,12 @@ public interface CanvasAffichable {
      * @return la largeur du canvas 
      */
     int largeurCanvas();
+
+    /**
+     * fonction qui dessine le canvas avec tout les élements
+     * 
+     * @param g un element graphics
+     */
+    void paint(Graphics g);
 
 }
