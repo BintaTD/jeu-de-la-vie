@@ -2,7 +2,7 @@ package projet.affichage;
 
 import java.awt.*;
 
-public interface CanvasAffichable {
+public interface CanvasAffichable{
 
      /**
      * calcul la longueur du canvas selon la marge et la taille des cases
@@ -29,5 +29,12 @@ public interface CanvasAffichable {
      * fonction qui repaint le canvas
      */
     void repaint();
+
+    /**
+     * fonction qui retourne le canvas
+     * 
+     * @return le canvas
+     */
+    Canvas getCanvas();
 
 }
