@@ -15,7 +15,7 @@ public class FrameConway extends JFrame{
     private int longueur;
     private int largeur;
 
-    public FrameConway(CanvasConway canvas){
+    public FrameConway(CanvasAffichable canvas){
         super(FrameConway.NAME);
 
         this.longueur = 400;
@@ -40,7 +40,8 @@ public class FrameConway extends JFrame{
         cp.setLayout(new BorderLayout());
 
         // ajout du canvas 
-        cp.add(canvas, BorderLayout.CENTER);
+        // /!\ Utilisations de getCanvas pour dire au compilateur que CanvasAffichable est bien un Canvas donc un Component
+        cp.add(canvas.getCanvas(), BorderLayout.CENTER);
 
         // Pour ajouter les éléments et rendre la frame visible
         this.pack();
