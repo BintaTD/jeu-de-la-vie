@@ -2,17 +2,19 @@ package projet.affichage;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.Canvas;
 import javax.swing.JButton;
 
 import projet.game.*;
 
+
 public class ButtonLancerConway extends JButton implements ActionListener{
     
     private Conway jeu;
-    private Canvas canvas;
+    private CanvasAffichable canvas;
     private Boolean etat;
 
-    public ButtonLancerConway(Conway jeu, Canvas canvas){
+    public ButtonLancerConway(Conway jeu, CanvasAffichable canvas){
         super("Lancer");
 
         // etat sera là pour savoir si c'est lancé ou non 

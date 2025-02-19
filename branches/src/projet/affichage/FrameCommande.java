@@ -7,7 +7,7 @@ import projet.game.*;
 
 public class FrameCommande extends JFrame {
     
-    public FrameCommande(Conway jeu, Canvas canvas){
+    public FrameCommande(Conway jeu, CanvasAffichable canvas){
         super("Commandes du jeu de la vie");
 
         Container cp = this.getContentPane();

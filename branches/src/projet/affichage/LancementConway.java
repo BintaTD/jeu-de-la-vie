@@ -3,6 +3,7 @@ package projet.affichage;
 import java.awt.*;
 
 import projet.game.*;
+import projet.rules.*;
 
 public class LancementConway {
     
@@ -10,7 +11,7 @@ public class LancementConway {
         // Création du canvas avec tests de la version
         // version = 1 => avec une grille 
         // version = 2 => avec un arbre
-        Canvas canvas = null;
+        CanvasAffichable canvas = null;
         if(version == 1){
             canvas = new CanvasConway(jeu);
         }

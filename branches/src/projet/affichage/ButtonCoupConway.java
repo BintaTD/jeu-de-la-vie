@@ -10,9 +10,9 @@ import projet.game.Conway;
 public class ButtonCoupConway extends JButton implements ActionListener {
     
     private Conway jeu;
-    private CanvasConway canvas;
+    private CanvasAffichable canvas;
 
-    public ButtonCoupConway(Conway jeu, CanvasConway canvas){
+    public ButtonCoupConway(Conway jeu, CanvasAffichable canvas){
         super("Coup");
         
         this.jeu = jeu;
