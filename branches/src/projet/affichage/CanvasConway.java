@@ -6,7 +6,7 @@ import projet.game.Conway;
 import projet.game.Grille;
 import projet.element.Element;
 
-public class CanvasConway extends Canvas{
+public class CanvasConway extends Canvas implements CanvasAffichable{
 
     private Conway jeu;
     private Color couleurFond;
@@ -32,6 +32,7 @@ public class CanvasConway extends Canvas{
      * 
      * @return la longueur du canvas 
      */
+    @Override
     public int longeurCanvas(){
         return 2*this.marge + this.jeu.getNbLigne() * this.tailleCase;
     }
@@ -41,6 +42,7 @@ public class CanvasConway extends Canvas{
      * 
      * @return la largeur du canvas 
      */
+    @Override
     public int largeurCanvas(){
         return 2*this.marge + this.jeu.getNbColonne() * this.tailleCase;
     }
