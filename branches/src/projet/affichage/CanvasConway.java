@@ -85,5 +85,11 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
         }
     }
 
-
+     /**
+     * fonction qui repaint le canvas
+     */
+    @Override
+    public void repaint(){
+        this.paint(getGraphics());
+    }
 }
