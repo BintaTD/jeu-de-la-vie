@@ -28,6 +28,16 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
     }
 
     /**
+     * fonction qui retourne le canvas
+     * 
+     * @return le canvas
+     */
+    @Override
+    public Canvas getCanvas(){
+        return this;
+    }
+
+    /**
      * calcul la longueur du canvas selon la marge et la taille des cases
      * 
      * @return la longueur du canvas 
@@ -92,4 +102,5 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
     public void repaint(){
         super.repaint();
     }
+
 }
