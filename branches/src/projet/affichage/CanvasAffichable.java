@@ -25,4 +25,9 @@ public interface CanvasAffichable {
      */
     void paint(Graphics g);
 
+    /**
+     * fonction qui repaint le canvas
+     */
+    void repaint();
+
 }
