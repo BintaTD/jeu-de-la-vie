@@ -3,6 +3,8 @@ package projet.affichage;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.Canvas;
+import java.awt.Color;
+
 import javax.swing.JButton;
 
 import projet.game.*;
@@ -32,6 +34,15 @@ public class ButtonLancerConway extends JButton implements ActionListener{
 
     @Override
     public void actionPerformed(ActionEvent e){
-        System.out.println("lancer");
+        if (this.etat){
+            // le bouton est actif
+            this.setBackground(Color.GREEN);
+            this.setEtat();
+        }
+        else{
+            // le bouton est inactif
+            this.setBackground(Color.RED);
+            this.setEtat();
+        }
     }
 }
