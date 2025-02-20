@@ -35,6 +35,10 @@ public class ButtonLancerConway extends JButton implements ActionListener{
         this.etat = !this.etat;
     }
 
+    /**
+     * Fonction qui s'active lorsque le bouton est cliqué
+     * Elle a différentes action selon son état, elle change le texte et la couleur de fond puis change d'état
+     */
     @Override
     public void actionPerformed(ActionEvent e){
         if (this.etat){
