@@ -1,5 +1,6 @@
 package projet.affichage;
 
+import projet.game.Grille;
 import javax.swing.*;
 
 import java.awt.*;
@@ -8,8 +9,8 @@ import java.awt.event.*;
 
 public class MenuFrame  extends JFrame implements ActionListener{
     
-    
-
+    private JTextField texte1,texte2,texte3;
+    private Grille grille;
     public MenuFrame(){
         super("Menu Conway");
         
@@ -22,9 +23,9 @@ public class MenuFrame  extends JFrame implements ActionListener{
         JPanel panelCellule = new JPanel();
         JPanel panelJeu = new JPanel();
 
-        JTextField texte1 = new JTextField();
-        JTextField texte2 = new JTextField();
-        JTextField texte3 = new JTextField();
+        texte1 = new JTextField();
+        texte2 = new JTextField();
+        texte3 = new JTextField();
 
         texte1.addKeyListener(new KeyAdapter() {
             public void keyTyped(KeyEvent e) {
@@ -55,15 +56,15 @@ public class MenuFrame  extends JFrame implements ActionListener{
 
         panelNbLigne.setLayout(new BorderLayout());
         panelNbLigne.add(texte1, BorderLayout.CENTER);
-        panelNbLigne.add(new JLabel("nbLine"), BorderLayout.EAST);
+        panelNbLigne.add(new JLabel("X"), BorderLayout.EAST);
 
         panelNbColonne.setLayout(new BorderLayout());
         panelNbColonne.add(texte2, BorderLayout.CENTER);
-        panelNbColonne.add(new JLabel("nbCol"), BorderLayout.EAST);
+        panelNbColonne.add(new JLabel("Y"), BorderLayout.EAST);
 
         panelCellule.setLayout(new BorderLayout());
         panelCellule.add(texte3, BorderLayout.CENTER);
-        panelCellule.add(new JLabel("nbCell"), BorderLayout.EAST);
+        panelCellule.add(new JLabel("C"), BorderLayout.EAST);
 
         panelJeu.setLayout(new GridLayout(1,1));
         JButton jeu = new JButton("Jouer");
@@ -91,7 +92,17 @@ public class MenuFrame  extends JFrame implements ActionListener{
 
     @Override
     public void actionPerformed(ActionEvent ae) {
-        System.out.println("BinT Tu GERES!");
+        
+            int nbLigne=Integer.parseInt(texte1.getText());
+            int nbColonnne=Integer.parseInt(texte2.getText());
+            int nbCell=Integer.parseInt(texte3.getText());
+            grille=new Grille(nbLigne,nbColonnne);
+            grille.remplirGrille();
+            grille.afficherGrille();
+            System.out.println("BinT Tu GERES!");
+        
+        
+        
 
     }
     public static void main(String[] args){
