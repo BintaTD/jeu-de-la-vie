@@ -10,7 +10,7 @@ import java.awt.event.*;
 public class MenuFrame  extends JFrame implements ActionListener{
     
     private JTextField texte1,texte2,texte3;
-    private Grille grille;
+    
     public MenuFrame(){
         super("Menu Conway");
         
@@ -96,10 +96,12 @@ public class MenuFrame  extends JFrame implements ActionListener{
             int nbLigne=Integer.parseInt(texte1.getText());
             int nbColonnne=Integer.parseInt(texte2.getText());
             int nbCell=Integer.parseInt(texte3.getText());
-            grille=new Grille(nbLigne,nbColonnne);
+            Grille grille=new Grille(nbLigne,nbColonnne);
             grille.remplirGrille();
             grille.bornRandomly(nbCell);
             grille.afficherGrille();
+            
+            this.dispose();
             System.out.println("BinT Tu GERES!");
         
         
