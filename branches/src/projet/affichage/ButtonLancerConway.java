@@ -26,6 +26,10 @@ public class ButtonLancerConway extends JButton implements ActionListener{
         this.addActionListener(this);
     }
 
+    public void setEtat(){
+        this.etat = !this.etat;
+    }
+
     @Override
     public void actionPerformed(ActionEvent e){
         System.out.println("lancer");
