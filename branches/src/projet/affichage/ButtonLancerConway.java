@@ -25,6 +25,9 @@ public class ButtonLancerConway extends JButton implements ActionListener{
         this.jeu = jeu;
         this.canvas = canvas;
 
+        // initialisation de couleur 
+        this.setBackground(Color.GREEN);
+
         this.addActionListener(this);
     }
 
