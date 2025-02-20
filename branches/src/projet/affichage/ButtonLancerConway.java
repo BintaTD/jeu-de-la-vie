@@ -40,11 +40,13 @@ public class ButtonLancerConway extends JButton implements ActionListener{
         if (this.etat){
             // le bouton est actif
             this.setBackground(Color.GREEN);
+            this.setText("Lancer");
             this.setEtat();
         }
         else{
             // le bouton est inactif
             this.setBackground(Color.RED);
+            this.setText("Arrêter");
             this.setEtat();
         }
     }
