@@ -2,7 +2,7 @@ package projet.game;
 import java.awt.Color;
 
 import projet.element.Element;
-
+import java.util.Random;
 public class Grille{
 
     //Nombre de ligne et de colonnes de la grille
@@ -113,6 +113,18 @@ public class Grille{
             }
         }
         return nb;
+    }
+
+    //creer de facon aleatoire des elements
+    public void bornRandomly(int nbCell){
+        Random rand= new Random();
+        for(int i=0; i<nbCell; i++){
+            int nombre=rand.nextInt(nbCell);
+            int []res=getCoordonnee(nombre);
+            if(!grille[res[0]][res[1]].getEtat()){
+                grille[res[0]][res[1]].setEtat();
+            }
+        }
     }
 
     //Retourne une copie de la grille

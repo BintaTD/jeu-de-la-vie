@@ -98,6 +98,7 @@ public class MenuFrame  extends JFrame implements ActionListener{
             int nbCell=Integer.parseInt(texte3.getText());
             grille=new Grille(nbLigne,nbColonnne);
             grille.remplirGrille();
+            grille.bornRandomly(nbCell);
             grille.afficherGrille();
             System.out.println("BinT Tu GERES!");
         
