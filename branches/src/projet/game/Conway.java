@@ -6,7 +6,7 @@ import java.util.Random;
 
 import projet.rules.Regles;
 
-public class Conway extends Grille{
+public class Conway extends Grille implements Jeu{
 
 
     private Regles regles;
@@ -94,7 +94,7 @@ public class Conway extends Grille{
 
     }
 
-
+    @Override
     public void coup()
     {/*Fait evoluer la gille à son prochait etat */
 
