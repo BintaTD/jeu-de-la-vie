@@ -25,6 +25,11 @@ public interface Jeu {
      * @return l'élément à la position donnée 
      */
     Element getElement(int position);
+
+    /**
+     * Exécute un coup selon la régle du jeu
+     */
+    void coup();
     
 } 
   
