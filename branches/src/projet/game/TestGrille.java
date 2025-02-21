@@ -20,7 +20,7 @@ public class TestGrille{
 
     public void testGetNombre(){
         Grille grille = new Grille(10,10);
-        int coord = grille.getnombre(1,2);
+        int coord = grille.getNombre(1,2);
         assert coord==12 : "Erreur dans getCoordonnee";
     }
 
