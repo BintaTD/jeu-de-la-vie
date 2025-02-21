@@ -22,6 +22,9 @@ public class FrameCommande extends JFrame {
         //Pour la gestion de la fermeture de la Frame
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
+        // Pour faire en sorte de ne pas pouvoir mettre la fenetre en grand
+        this.setResizable(false);
+
         this.pack();
         this.setVisible(true);
 
