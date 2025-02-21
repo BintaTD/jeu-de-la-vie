@@ -10,7 +10,7 @@ import projet.game.Jeu;
 
 public class ButtonCoupConway extends JButton implements ActionListener {
     
-    private Conway jeu;
+    private Jeu jeu;
     private CanvasAffichable canvas;
 
     public ButtonCoupConway(Jeu jeu, CanvasAffichable canvas){
