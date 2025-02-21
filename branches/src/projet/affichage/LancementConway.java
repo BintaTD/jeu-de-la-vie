@@ -7,7 +7,7 @@ import projet.rules.*;
 
 public class LancementConway {
     
-    public LancementConway(Conway jeu, int version){
+    public LancementConway(Jeu jeu, int version){
         // Création du canvas avec tests de la version
         // version = 1 => avec une grille 
         // version = 2 => avec un arbre
