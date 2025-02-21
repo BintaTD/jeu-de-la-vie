@@ -8,6 +8,13 @@ public interface Jeu {
      * @return le nombre de ligne
      */
     int getNbLigne();
+
+    /**
+     * retourne le nombre de colonne du jeu
+     * 
+     * @return le nombre de colonne
+     */
+    int getNbColonne();
     
 } 
   
