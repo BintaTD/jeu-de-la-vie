@@ -12,9 +12,6 @@ public class FrameConway extends JFrame{
     
     private static String NAME = "Jeu de la vie";
 
-    private int longueur;
-    private int largeur;
-
     public FrameConway(CanvasAffichable canvas){
         super(FrameConway.NAME);
 
