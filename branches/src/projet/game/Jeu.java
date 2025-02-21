@@ -1,5 +1,7 @@
 package projet.game;
 
+import projet.element.Element;
+
 public interface Jeu {
 
     /**
@@ -15,6 +17,14 @@ public interface Jeu {
      * @return le nombre de colonne
      */
     int getNbColonne();
+
+    /**
+     * retourne l'élément présent à cette position dans le jeu
+     * 
+     * @param position la position à aller chercher 
+     * @return l'élément à la position donnée 
+     */
+    Element getElement(int position);
     
 } 
   
