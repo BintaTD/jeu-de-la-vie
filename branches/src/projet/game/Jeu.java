@@ -27,6 +27,15 @@ public interface Jeu {
     Element getElement(int position);
 
     /**
+     * Retourne la position de l'élément à la ligne et colonne donnée 
+     * 
+     * @param ligne numéro de la ligne 
+     * @param colonne numéro de la colonne
+     * @return la position de la ligne et colonne donnée 
+     */
+    int getNombre(int ligne, int colonne);
+
+    /**
      * Exécute un coup selon la régle du jeu
      */
     void coup();
