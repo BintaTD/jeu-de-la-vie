@@ -88,7 +88,7 @@ public class TestConway {
         System.out.println("Grille remplie \n");
         test.afficherGrille();
         System.out.println("Coup executé \n");
-        test.Coup();
+        test.coup();
         test.afficherGrille();
 
 
