@@ -24,7 +24,7 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
         this.setSize(new Dimension(this.largeurCanvas(), this.longeurCanvas()));
     }
 
-    public CanvasConway(Conway jeu){
+    public CanvasConway(Jeu jeu){
         this(jeu, Color.WHITE, 20, 0);
     }
 
