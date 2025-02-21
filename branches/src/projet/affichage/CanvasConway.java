@@ -4,16 +4,17 @@ import java.awt.*;
 
 import projet.game.Conway;
 import projet.game.Grille;
+import projet.game.Jeu;
 import projet.element.Element;
 
 public class CanvasConway extends Canvas implements CanvasAffichable{
 
-    private Conway jeu;
+    private Jeu jeu;
     private Color couleurFond;
     private int tailleCase;
     private int marge;
 
-    public CanvasConway(Conway jeu, Color fond, int tailleCase, int marge){
+    public CanvasConway(Jeu jeu, Color fond, int tailleCase, int marge){
         super();
         this.jeu = jeu;
         this.couleurFond = fond;
