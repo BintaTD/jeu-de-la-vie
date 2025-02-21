@@ -18,18 +18,8 @@ public class FrameConway extends JFrame{
     public FrameConway(CanvasAffichable canvas){
         super(FrameConway.NAME);
 
-        this.longueur = 400;
-        this.largeur = 200;
-
-        if (canvas.longeurCanvas() > this.longueur){
-            this.longueur = canvas.longeurCanvas();
-        }
-        if(canvas.largeurCanvas() > this.largeur){
-            this.largeur = canvas.largeurCanvas();
-        }
-
         // Dimentionnage de la Frame en fonction du canvas
-        this.setMinimumSize(new Dimension(this.longueur, this.largeur));
+        this.setMinimumSize(new Dimension(canvas.longeurCanvas(), canvas.largeurCanvas()));
 
         // Pour que la Frame ne soit pas plus grande que l'écran 
         Dimension tailleEcran = java.awt.Toolkit.getDefaultToolkit().getScreenSize(); 
