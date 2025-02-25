@@ -20,7 +20,17 @@ public class FrameConway extends JFrame{
 
         // Pour que la Frame ne soit pas plus grande que l'écran 
         Dimension tailleEcran = java.awt.Toolkit.getDefaultToolkit().getScreenSize(); 
-        this.setMaximumSize(new Dimension((int) tailleEcran.getHeight(), (int) tailleEcran.getWidth()));
+        this.setMaximumSize(new Dimension((int) tailleEcran.getWidth(), (int) tailleEcran.getHeight()));
+
+        // Centrage de la frame
+        int x = 0;
+        x = (int) tailleEcran.getWidth() / 2;
+        x = x - canvas.longeurCanvas()/2;
+        if (x<0){
+            x= 0;
+        }
+        this.setLocation(x, 0);
+        System.out.println(tailleEcran.getHeight() + " " + tailleEcran.getWidth());
 
 
         Container cp = this.getContentPane();
