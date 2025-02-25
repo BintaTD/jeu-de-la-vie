@@ -29,7 +29,7 @@ public class LancementConway {
     }
 
     public static void main(String[] args){
-        Conway jeu = new Conway(new Regles(), 2, 10, 10);
+        Conway jeu = new Conway(new Regles(), 2, 50, 50);
         jeu.remplirGrille();
         jeu.viderGrille();
         jeu.getGrille()[0][0].setEtat();
