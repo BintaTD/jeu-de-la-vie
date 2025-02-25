@@ -4,16 +4,17 @@ import java.awt.*;
 
 import projet.game.Conway;
 import projet.game.Grille;
+import projet.game.Jeu;
 import projet.element.Element;
 
-public class CanvasConway extends Canvas{
+public class CanvasConway extends Canvas implements CanvasAffichable{
 
-    private Conway jeu;
+    private Jeu jeu;
     private Color couleurFond;
     private int tailleCase;
     private int marge;
 
-    public CanvasConway(Conway jeu, Color fond, int tailleCase, int marge){
+    public CanvasConway(Jeu jeu, Color fond, int tailleCase, int marge){
         super();
         this.jeu = jeu;
         this.couleurFond = fond;
@@ -23,8 +24,18 @@ public class CanvasConway extends Canvas{
         this.setSize(new Dimension(this.largeurCanvas(), this.longeurCanvas()));
     }
 
-    public CanvasConway(Conway jeu){
+    public CanvasConway(Jeu jeu){
         this(jeu, Color.WHITE, 20, 0);
+    }
+
+    /**
+     * fonction qui retourne le canvas
+     * 
+     * @return le canvas
+     */
+    @Override
+    public Canvas getCanvas(){
+        return this;
     }
 
     /**
@@ -32,6 +43,7 @@ public class CanvasConway extends Canvas{
      * 
      * @return la longueur du canvas 
      */
+    @Override
     public int longeurCanvas(){
         return 2*this.marge + this.jeu.getNbLigne() * this.tailleCase;
     }
@@ -41,6 +53,7 @@ public class CanvasConway extends Canvas{
      * 
      * @return la largeur du canvas 
      */
+    @Override
     public int largeurCanvas(){
         return 2*this.marge + this.jeu.getNbColonne() * this.tailleCase;
     }
@@ -83,5 +96,12 @@ public class CanvasConway extends Canvas{
         }
     }
 
+     /**
+     * fonction qui repaint le canvas
+     */
+    @Override
+    public void repaint(){
+        super.repaint();
+    }
 
 }

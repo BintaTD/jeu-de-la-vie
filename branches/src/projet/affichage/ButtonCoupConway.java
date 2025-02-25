@@ -6,13 +6,14 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import projet.game.Conway;
+import projet.game.Jeu;
 
 public class ButtonCoupConway extends JButton implements ActionListener {
     
-    private Conway jeu;
-    private CanvasConway canvas;
+    private Jeu jeu;
+    private CanvasAffichable canvas;
 
-    public ButtonCoupConway(Conway jeu, CanvasConway canvas){
+    public ButtonCoupConway(Jeu jeu, CanvasAffichable canvas){
         super("Coup");
         
         this.jeu = jeu;
