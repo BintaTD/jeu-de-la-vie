@@ -17,6 +17,7 @@ public class Grille{
 		this.nb_ligne=nb_ligne;
         this.nb_colonne=nb_colonne;
         this.grille=new Element [nb_ligne][nb_colonne];//Initialisation de la grille
+        this.init();
         
 	}
 
