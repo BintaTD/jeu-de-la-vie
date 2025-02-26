@@ -35,9 +35,18 @@ public class Grille{
             System.out.println();
         }
     }
-
     
-
+    /**
+     * fonction qui initialise toute la grille avec des Human
+     * /!\ fonction temporaire, ne doit pas créer que des Human
+     */
+    public void init() {
+        for (int i=0; i < this.nb_ligne; i++){
+            for (int j=0; j < this.nb_colonne; j++){
+                this.grille[i][j] = new Human(this.getNombre(i, j));
+            }
+        }
+    }
 
     public void viderGrille() {
         for (int i = 0; i < nb_ligne; i++) {
