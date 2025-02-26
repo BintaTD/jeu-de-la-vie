@@ -1,6 +1,7 @@
 package projet.element;
 
 import java.awt.Color;
+import java.lang.reflect.Constructor;
 
 public class TestElementAll{
 
@@ -50,8 +51,30 @@ public class TestElementAll{
             j++;
         }
     }
+/*
+    public void testCreation(String c){
+        try{
 
+            System.out.println(Class.forName(c));
+            
+            Class<Human> test = (Class<Human>) Class.forName(c);
+            
 
+            Constructor<Human> cons = test.getConstructor(new Class[]{
+                int.class });
+
+            Human ins = cons.newInstance(new Object[] {
+                1});
+            
+                System.out.println("ok");
+
+        }
+        catch(Exception e){
+            System.out.println("echec");
+        }
+        
+    }
+*/
     public static void main(String[] args){
         //exécuter avec java -cp build/ -ea element.testElementAll 
 
@@ -62,6 +85,14 @@ public class TestElementAll{
         test.testSetEtat();
         test.testEquals();
         test.testHashCode();
+
+        //System.out.println("Tout les tests sont ok");
+        //System.out.println(Class.forName("projet.element.Human"));
+
+        //test.testCreation("projet.element.Human");
+
+
+
 
     }
 }
