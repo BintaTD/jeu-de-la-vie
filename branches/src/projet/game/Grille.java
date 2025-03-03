@@ -1,5 +1,6 @@
 package projet.game;
 import java.awt.Color;
+import java.lang.annotation.ElementType;
 
 import projet.element.Element;
 import projet.element.Human;
@@ -60,6 +61,9 @@ public class Grille{
         }
     }
 
+    public void setGrille(Element [][]  grille){
+        this.grille = grille;
+    }
 
     //Methode retournant toute la grille
     public Element [][] getGrille(){
