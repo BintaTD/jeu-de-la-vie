@@ -39,6 +39,13 @@ public interface Jeu {
      * Exécute un coup selon la régle du jeu
      */
     void coup();
+
+    /**
+     * créer une copie du jeu 
+     * 
+     * @return une copie du jeu 
+     */
+    Jeu copyJeu();
     
 } 
   
