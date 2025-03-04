@@ -21,7 +21,7 @@ public class ThreadTraitementCoup extends Thread{
     }    
 
     public void run(){
-        for (int i=0; i<10; i++){
+        while (this.etat == true){
             System.out.println("coup");
             this.jeu.coup();
             this.canvas.repaint();
@@ -31,8 +31,7 @@ public class ThreadTraitementCoup extends Thread{
             }
             catch(InterruptedException e){
                 System.out.println("erreur de time");
-            }
-            
+            }   
         }
 
     }
