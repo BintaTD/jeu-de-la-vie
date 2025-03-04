@@ -10,6 +10,7 @@ import projet.element.Element;
 public class CanvasConway extends Canvas implements CanvasAffichable{
 
     private Jeu jeu;
+    private Jeu copyJeu;
     private Color couleurFond;
     private int tailleCase;
     private int marge;
@@ -20,6 +21,8 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
         this.couleurFond = fond;
         this.tailleCase = tailleCase;
         this.marge = marge;
+
+        this.copyJeu = null;
 
         this.setSize(new Dimension(this.largeurCanvas(), this.longeurCanvas()));
     }
