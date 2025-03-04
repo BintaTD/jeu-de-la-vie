@@ -16,7 +16,9 @@ public class ThreadTraitementCoup extends Thread{
         this.setDaemon(true);
     }
 
-    
+    public void setEtat(){
+        this.etat = !this.etat;
+    }    
 
     public void run(){
         for (int i=0; i<10; i++){
