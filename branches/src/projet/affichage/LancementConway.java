@@ -4,6 +4,8 @@ import java.awt.*;
 
 import projet.game.*;
 import projet.rules.*;
+import projet.affichage.canvas.*;
+import projet.affichage.frame.*;
 
 public class LancementConway {
     
