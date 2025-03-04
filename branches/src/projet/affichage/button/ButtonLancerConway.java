@@ -15,6 +15,7 @@ public class ButtonLancerConway extends JButton implements ActionListener{
     private Jeu jeu;
     private CanvasAffichable canvas;
     private Boolean etat;
+    private ThreadTraitementCoup thread;
 
     public ButtonLancerConway(Jeu jeu, CanvasAffichable canvas){
         super("Lancer");
@@ -46,12 +47,19 @@ public class ButtonLancerConway extends JButton implements ActionListener{
             this.setBackground(Color.GREEN);
             this.setText("Lancer");
             this.setEtat();
+            this.thread.setEtat();
         }
         else{
             // le bouton est inactif
             this.setBackground(Color.RED);
             this.setText("Arrêter");
             this.setEtat();
+
+
+            System.out.println("lancé");
+            this.thread = new ThreadTraitementCoup(this.jeu, this.canvas);
+            this.thread.setEtat();
+            this.thread.start();
         }
     }
 }
