@@ -8,7 +8,7 @@ import java.awt.Color;
 import javax.swing.JButton;
 
 import projet.game.*;
-
+import projet.affichage.canvas.*;;
 
 public class ButtonLancerConway extends JButton implements ActionListener{
     

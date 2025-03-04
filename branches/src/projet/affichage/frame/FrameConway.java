@@ -7,6 +7,8 @@ import java.awt.Toolkit;
 
 import projet.game.*;
 import projet.rules.Regles;
+import projet.affichage.canvas.*;
+
 
 public class FrameConway extends JFrame{
     

@@ -4,6 +4,8 @@ import javax.swing.JFrame;
 import java.awt.*;
 
 import projet.game.*;
+import projet.affichage.canvas.*;
+import projet.affichage.button.*;
 
 public class FrameCommande extends JFrame {
     

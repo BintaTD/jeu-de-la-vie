@@ -7,6 +7,7 @@ import java.awt.event.ActionListener;
 
 import projet.game.Conway;
 import projet.game.Jeu;
+import projet.affichage.canvas.*;
 
 public class ButtonCoupConway extends JButton implements ActionListener {
     
