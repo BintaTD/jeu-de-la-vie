@@ -9,6 +9,13 @@ import projet.affichage.frame.*;
 
 public class LancementConway {
     
+    /**
+     * Class qui gére le lancement de l'interface graphique d'un jeu de la vie 
+     * une version du jeu est requise pour savoir si le jeu est sous forme de grille ou sous forme d'arbre
+     * 
+     * @param jeu un jeu de la vie
+     * @param version une version du jeu
+     */
     public LancementConway(Jeu jeu, int version){
         // Création du canvas avec tests de la version
         // version = 1 => avec une grille 
