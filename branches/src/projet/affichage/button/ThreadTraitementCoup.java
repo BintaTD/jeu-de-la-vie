@@ -27,7 +27,7 @@ public class ThreadTraitementCoup extends Thread{
             this.canvas.repaint();
             
             try{
-                this.sleep(200);
+                this.sleep(300);
             }
             catch(InterruptedException e){
                 System.out.println("erreur de time");
