@@ -12,5 +12,15 @@ public class ThreadTraitementCoup extends Thread{
         this.jeu= jeu;
         this.canvas = canvas;
     }
-    
+
+    public void run(){
+        for (int i=0; i<10; i++){
+            this.jeu.coup();
+            this.canvas.repaint();
+            this.sleep(100);
+        }
+
+    }
+
+
 }
