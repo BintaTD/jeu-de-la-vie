@@ -5,7 +5,8 @@ import javax.swing.*;
 
 import java.awt.*;
 import java.awt.event.*;
-
+import projet.game.*;
+import projet.rules.Regles;
 
 public class MenuFrame  extends JFrame implements ActionListener{
     
@@ -94,13 +95,24 @@ public class MenuFrame  extends JFrame implements ActionListener{
     public void actionPerformed(ActionEvent ae) {
         
             int nbLigne=Integer.parseInt(texte1.getText());
-            int nbColonnne=Integer.parseInt(texte2.getText());
+            int nbColonne=Integer.parseInt(texte2.getText());
             int nbCell=Integer.parseInt(texte3.getText());
-            Grille grille=new Grille(nbLigne,nbColonnne);
-            JeuFrame jeu=new JeuFrame(nbLigne,nbColonnne);
-            grille.remplirGrille();
-            grille.bornRandomly(nbCell);
-            grille.afficherGrille();
+            
+
+
+            int[] r1 = {3};
+            int[] r2 = {2, 3, 4};
+            int[] r3 = {5, 6, 7, 8};
+            Conway jeu = new Conway(new Regles(r1, r2, r3), 2, nbLigne, nbColonne);
+
+            jeu.bornRandomly(nbCell);
+
+            CanvasConway canvas = new CanvasConway(jeu, Color.WHITE, 20, 10);
+
+            ButtonCoupConway b = new ButtonCoupConway(jeu, canvas);
+            
+
+            FrameConway frame = new FrameConway(canvas, b);
             
             this.dispose();
             System.out.println("BinT Tu GERES!");

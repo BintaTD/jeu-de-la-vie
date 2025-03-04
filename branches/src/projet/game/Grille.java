@@ -2,6 +2,7 @@ package projet.game;
 import java.awt.Color;
 
 import projet.element.Element;
+import projet.element.Human;
 import java.util.Random;
 public class Grille{
 
@@ -17,8 +18,18 @@ public class Grille{
 		this.nb_ligne=nb_ligne;
         this.nb_colonne=nb_colonne;
         this.grille=new Element [nb_ligne][nb_colonne];//Initialisation de la grille
+        this.init();
         
 	}
+
+
+        public void init() {
+        for (int i=0; i < this.nb_ligne; i++){
+            for (int j=0; j < this.nb_colonne; j++){
+                this.grille[i][j]= new Human(this.getNombre(i, j));
+            }
+        }
+    }
 
     public void afficherGrille() {
         for (int i = 0; i < nb_ligne; i++) {
@@ -84,7 +95,7 @@ public class Grille{
     }
 
     //retourne les nombres a partir des coordonnées données
-    public int getnombre(int ligne, int colonne){
+    public int getNombre(int ligne, int colonne){
         int nombre=ligne*nb_colonne+colonne;
         return nombre;
     }
@@ -121,8 +132,10 @@ public class Grille{
         for(int i=0; i<nbCell; i++){
             int nombre=rand.nextInt(nbCell);
             int []res=getCoordonnee(nombre);
-            if(!grille[res[0]][res[1]].getEtat()){
-                grille[res[0]][res[1]].setEtat();
+            int j=res[0];
+            int k=res[1];
+            if(!grille[j][k].getEtat()){
+                grille[j][k].setEtat();
             }
         }
     }
