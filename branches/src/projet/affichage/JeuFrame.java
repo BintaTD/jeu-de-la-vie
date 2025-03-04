@@ -36,6 +36,8 @@ public class JeuFrame extends JFrame  {
     };
     cp.add(pan);
     this.pack();
+    this.setSize(400,300);
+    
     this.setVisible(true);
 
     // Pour fermer la page 
