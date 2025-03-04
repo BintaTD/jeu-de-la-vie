@@ -7,17 +7,30 @@ public class ThreadTraitementCoup extends Thread{
 
     private Jeu jeu;
     private CanvasAffichable canvas;
+    private Boolean etat;
 
     public ThreadTraitementCoup(Jeu jeu, CanvasAffichable canvas){
         this.jeu= jeu;
         this.canvas = canvas;
+        this.etat = false;
+        this.setDaemon(true);
     }
+
+    
 
     public void run(){
         for (int i=0; i<10; i++){
+            System.out.println("coup");
             this.jeu.coup();
             this.canvas.repaint();
-            this.sleep(100);
+            
+            try{
+                this.sleep(200);
+            }
+            catch(InterruptedException e){
+                System.out.println("erreur de time");
+            }
+            
         }
 
     }
