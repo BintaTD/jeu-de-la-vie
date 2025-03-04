@@ -97,6 +97,7 @@ public class MenuFrame  extends JFrame implements ActionListener{
             int nbColonnne=Integer.parseInt(texte2.getText());
             int nbCell=Integer.parseInt(texte3.getText());
             Grille grille=new Grille(nbLigne,nbColonnne);
+            JeuFrame jeu=new JeuFrame(nbLigne,nbColonnne);
             grille.remplirGrille();
             grille.bornRandomly(nbCell);
             grille.afficherGrille();
