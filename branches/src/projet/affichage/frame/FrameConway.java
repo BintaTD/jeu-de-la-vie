@@ -32,7 +32,7 @@ public class FrameConway extends JFrame{
             x= 0;
         }
         this.setLocation(x, 0);
-        System.out.println(tailleEcran.getHeight() + " " + tailleEcran.getWidth());
+        //System.out.println(tailleEcran.getHeight() + " " + tailleEcran.getWidth());
 
 
         Container cp = this.getContentPane();
