@@ -101,8 +101,8 @@ public class MenuFrame  extends JFrame implements ActionListener{
 
 
             int[] r1 = {3};
-            int[] r2 = {2, 3, 4};
-            int[] r3 = {5, 6, 7, 8};
+            int[] r2 = {2, 3};
+            int[] r3 = {0,1,4,5, 6, 7, 8};
             Conway jeu = new Conway(new Regles(r1, r2, r3), 2, nbLigne, nbColonne);
 
             jeu.bornRandomly(nbCell);
