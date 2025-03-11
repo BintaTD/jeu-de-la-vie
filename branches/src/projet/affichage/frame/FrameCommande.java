@@ -15,23 +15,31 @@ import projet.affichage.button.*;
 public class FrameCommande extends JFrame implements ActionListener{
 
     private JButton buttonInfo;
+    private Jeu jeu;
     
     public FrameCommande(Jeu jeu){
         super("Commandes du jeu de la vie");
+        this.jeu = jeu;
 
         Container cp = this.getContentPane();
         cp.setLayout(new GridLayout(2, 1));
 
         //Pour afficher tout les boutons en haut 
         JPanel containerToutBouton = new JPanel();
-        containerToutBouton.setLayout(new GridLayout(1, 2));
+        containerToutBouton.setLayout(new GridLayout(1, 3));
         cp.add(containerToutBouton);
+
+        /////////// Ajout des boutons dans le première partie /////////////////
 
         // Ajout du bouton coup à la Frame
         containerToutBouton.add(new ButtonCoupConway(jeu));
 
         // Ajout du bouton de lancement de la boucle 
         containerToutBouton.add(new ButtonLancerConway(jeu));
+
+        //Ajout du button pour vider le jeu 
+        containerToutBouton.add(new ButtonViderConway(jeu));
+        ////////////////////////////////::
 
         //Création du bouton infos 
         this.buttonInfo = new JButton("Infos");
@@ -53,7 +61,7 @@ public class FrameCommande extends JFrame implements ActionListener{
     @Override
     public void actionPerformed(ActionEvent e){
         if(e.getSource() == this.buttonInfo){
-            System.out.println("ok");
+            new FrameInfosConway(this.jeu);
         }
     }
 
