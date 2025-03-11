@@ -113,7 +113,7 @@ public class ConwayHashLife extends Grille{
         Noeud arbre;
 
         if (taille==1){
-            arbre = new Noeud(this.grille[0][0].getEtat());
+            arbre = new Noeud(this.grille[x][y].getEtat());
             return arbre;
         }
 

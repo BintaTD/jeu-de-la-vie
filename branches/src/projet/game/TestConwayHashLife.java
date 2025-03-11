@@ -15,7 +15,7 @@ public class TestConwayHashLife {
     int [] mort={0,1,7,8};
     Regles r = new Regles(naissance,vivant,mort);
     
-    ConwayHashLife test = new ConwayHashLife(r, 0, 4, 4);
+    ConwayHashLife test = new ConwayHashLife(r, 0, 16, 16);
 
 
     public void testNaissance(){

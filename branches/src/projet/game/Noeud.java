@@ -83,11 +83,15 @@ public class Noeud{
             return resultat;
         }
 
+        System.out.println("je suis au niveau "+ this.niveau );
+
         if (this.niveau == 2){
             return petitNoeud();
         }
 
-        System.out.println(this.niveau);
+        
+
+        
 
         Noeud n00 = this.no.centre();
         Noeud n01 = combine(this.no, this.ne).centre();
@@ -101,7 +105,9 @@ public class Noeud{
             n11.newGen()
         );
 
-        return res;
+        this.resultat= res.centre();
+
+        return this.resultat;
 
 
 
@@ -134,46 +140,63 @@ public class Noeud{
     miniGrille[3][1] = this.so.se.vivant; 
     miniGrille[3][2] = this.se.so.vivant; 
     miniGrille[3][3] = this.se.se.vivant;
+
+    voirGrille(miniGrille, 4, 4);
  
     // Calculer la prochaine génération pour la zone centrale 2x2
     boolean[][] nextGen = new boolean[2][2];
  
-    for (int i = 0; i < 2; i++) {
-        for (int j = 0; j <2; j++) {
+    for (int i = 1; i < 3; i++) {
+        for (int j = 1; j <3; j++) {
             int voisins = nbVoisins(miniGrille, i, j);
             boolean etat = miniGrille[i][j];
 
             System.out.println("la cellule [" +i + " "+ j +"] a "+ voisins +  " voisins \n");
             System.out.println("la cellule [" +i + " "+ j +"] est " + etat +  "\n");
+
             // Appliquer les règles de Conoay
             if (etat && (voisins == 2 || voisins == 3)) {
-                nextGen[i][j] = true ;
+                nextGen[i-1][j-1] = true ;
                 
-            } else {
-                nextGen[i][j] = (voisins == 3);
+            } else if (voisins == 3){
+                nextGen[i-1][j-1] = true ;
             }
             
+            voirGrille(nextGen, 2, 2);
         }
+        
     }
- 
-    // Retourner le nouveau noeud avec les états mis à jour
-    return new Noeud(
+    Noeud res = new Noeud(
         new Noeud(nextGen[0][0]), new Noeud(nextGen[0][1]),
         new Noeud(nextGen[1][0]), new Noeud(nextGen[1][1])
     );
+
+    
+ 
+    // Retourner le nouveau noeud avec les états mis à jour
+    return res;
     }
  
     // Compte le nombre de voisins vivants d'une cellule
     public int nbVoisins(boolean[][] grid, int x, int y) {
+        
         int count = 0;
         for (int dx = -1; dx <= 1; dx++) {
+
             for (int dy = -1; dy <= 1; dy++) {
-                if (dx == 1 && dy == 1) continue; // Ignorer la cellule elle-même
-                if (!((x+dx<0)||(x+dx>2)||(y+dy<0)||(y+dy>2))) {
-                    if (grid[x + dx][y + dy]){
-                        count++;
+
+                if (dx == 0 && dy == 0) continue; // Ignorer la cellule elle-même
+
+                else{
+                    if (!((x+dx<0)||(x+dx>4)||(y+dy<0)||(y+dy>4))) {
+
+                        if (grid[x + dx][y + dy]){
+    
+                            count++;
+                        }
                     }
                 }
+                
                 
             }
         }
@@ -193,6 +216,23 @@ public class Noeud{
     public void coupHashLife(){
         // V1 Voué a rajouter une fontionalité de generation
         newGen();
+    }
+
+
+    public void voirGrille(boolean [][] grille,int nb_ligne,int nb_colonne){
+        for (int i = 0; i < nb_ligne; i++) {
+            for (int j = 0; j < nb_colonne; j++) {
+
+                if (grille[i][j]){
+                    System.out.print("H ");
+                }
+                else{
+                    System.out.print("0 ");
+                }
+                    
+            }
+            System.out.println();
+        }
     }
 
 }
