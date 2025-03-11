@@ -1,5 +1,5 @@
 package projet.game;
-
+import java.awt.Color;
 import projet.element.Element;
 
 
@@ -20,23 +20,23 @@ public class TestGrille{
 
     public void testGetElement(){
         Grille grille = new Grille(10,10);
-        Element element=new Element("Cellule",20);
+        Element element=new Element(Color.BLACK,20);
         
         assert grille.getElement(20)==element  : "Erreur dans getElement ou dans SetElement";
     }
 
     public void testNbVoisins(){
         Grille grille = new Grille(5,5);
-        Element element=new Element("Cellule1",6);
-        Element element1=new Element("Cellule2",7);
-        Element element2=new Element("Cellule3",11);
+        Element element=new Element(Color.BLACK,6);
+        Element element1=new Element(Color.BLACK,7);
+        Element element2=new Element(Color.BLACK,11);
         int voisin=grille.nbVoisins(2,2);
         assert voisin==3  : "Erreur dans nbVoisins";
     }
 
     public void testCopy(){
         Grille grille = new Grille(5,5);
-        Element element=new Element("Cellule1",6);
+        Element element=new Element(Color.BLACK,6);
         Grille copie=grille.copy();
         assert copie.getElement(6)==element  : "Erreur dans copy";
         assert copie!=grille : "Ereur dans copy";
