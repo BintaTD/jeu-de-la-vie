@@ -21,18 +21,7 @@ public class Grille{
         
 	}
 
-    /**
-     * methode pour initialiser  la grille
-     * 
-     * initialise la grille avec des humans  la grille
-     */
-    public void init() {
-        for (int i=0; i < this.nb_ligne; i++){
-            for (int j=0; j < this.nb_colonne; j++){
-                this.grille[i][j]= new Human(this.getNombre(i, j));
-            }
-        }
-    }
+    
 
     /**
      * methode pour afficher la grille
