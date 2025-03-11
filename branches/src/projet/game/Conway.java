@@ -2,9 +2,12 @@ package projet.game;
 import projet.element.Element;
 import projet.element.Human;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 import projet.rules.Regles;
+import projet.util.*;
 
 public class Conway extends Grille implements Jeu{
 
@@ -12,13 +15,15 @@ public class Conway extends Grille implements Jeu{
     private Regles regles;
     private int nb_vivants;
 
-
+    private List<EcouteurModele> ecouteurs;
 
     public Conway (Regles regles, int nb_vivants , int nb_ligne,int nb_colonne )
     {/*Accesseurs */
         super(nb_ligne,nb_colonne);
         this.regles=regles;
         this.nb_vivants=nb_vivants;
+
+        this.ecouteurs = new ArrayList<EcouteurModele>();
     }
 
 
