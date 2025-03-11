@@ -133,7 +133,7 @@ public class Conway extends Grille implements Jeu{
         }
 
         this.grille=copieGrille.getGrille();
-
+        this.fireChangement();
     }
 
     @Override
