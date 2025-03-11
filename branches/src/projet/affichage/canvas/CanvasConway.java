@@ -25,6 +25,9 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
 
         this.copyJeu = null;
 
+        //abonnement au jeu pour savoir quand il se modifie
+        this.jeu.ajoutEcouteur(this);
+
         this.setSize(new Dimension(this.largeurCanvas(), this.longeurCanvas()));
     }
 
