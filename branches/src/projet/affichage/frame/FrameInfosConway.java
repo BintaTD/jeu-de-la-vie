@@ -1,8 +1,8 @@
 package projet.affichage.frame;
 
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 
-import game.Jeu;
 import projet.game.*;
 import projet.util.EcouteurModele;
 
@@ -10,11 +10,15 @@ public class FrameInfosConway extends JFrame implements EcouteurModele{
 
     private Jeu jeu;
 
+    private JLabel texteNBVivant;
+
     public FrameInfosConway(Jeu jeu){
         super("Infos Conway");
 
         this.jeu = jeu;
+        this.texteNBVivant = new JLabel();
     }
+
 
     /**
      * Remise à jour toutes les informations à jour suite au changement du jeu
