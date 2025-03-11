@@ -1,12 +1,10 @@
 package projet.affichage.button;
 
 import projet.game.Jeu;
-import projet.affichage.canvas.CanvasAffichable;
 
 public class ThreadTraitementCoup extends Thread{
 
     private Jeu jeu;
-    private CanvasAffichable canvas;
     private Boolean etat;
 
     /**
@@ -15,9 +13,8 @@ public class ThreadTraitementCoup extends Thread{
      * @param jeu un jeu de la vie 
      * @param canvas l'affichage du jeu 
      */
-    public ThreadTraitementCoup(Jeu jeu, CanvasAffichable canvas){
+    public ThreadTraitementCoup(Jeu jeu){
         this.jeu= jeu;
-        this.canvas = canvas;
         this.etat = false;
         this.setDaemon(true);
     }
@@ -39,7 +36,6 @@ public class ThreadTraitementCoup extends Thread{
         while (this.etat == true){
             System.out.println("coup");
             this.jeu.coup();
-            this.canvas.repaint();
             
             try{
                 this.sleep(300);
