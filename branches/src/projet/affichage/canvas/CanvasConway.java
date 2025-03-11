@@ -121,9 +121,11 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
 
     /**
      * Remise à jour du canvas suite au changemen du jeu
+     * 
+     * @param source la source de la mise à jour
      */
     @Override
-    public void modeleMisAJour(){
+    public void modeleMisAJour(Object source){
         super.repaint();
     }
 
