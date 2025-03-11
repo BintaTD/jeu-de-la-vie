@@ -17,6 +17,9 @@ public class FrameInfosConway extends JFrame implements EcouteurModele{
 
         this.jeu = jeu;
         this.texteNBVivant = new JLabel();
+
+        // mise à jour du texte à la création
+        this.miseAJourTexte();
     }
 
     public void miseAJourTexte(){
@@ -30,7 +33,7 @@ public class FrameInfosConway extends JFrame implements EcouteurModele{
      */
     @Override
     public void modeleMisAJour(Object source){
-        System.out.println("ok");
+        this.miseAJourTexte();
     }
 
 
