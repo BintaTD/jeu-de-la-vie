@@ -152,6 +152,15 @@ public class Conway extends Grille implements Jeu{
         this.ecouteurs.add(e);
     }
 
+    /**
+     * Retrait d'un Ecouteur dans la liste des ecouteurs 
+     * 
+     * @param e un ecouteur
+     */
+    @Override
+    public void retraitEcouteur(EcouteurModele e){
+        this.ecouteurs.remove(e);
+    }
 
 
 }
