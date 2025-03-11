@@ -1,4 +1,4 @@
-package util;
+package projet.util;
 
 public interface EcouteurModele {
     

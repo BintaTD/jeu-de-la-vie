@@ -1,6 +1,4 @@
-package util;
-
-import util.EcouteurModele;
+package projet.util;
 
 public interface ModeleEcoutable {
     
