@@ -8,23 +8,20 @@ import java.awt.Color;
 import javax.swing.JButton;
 
 import projet.game.*;
-import projet.affichage.canvas.*;;
 
 public class ButtonLancerConway extends JButton implements ActionListener{
     
     private Jeu jeu;
-    private CanvasAffichable canvas;
     private Boolean etat;
     private ThreadTraitementCoup thread;
 
-    public ButtonLancerConway(Jeu jeu, CanvasAffichable canvas){
+    public ButtonLancerConway(Jeu jeu){
         super("Lancer");
 
         // etat sera là pour savoir si c'est lancé ou non 
         this.etat = false;
 
         this.jeu = jeu;
-        this.canvas = canvas;
 
         // initialisation de couleur 
         this.setBackground(Color.GREEN);
