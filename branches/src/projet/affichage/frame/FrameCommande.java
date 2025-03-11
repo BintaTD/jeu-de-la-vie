@@ -37,6 +37,8 @@ public class FrameCommande extends JFrame implements ActionListener{
         this.buttonInfo = new JButton("Infos");
         this.buttonInfo.addActionListener(this);
 
+        cp.add(this.buttonInfo);
+
         //Pour la gestion de la fermeture de la Frame
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
