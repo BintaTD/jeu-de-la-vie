@@ -33,7 +33,7 @@ public class LancementConway {
         new FrameConway(canvas);
 
         // Création de la Frame de commande 
-        new FrameCommande(jeu, canvas);
+        new FrameCommande(jeu);
 
     }
 
