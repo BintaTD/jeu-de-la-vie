@@ -2,6 +2,7 @@ package projet.game;
 
 import projet.element.Element;
 import projet.util.*;
+import util.ModeleEcoutable;
 
 public interface Jeu extends ModeleEcoutable {
 
@@ -18,6 +19,13 @@ public interface Jeu extends ModeleEcoutable {
      * @return le nombre de colonne
      */
     int getNbColonne();
+
+    /**
+     * Retourne le nombre d'élément vivantes dans le jeu
+     * 
+     * @return le nombre d'élément vivant 
+     */
+    int getNbVivant();
 
     /**
      * retourne l'élément présent à cette position dans le jeu
