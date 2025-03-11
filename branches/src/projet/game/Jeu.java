@@ -2,7 +2,6 @@ package projet.game;
 
 import projet.element.Element;
 import projet.util.*;
-import util.ModeleEcoutable;
 
 public interface Jeu extends ModeleEcoutable {
 
