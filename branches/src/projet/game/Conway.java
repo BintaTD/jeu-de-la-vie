@@ -142,4 +142,16 @@ public class Conway extends Grille implements Jeu{
         return copy;
     }
 
+    /**
+     * Ajout d'un Ecouteur dans la liste des ecouteurs
+     * 
+     * @param e un ecouteur
+     */
+    @Override
+    public void ajoutEcouteur(EcouteurModele e){
+        this.ecouteurs.add(e);
+    }
+
+
+
 }
