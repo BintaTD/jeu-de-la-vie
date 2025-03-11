@@ -1,8 +1,9 @@
 package projet.game;
 
 import projet.element.Element;
+import projet.util.*;
 
-public interface Jeu {
+public interface Jeu extends ModeleEcoutable {
 
     /**
      * retourne le nombre de ligne du jeu
