@@ -42,6 +42,12 @@ public interface Jeu extends ModeleEcoutable {
     void coup();
 
     /**
+     * Vide l'intégraliter du jeu 
+     * Met tout les Elements à mort 
+     */
+    void vider();
+
+    /**
      * créer une copie du jeu 
      * 
      * @return une copie du jeu 
