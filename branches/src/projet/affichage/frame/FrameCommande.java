@@ -4,17 +4,15 @@ import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
-import affichage.button.ButtonCoupConway;
-import affichage.button.ButtonLancerConway;
-import game.Jeu;
-
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 import projet.game.*;
 import projet.affichage.canvas.*;
 import projet.affichage.button.*;
 
-public class FrameCommande extends JFrame {
+public class FrameCommande extends JFrame implements ActionListener{
 
     private JButton buttonInfo;
     
@@ -37,6 +35,7 @@ public class FrameCommande extends JFrame {
 
         //Création du bouton infos 
         this.buttonInfo = new JButton("Infos");
+        this.buttonInfo.addActionListener(this);
 
         //Pour la gestion de la fermeture de la Frame
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -47,6 +46,13 @@ public class FrameCommande extends JFrame {
         this.pack();
         this.setVisible(true);
 
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e){
+        if(e.getSource() == this.buttonInfo){
+            System.out.println("ok");
+        }
     }
 
 
