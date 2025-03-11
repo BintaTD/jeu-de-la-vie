@@ -1,6 +1,7 @@
 package projet.affichage.frame;
 
 import javax.swing.JFrame;
+import javax.swing.JPanel;
 import java.awt.*;
 
 import projet.game.*;
@@ -13,13 +14,21 @@ public class FrameCommande extends JFrame {
         super("Commandes du jeu de la vie");
 
         Container cp = this.getContentPane();
-        cp.setLayout(new GridLayout(1, 2));
+        cp.setLayout(new GridLayout(2, 1));
+
+        //Pour afficher tout les boutons en haut 
+        JPanel containerToutBouton = new JPanel();
+        containerToutBouton.setLayout(new GridLayout(1, 2));
+        cp.add(containerToutBouton);
 
         // Ajout du bouton coup à la Frame
-        cp.add(new ButtonCoupConway(jeu));
+        containerToutBouton.add(new ButtonCoupConway(jeu));
 
         // Ajout du bouton de lancement de la boucle 
-        cp.add(new ButtonLancerConway(jeu));
+        containerToutBouton.add(new ButtonLancerConway(jeu));
+
+
+        
 
         //Pour la gestion de la fermeture de la Frame
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
