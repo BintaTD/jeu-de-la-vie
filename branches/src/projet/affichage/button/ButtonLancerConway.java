@@ -57,7 +57,7 @@ public class ButtonLancerConway extends JButton implements ActionListener{
 
 
             System.out.println("lancé");
-            this.thread = new ThreadTraitementCoup(this.jeu, this.canvas);
+            this.thread = new ThreadTraitementCoup(this.jeu);
             this.thread.setEtat();
             this.thread.start();
         }
