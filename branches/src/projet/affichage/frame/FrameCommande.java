@@ -9,17 +9,17 @@ import projet.affichage.button.*;
 
 public class FrameCommande extends JFrame {
     
-    public FrameCommande(Jeu jeu, CanvasAffichable canvas){
+    public FrameCommande(Jeu jeu){
         super("Commandes du jeu de la vie");
 
         Container cp = this.getContentPane();
         cp.setLayout(new GridLayout(1, 2));
 
         // Ajout du bouton coup à la Frame
-        cp.add(new ButtonCoupConway(jeu, canvas));
+        cp.add(new ButtonCoupConway(jeu));
 
         // Ajout du bouton de lancement de la boucle 
-        cp.add(new ButtonLancerConway(jeu, canvas));
+        cp.add(new ButtonLancerConway(jeu));
 
         //Pour la gestion de la fermeture de la Frame
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
