@@ -1,7 +1,6 @@
 package projet.rules;
 import projet.element.Element;
 
-
 public class Regles{
 
     private static int[] NAISSANCE = {3};
