@@ -1,8 +1,8 @@
 package projet.game;
 import java.awt.Color;
-
 import projet.element.Element;
 import projet.element.Human;
+import java.util.Random;
 public class Grille{
 
     //Nombre de ligne et de colonnes de la grille
@@ -17,9 +17,28 @@ public class Grille{
 		this.nb_ligne=nb_ligne;
         this.nb_colonne=nb_colonne;
         this.grille=new Element [nb_ligne][nb_colonne];//Initialisation de la grille
+        this.init();
         
 	}
 
+    /**
+     * methode pour initialiser  la grille
+     * 
+     * initialise la grille avec des humans  la grille
+     */
+    public void init() {
+        for (int i=0; i < this.nb_ligne; i++){
+            for (int j=0; j < this.nb_colonne; j++){
+                this.grille[i][j]= new Human(this.getNombre(i, j));
+            }
+        }
+    }
+
+    /**
+     * methode pour afficher la grille
+     * 
+     *affiche toute la grille
+     */
     public void afficherGrille() {
         for (int i = 0; i < nb_ligne; i++) {
             for (int j = 0; j < nb_colonne; j++) {
@@ -36,9 +55,29 @@ public class Grille{
         }
     }
 
-    
 
+    /**
+     * methode pour remplir la grille
+     * 
+     * remplit la grille
+     */
+    public void remplirGrille() {
+        for (int i = 0; i < nb_ligne; i++) {
+            for (int j = 0; j < nb_colonne; j++) {
+                grille[i][j]=new Element(Color.BLACK, i+j);
+                if (grille[i][j].getEtat()==false){
+                    grille[i][j].setEtat();
+                }
+            }
+            
+        }
+    }
 
+    /**
+     * methode pour vider la grille
+     * 
+     * vide entierement  la grille
+     */
     public void viderGrille() {
         for (int i = 0; i < nb_ligne; i++) {
             for (int j = 0; j < nb_colonne; j++) {
@@ -52,43 +91,81 @@ public class Grille{
     }
 
 
-    //Methode retournant toute la grille
+    /**
+     * guetteur de la grille
+     * 
+     * @return toute la grille
+     */
     public Element [][] getGrille(){
         return this.grille;  
     }
-    //Retourne le nombre de ligne de la grille
+
+    /**
+     * guetteur du nombre de ligne de la grille
+     * 
+     * @return  le nombre de ligne de la grille
+     */
     public int getNbLigne(){
         return this.nb_ligne;  
     }
 
-    //Retourne le nombre de colonne de la grille
+    /**
+     * guetteur du nombre de colonne de la grille
+     * 
+     * @return  le nombre de colonne de la grille
+     */
     public int getNbColonne(){
         return this.nb_colonne;  
     }
 
-    //Retourne les coordonnées (ligne,colonne) d'un index donné
+    /**
+     * methode pour obtenir les coordonnées d'un nombre
+     * @param nombre
+     * @return  les coordonnées (ligne,colonne) d'un index donné
+     */
     public int [] getCoordonnee(int nombre){
         int []res=new int [2];
         res[0]=nombre/nb_colonne; 
         res[1]=nombre%nb_colonne;
         return res;
     }
-    //retourne les nombres a partir des coordonnées données
+
+    /**
+     * methode pour obtenirles nombres a partir des coordonnées données
+     * @param ligne 
+     * @param colonne 
+     * @return  le nombre obtenu a partir des coordonnées(ligne,colonne)
+     */
     public int getNombre(int ligne, int colonne){
-        int nombre=ligne*this.nb_colonne+colonne;
+        int nombre=ligne*nb_colonne+colonne;
         return nombre;
     }
-    //Retourne l'element de la position donnée
+    
+    /**
+     * methode pour obtenir un élement a partir d'une position
+     * @param position
+     * @return  l'element de la position donnée
+     */
     public Element getElement(int position){
         int []res=getCoordonnee(position);
         return this.grille[res[0]][res[1]];
     }
 
+    /**
+     * methode pour passer d'un etat a un autre
+     * @param position
+     * change d'un etat a un autre
+     */
     public void switchElement(int position){
         getElement(position).setEtat();
     }
 
-    //Calcule le nombre de voisins vivants autour d'une cellule
+    /**
+     * methode pour obtenir le nombre de voisins vivants
+     * @param ligne 
+     * @param colonne
+     * @return  le nombre de voisins vivants autour d'une cellule
+     */
     public int nbVoisins(int ligne, int colonne) {
         int nb = 0; // Initialisation correcte
         for (int i = ligne - 1; i <= ligne + 1; i++) {
@@ -104,24 +181,43 @@ public class Grille{
         return nb;
     }
 
-    //Retourne une copie de la grille
+    /**
+     * methode pour creer de facon aleatoire des elements
+     * @param nbCell
+     * peuple aleatoirement la grille
+     */
+    public void bornRandomly(int nbCell){
+        Random rand= new Random();
+        for(int i=0; i<nbCell; i++){
+            int nombre=rand.nextInt(nbCell);
+            int []res=getCoordonnee(nombre);
+            int j=res[0];
+            int k=res[1];
+            if(!grille[j][k].getEtat()){
+                grille[j][k].setEtat();
+            }
+        }
+    }
+
+
+     /**
+     * methode pour copier la grille
+     * 
+     * @return une copie de la grille
+     */
+    //
     public Grille copy(){
         Grille copie=new Grille(this.nb_ligne, this.nb_colonne);
         for(int i=0; i<nb_ligne; i++){
             for(int j=0; j<nb_colonne; j++){
-                
-                int pos=getNombre(i, j);
-
-                copie.grille[i][j]=new Human(pos);
-
-                if (getElement(pos).getEtat()) {
-                    copie.grille[i][j].setEtat();
-                }
-            }
+            copie.grille[i][j] = new Element(this.grille[i][j].getCouleur(), this.grille[i][j].getPosition());            }
         }
         return copie;
     }
+ 
 
+    
+        
     
 
    

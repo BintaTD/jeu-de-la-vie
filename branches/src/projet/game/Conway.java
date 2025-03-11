@@ -6,6 +6,7 @@ import java.util.Random;
 
 import projet.rules.Regles;
 
+
 public class Conway extends Grille{
 
 
@@ -129,4 +130,6 @@ public class Conway extends Grille{
         this.grille=copieGrille.getGrille();
 
     }
+
+    
 }

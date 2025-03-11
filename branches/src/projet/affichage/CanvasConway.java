@@ -58,9 +58,12 @@ public class CanvasConway extends Canvas{
 
         int x = this.marge;
         int y = this.marge;
+        
 
         for (int i=0; i < this.jeu.getNbLigne(); i++){
+           
             for (int j=0; j< this.jeu.getNbColonne(); j++){
+                
                 //récupérartion de l'element
                 Element elt = this.jeu.getElement(this.jeu.getNombre(i, j));
                 //On regarde si l'element est vivant
@@ -75,7 +78,10 @@ public class CanvasConway extends Canvas{
                     g.fillRect(x, y, this.tailleCase, this.tailleCase);
                 }
                 // avancement du x pour tracer le prochain
+                g.setColor(Color.BLACK);
+                g.drawRect(x,y,this.tailleCase,this.tailleCase);
                 x = x + this.tailleCase;
+                
             }
             // remise à marge de x et saut de ligne pour y
             x = this.marge;

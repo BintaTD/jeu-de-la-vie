@@ -1,5 +1,6 @@
 
 package projet.game;
+<<<<<<< HEAD
 
 import projet.rules.Regles;
 import projet.element.Element;
@@ -7,6 +8,10 @@ import projet.element.Element;
 
 import projet.element.Human;
 
+=======
+
+import projet.rules.Regles;
+>>>>>>> affichage
 
 public class TestConway {
 

@@ -40,7 +40,7 @@ public class FrameConway extends JFrame{
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
 
-    public static void main(String[] args){
+    /*public static void main(String[] args){
         int[] r1 = {3};
         int[] r2 = {2, 3, 4};
         int[] r3 = {5, 6, 7, 8};
@@ -54,6 +54,6 @@ public class FrameConway extends JFrame{
 
         FrameConway frame = new FrameConway(canvas, b);
 
-    }
+    }*/
 
 }

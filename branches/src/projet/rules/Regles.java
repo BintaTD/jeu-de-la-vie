@@ -1,4 +1,5 @@
 package projet.rules;
+import projet.element.Element;
 
 
 public class Regles{
@@ -38,11 +39,7 @@ public class Regles{
         return this.mort;
     }
 
-
-    
-
     public boolean contient(int[] liste, int n)
-
     {/*Fonction pour regarder si un chiffre est dans la liste */
         
         for(int i=0;i<liste.length;i++)
@@ -70,4 +67,5 @@ public class Regles{
         /*Sinon rien */
         return 0;
     }
+   
 }
