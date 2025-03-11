@@ -2,9 +2,11 @@ package projet.affichage.frame;
 
 import javax.swing.JFrame;
 
+import game.Jeu;
 import projet.game.*;
+import projet.util.EcouteurModele;
 
-public class FrameInfosConway extends JFrame {
+public class FrameInfosConway extends JFrame implements EcouteurModele{
 
     private Jeu jeu;
 
@@ -13,5 +15,16 @@ public class FrameInfosConway extends JFrame {
 
         this.jeu = jeu;
     }
+
+    /**
+     * Remise à jour toutes les informations à jour suite au changement du jeu
+     * 
+     * @param source la source de la mise à jour
+     */
+    @Override
+    public void modeleMisAJour(Object source){
+        System.out.println("ok");
+    }
+
 
 }
