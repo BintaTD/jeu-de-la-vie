@@ -8,7 +8,6 @@ import java.util.Random;
 
 import projet.rules.Regles;
 import projet.util.*;
-import util.EcouteurModele;
 
 public class Conway extends Grille implements Jeu{
 
