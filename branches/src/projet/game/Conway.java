@@ -62,6 +62,7 @@ public class Conway extends Grille implements Jeu{
             
         }
         this.nb_vivants=0;
+        this.fireChangement();
     }
 
     public void naissance(int i,int j){
