@@ -8,6 +8,7 @@ import java.util.Random;
 
 import projet.rules.Regles;
 import projet.util.*;
+import util.EcouteurModele;
 
 public class Conway extends Grille implements Jeu{
 
@@ -162,5 +163,14 @@ public class Conway extends Grille implements Jeu{
         this.ecouteurs.remove(e);
     }
 
+    /**
+     * Prévuiens tout les ecouteurs qui écoutent le jeu que le jeu à changer
+     * et qu'il faut se mettre à jour 
+     */
+    protected void fireChangement(){
+        for(projet.util.EcouteurModele e : this.ecouteurs){
+            e.modeleMisAJour(this);
+        }
+    }
 
 }
