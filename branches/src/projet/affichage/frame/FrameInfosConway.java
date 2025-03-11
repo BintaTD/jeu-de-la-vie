@@ -19,6 +19,9 @@ public class FrameInfosConway extends JFrame implements EcouteurModele{
         this.texteNBVivant = new JLabel();
     }
 
+    public void miseAJourTexte(){
+        this.texteNBVivant.setText("Nombre d'éléments vivant : " + this.jeu.getNbVivant());
+    }
 
     /**
      * Remise à jour toutes les informations à jour suite au changement du jeu
