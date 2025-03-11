@@ -47,11 +47,14 @@ public class Conway extends Grille implements Jeu{
         this.nb_vivants=this.nb_colonne*this.nb_ligne;
     }
 
-
-    public void viderGrille() {
+    /**
+     * Vide l'intégraliter du jeu 
+     * Met tout les Elements à mort 
+     */
+    @Override
+    public void vider() {
         for (int i = 0; i < this.nb_ligne; i++) {
             for (int j = 0; j < this.nb_colonne; j++) {
-                this.grille[i][j]=new Human(i+j);
                 if (this.grille[i][j].getEtat()==true){
                     this.grille[i][j].setEtat();
                 }
