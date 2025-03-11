@@ -198,6 +198,7 @@ public class Grille{
         }
     }
 
+
      /**
      * methode pour copier la grille
      * 
@@ -208,13 +209,50 @@ public class Grille{
         Grille copie=new Grille(this.nb_ligne, this.nb_colonne);
         for(int i=0; i<nb_ligne; i++){
             for(int j=0; j<nb_colonne; j++){
-                copie.grille[i][j]=this.grille[i][j];
-            }
+            copie.grille[i][j] = new Element(this.grille[i][j].getCouleur(), this.grille[i][j].getPosition());            }
         }
         return copie;
     }
+ 
 
-    
+    /*public void Margolus(int generation){
+        boolean changer;
+        if(generation % 2 ==1){
+            changer=true;
+        } 
+        else{
+            changer=false;
+        }
+        int debutX;
+        int debutY;
+        if(changer){
+            debutX=1;
+            debutY=1;
+        }
+        else{
+            debutX=0;
+            debutY=0;
+        }
+        Grille margo = this.copy();
+        for (int i = debutY; i < nb_ligne; i++) {
+            for (int j = debutX; j < nb_colonne; j++) { // Correction ici, j doit être dans la boucle intérieure
+                Element first = grille[i][j];
+                Element second = grille[i][j + 1];
+                Element third = grille[i + 1][j];
+                Element fourth = grille[i + 1][j + 1];
+
+                Element[] margolus = Regles.applyMargolus(new Element[]{first, second, third, fourth});
+                margo.grille[i][j] = margolus[0];
+                margo.grille[i][j + 1] = margolus[1];
+                margo.grille[i + 1][j] = margolus[2];
+                margo.grille[i + 1][j + 1] = margolus[3];
+            }
+
+
+        }
+        grille=margo;
+        
+    }*/
 
    
 

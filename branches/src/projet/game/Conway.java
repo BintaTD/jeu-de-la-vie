@@ -57,4 +57,13 @@ public class Conway extends Grille{
         this.grille=copieGrille.getGrille();
 
     }
+
+    /*public void jouer(int g){
+        if(g%5==0){
+            grille.Margolus(g);
+        }
+        else{
+            grille.coup();
+        }
+    }*/
 }
