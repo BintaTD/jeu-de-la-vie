@@ -1,6 +1,6 @@
 
 package projet.game;
-<<<<<<< HEAD
+
 
 import projet.rules.Regles;
 import projet.element.Element;
@@ -8,10 +8,7 @@ import projet.element.Element;
 
 import projet.element.Human;
 
-=======
 
-import projet.rules.Regles;
->>>>>>> affichage
 
 public class TestConway {
 
@@ -93,7 +90,7 @@ public class TestConway {
         System.out.println("Grille remplie \n");
         //test.afficherGrille();
         System.out.println("Coup executé \n");
-        test.Coup();
+        test.coup();
         test.afficherGrille();
 
 

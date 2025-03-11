@@ -56,20 +56,19 @@ public class Grille{
     }
 
 
+
+
+    
     /**
-     * methode pour remplir la grille
-     * 
-     * remplit la grille
+     * fonction qui initialise toute la grille avec des Human
+     * /!\ fonction temporaire, ne doit pas créer que des Human
      */
-    public void remplirGrille() {
-        for (int i = 0; i < nb_ligne; i++) {
-            for (int j = 0; j < nb_colonne; j++) {
-                grille[i][j]=new Element(Color.BLACK, i+j);
-                if (grille[i][j].getEtat()==false){
-                    grille[i][j].setEtat();
-                }
+    public void init() {
+        for (int i=0; i < this.nb_ligne; i++){
+            for (int j=0; j < this.nb_colonne; j++){
+                this.grille[i][j] = new Human(this.getNombre(i, j));
             }
-            
+
         }
     }
 
@@ -81,7 +80,6 @@ public class Grille{
     public void viderGrille() {
         for (int i = 0; i < nb_ligne; i++) {
             for (int j = 0; j < nb_colonne; j++) {
-                grille[i][j]=new Element(Color.BLACK, i+j);
                 if (grille[i][j].getEtat()==true){
                     grille[i][j].setEtat();
                 }
