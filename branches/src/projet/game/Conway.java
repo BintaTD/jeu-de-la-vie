@@ -27,9 +27,14 @@ public class Conway extends Grille implements Jeu{
     }
 
 
-
+    /**
+     * Retourne le nombre d'élément vivantes dans le jeu
+     * 
+     * @return le nombre d'élément vivant 
+     */
+    @Override
     public int getNbVivant()
-    {/*Retourne le nombre de Cases vivantes */
+    {
         return this.nb_vivants;
     }
 
