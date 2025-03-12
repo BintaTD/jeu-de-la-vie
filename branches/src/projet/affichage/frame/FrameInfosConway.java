@@ -6,6 +6,7 @@ import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.event.ContainerAdapter;
 
+import javax.swing.BorderFactory;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -34,14 +35,13 @@ public class FrameInfosConway extends JFrame implements EcouteurModele{
         JPanel contenairNnVivant = new JPanel();
         contenairNnVivant.setLayout(new BorderLayout());
         cp.add(contenairNnVivant);
+
         // add le jLabel et faire un setLayout
+        contenairNnVivant.add(new JLabel("Nombre d'éléments vivant : "), BorderLayout.CENTER);
+        contenairNnVivant.add(this.texteNBVivant, BorderLayout.EAST);
 
         // mise à jour du texte à la création
         this.miseAJourTexte();
-
-        //Dimension par défaut 
-        this.setPreferredSize(new Dimension(100, 20));
-        this.setMinimumSize(new Dimension(100, 20));
 
         // Pour faire en sorte de ne pas pouvoir mettre la fenetre en grand
         this.setResizable(false);
@@ -51,7 +51,7 @@ public class FrameInfosConway extends JFrame implements EcouteurModele{
     }
 
     public void miseAJourTexte(){
-        this.texteNBVivant.setText("Nombre d'éléments vivant : " + this.jeu.getNbVivant());
+        this.texteNBVivant.setText(Integer.toString(this.jeu.getNbVivant()));
     }
 
     /**
