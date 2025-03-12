@@ -38,13 +38,11 @@ public class LancementConway {
     }
 
     public static void main(String[] args){
-        Conway jeu = new Conway(new Regles(), 2, 50, 50);
-        jeu.remplirGrille();
-        jeu.viderGrille();
-        jeu.getGrille()[0][0].setEtat();
-        jeu.getGrille()[5][5].setEtat();
-        jeu.getGrille()[5][6].setEtat();
-        jeu.getGrille()[5][4].setEtat();
+        Conway jeu = new Conway(new Regles(), 0, 50, 50);
+        jeu.naissance(0, 0);
+        jeu.naissance(5, 5);
+        jeu.naissance(5, 6);
+        jeu.naissance(5, 4);
         
         new LancementConway(jeu, 1);
     }
