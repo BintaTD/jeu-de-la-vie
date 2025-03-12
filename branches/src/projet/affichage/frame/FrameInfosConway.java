@@ -1,5 +1,7 @@
 package projet.affichage.frame;
 
+import java.awt.Dimension;
+
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 
@@ -18,8 +20,23 @@ public class FrameInfosConway extends JFrame implements EcouteurModele{
         this.jeu = jeu;
         this.texteNBVivant = new JLabel();
 
+        // abonnement au jeu 
+        this.jeu.ajoutEcouteur(this);
+
+        // add le jLabel et faire un setLayout
+
         // mise à jour du texte à la création
         this.miseAJourTexte();
+
+        //Dimension par défaut 
+        this.setPreferredSize(new Dimension(100, 20));
+        this.setMinimumSize(new Dimension(100, 20));
+
+        // Pour faire en sorte de ne pas pouvoir mettre la fenetre en grand
+        this.setResizable(false);
+
+        this.pack();
+        this.setVisible(true);
     }
 
     public void miseAJourTexte(){
