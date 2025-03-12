@@ -1,9 +1,14 @@
 package projet.affichage.frame;
 
+import java.awt.BorderLayout;
+import java.awt.Container;
 import java.awt.Dimension;
+import java.awt.GridLayout;
+import java.awt.event.ContainerAdapter;
 
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JPanel;
 
 import projet.game.*;
 import projet.util.EcouteurModele;
@@ -23,6 +28,12 @@ public class FrameInfosConway extends JFrame implements EcouteurModele{
         // abonnement au jeu 
         this.jeu.ajoutEcouteur(this);
 
+        Container cp = this.getContentPane();
+        cp.setLayout(new GridLayout(2,1));
+
+        JPanel contenairNnVivant = new JPanel();
+        contenairNnVivant.setLayout(new BorderLayout());
+        cp.add(contenairNnVivant);
         // add le jLabel et faire un setLayout
 
         // mise à jour du texte à la création
