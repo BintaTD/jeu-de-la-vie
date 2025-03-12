@@ -13,4 +13,8 @@ public class ButtonFermerFrame extends JButton implements ActionListener{
         this.frameMere = frame;
     }
 
+    @Override
+    public void actionPerformed(ActionEvent e){
+        this.frameMere.dispose();
+    }
 }
