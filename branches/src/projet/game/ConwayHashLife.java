@@ -144,6 +144,8 @@ public class ConwayHashLife extends Grille{
             noeudToGrille(arbre.getNe() , x + moitié, y, moitié);
             noeudToGrille(arbre.getSo() , x, y + moitié, moitié);
             noeudToGrille(arbre.getSe() , x + moitié, y + moitié, moitié);
+
+            
         }
 
         
