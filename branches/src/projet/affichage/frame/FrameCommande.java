@@ -15,6 +15,7 @@ import projet.affichage.button.*;
 public class FrameCommande extends JFrame implements ActionListener{
 
     private JButton buttonInfo;
+    private JButton buttonAjout;
     private Jeu jeu;
     
     public FrameCommande(Jeu jeu){
@@ -22,11 +23,11 @@ public class FrameCommande extends JFrame implements ActionListener{
         this.jeu = jeu;
 
         Container cp = this.getContentPane();
-        cp.setLayout(new GridLayout(3, 1));
+        cp.setLayout(new GridLayout(2, 1));
 
         //Pour afficher tout les boutons en haut 
         JPanel containerToutBouton = new JPanel();
-        containerToutBouton.setLayout(new GridLayout(1, 3));
+        containerToutBouton.setLayout(new GridLayout(1, 4));
         cp.add(containerToutBouton);
 
         /////////// Ajout des boutons dans le première partie /////////////////
@@ -46,6 +47,13 @@ public class FrameCommande extends JFrame implements ActionListener{
         this.buttonInfo.addActionListener(this);
 
         cp.add(this.buttonInfo);
+
+        //Création du bouton ajout
+        this.buttonAjout = new JButton("Ajout");
+        this.buttonAjout.addActionListener(this);
+
+        cp.add(this.buttonAjout);
+
 
         //Pour la gestion de la fermeture de la Frame
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
