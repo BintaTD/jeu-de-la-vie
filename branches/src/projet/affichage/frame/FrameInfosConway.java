@@ -11,6 +11,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import projet.affichage.button.ButtonFermerFrame;
 import projet.game.*;
 import projet.util.EcouteurModele;
 
@@ -35,6 +36,7 @@ public class FrameInfosConway extends JFrame implements EcouteurModele{
         JPanel contenairNnVivant = new JPanel();
         contenairNnVivant.setLayout(new BorderLayout());
         cp.add(contenairNnVivant);
+        cp.add(new ButtonFermerFrame(this));
 
         // add le jLabel et faire un setLayout
         contenairNnVivant.add(new JLabel("Nombre d'éléments vivant : "), BorderLayout.CENTER);
@@ -63,6 +65,5 @@ public class FrameInfosConway extends JFrame implements EcouteurModele{
     public void modeleMisAJour(Object source){
         this.miseAJourTexte();
     }
-
 
 }
