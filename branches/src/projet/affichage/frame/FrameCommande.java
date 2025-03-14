@@ -23,7 +23,7 @@ public class FrameCommande extends JFrame implements ActionListener{
         this.jeu = jeu;
 
         Container cp = this.getContentPane();
-        cp.setLayout(new GridLayout(2, 1));
+        cp.setLayout(new GridLayout(3, 1));
 
         //Pour afficher tout les boutons en haut 
         JPanel containerToutBouton = new JPanel();
@@ -40,20 +40,20 @@ public class FrameCommande extends JFrame implements ActionListener{
 
         //Ajout du button pour vider le jeu 
         containerToutBouton.add(new ButtonViderConway(jeu));
-        ////////////////////////////////::
+        //////////////////////////////////
+
+
+        //Création du bouton ajout
+        this.buttonAjout = new JButton("Ajout");
+        this.buttonAjout.addActionListener(this);
+
+        containerToutBouton.add(this.buttonAjout);
 
         //Création du bouton infos 
         this.buttonInfo = new JButton("Infos");
         this.buttonInfo.addActionListener(this);
 
         cp.add(this.buttonInfo);
-
-        //Création du bouton ajout
-        this.buttonAjout = new JButton("Ajout");
-        this.buttonAjout.addActionListener(this);
-
-        cp.add(this.buttonAjout);
-
 
         //Pour la gestion de la fermeture de la Frame
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -73,6 +73,9 @@ public class FrameCommande extends JFrame implements ActionListener{
     public void actionPerformed(ActionEvent e){
         if(e.getSource() == this.buttonInfo){
             new FrameInfosConway(this.jeu);
+        }
+        else if (e.getSource() == this.buttonAjout){
+            System.out.println("ajout");
         }
     }
 
