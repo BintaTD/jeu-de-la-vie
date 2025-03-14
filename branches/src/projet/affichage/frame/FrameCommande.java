@@ -22,7 +22,7 @@ public class FrameCommande extends JFrame implements ActionListener{
         this.jeu = jeu;
 
         Container cp = this.getContentPane();
-        cp.setLayout(new GridLayout(2, 1));
+        cp.setLayout(new GridLayout(3, 1));
 
         //Pour afficher tout les boutons en haut 
         JPanel containerToutBouton = new JPanel();
@@ -50,6 +50,9 @@ public class FrameCommande extends JFrame implements ActionListener{
         //Pour la gestion de la fermeture de la Frame
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
+        // Ajout du bouton fermer 
+        cp.add(new ButtonFermerFrame(this));
+
         // Pour faire en sorte de ne pas pouvoir mettre la fenetre en grand
         this.setResizable(false);
 
@@ -64,6 +67,5 @@ public class FrameCommande extends JFrame implements ActionListener{
             new FrameInfosConway(this.jeu);
         }
     }
-
 
 }
