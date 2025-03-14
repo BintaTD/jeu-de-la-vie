@@ -68,4 +68,14 @@ public class FrameCommande extends JFrame implements ActionListener{
         }
     }
 
+    /**
+     * Rédéfini la méthode dispose de JFrame
+     * Ferme l'application en plus de fermer la Frame
+     */
+    @Override
+    public void dispose(){
+        super.dispose();
+        System.exit(0);
+    }
+
 }
