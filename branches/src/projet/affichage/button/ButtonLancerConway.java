@@ -49,11 +49,9 @@ public class ButtonLancerConway extends JButton implements ActionListener{
         else{
             // le bouton est inactif
             this.setBackground(Color.RED);
-            this.setText("Arrêter");
+            this.setText("Stop");
             this.setEtat();
 
-
-            System.out.println("lancé");
             this.thread = new ThreadTraitementCoup(this.jeu);
             this.thread.setEtat();
             this.thread.start();
