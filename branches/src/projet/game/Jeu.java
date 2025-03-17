@@ -1,8 +1,9 @@
 package projet.game;
 
 import projet.element.Element;
+import projet.util.*;
 
-public interface Jeu {
+public interface Jeu extends ModeleEcoutable {
 
     /**
      * retourne le nombre de ligne du jeu
@@ -17,6 +18,13 @@ public interface Jeu {
      * @return le nombre de colonne
      */
     int getNbColonne();
+
+    /**
+     * Retourne le nombre d'élément vivantes dans le jeu
+     * 
+     * @return le nombre d'élément vivant 
+     */
+    int getNbVivant();
 
     /**
      * retourne l'élément présent à cette position dans le jeu
@@ -39,6 +47,19 @@ public interface Jeu {
      * Exécute un coup selon la régle du jeu
      */
     void coup();
+
+    /**
+     * Vide l'intégraliter du jeu 
+     * Met tout les Elements à mort 
+     */
+    void vider();
+
+    /**
+     * créer une copie du jeu 
+     * 
+     * @return une copie du jeu 
+     */
+    Jeu copyJeu();
     
 } 
   

@@ -1,4 +1,4 @@
-package projet.affichage;
+package projet.affichage.frame;
 
 import java.awt.*;
 import javax.swing.JFrame;
@@ -7,6 +7,8 @@ import java.awt.Toolkit;
 
 import projet.game.*;
 import projet.rules.Regles;
+import projet.affichage.canvas.*;
+
 
 public class FrameConway extends JFrame{
     
@@ -30,7 +32,7 @@ public class FrameConway extends JFrame{
             x= 0;
         }
         this.setLocation(x, 0);
-        System.out.println(tailleEcran.getHeight() + " " + tailleEcran.getWidth());
+        //System.out.println(tailleEcran.getHeight() + " " + tailleEcran.getWidth());
 
 
         Container cp = this.getContentPane();

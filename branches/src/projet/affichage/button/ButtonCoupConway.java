@@ -1,4 +1,4 @@
-package projet.affichage;
+package projet.affichage.button;
 
 import javax.swing.JButton;
 
@@ -11,13 +11,11 @@ import projet.game.Jeu;
 public class ButtonCoupConway extends JButton implements ActionListener {
     
     private Jeu jeu;
-    private CanvasAffichable canvas;
 
-    public ButtonCoupConway(Jeu jeu, CanvasAffichable canvas){
+    public ButtonCoupConway(Jeu jeu){
         super("Coup");
         
         this.jeu = jeu;
-        this.canvas = canvas;
 
         this.addActionListener(this);
     }
@@ -25,6 +23,5 @@ public class ButtonCoupConway extends JButton implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e){
         this.jeu.coup();
-        this.canvas.repaint();
     }
 }

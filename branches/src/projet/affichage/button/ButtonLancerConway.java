@@ -1,4 +1,4 @@
-package projet.affichage;
+package projet.affichage.button;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -9,21 +9,19 @@ import javax.swing.JButton;
 
 import projet.game.*;
 
-
 public class ButtonLancerConway extends JButton implements ActionListener{
     
     private Jeu jeu;
-    private CanvasAffichable canvas;
     private Boolean etat;
+    private ThreadTraitementCoup thread;
 
-    public ButtonLancerConway(Jeu jeu, CanvasAffichable canvas){
+    public ButtonLancerConway(Jeu jeu){
         super("Lancer");
 
         // etat sera là pour savoir si c'est lancé ou non 
         this.etat = false;
 
         this.jeu = jeu;
-        this.canvas = canvas;
 
         // initialisation de couleur 
         this.setBackground(Color.GREEN);
@@ -46,12 +44,17 @@ public class ButtonLancerConway extends JButton implements ActionListener{
             this.setBackground(Color.GREEN);
             this.setText("Lancer");
             this.setEtat();
+            this.thread.setEtat();
         }
         else{
             // le bouton est inactif
             this.setBackground(Color.RED);
-            this.setText("Arrêter");
+            this.setText("Stop");
             this.setEtat();
+
+            this.thread = new ThreadTraitementCoup(this.jeu);
+            this.thread.setEtat();
+            this.thread.start();
         }
     }
 }

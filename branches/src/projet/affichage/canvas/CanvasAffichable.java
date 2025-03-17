@@ -1,8 +1,10 @@
-package projet.affichage;
+package projet.affichage.canvas;
 
 import java.awt.*;
 
-public interface CanvasAffichable{
+import projet.util.EcouteurModele;
+
+public interface CanvasAffichable extends EcouteurModele{
 
      /**
      * calcul la longueur du canvas selon la marge et la taille des cases

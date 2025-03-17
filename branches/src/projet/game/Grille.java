@@ -1,5 +1,10 @@
 package projet.game;
 import java.awt.Color;
+<<<<<<< HEAD
+=======
+import java.lang.annotation.ElementType;
+
+>>>>>>> affichageAmelioration
 import projet.element.Element;
 import projet.element.Human;
 import java.util.Random;
@@ -77,6 +82,9 @@ public class Grille{
         }
     }
 
+    public void setGrille(Element [][]  grille){
+        this.grille = grille;
+    }
 
     /**
      * guetteur de la grille
