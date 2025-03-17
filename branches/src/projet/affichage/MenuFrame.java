@@ -97,12 +97,7 @@ public class MenuFrame  extends JFrame implements ActionListener{
             int nbColonne=Integer.parseInt(texte2.getText());
             int nbCell=Integer.parseInt(texte3.getText());
             
-
-
-            int[] r1 = {3};
-            int[] r2 = {2, 3};
-            int[] r3 = {0,1,4,5, 6, 7, 8};
-            Jeu jeu = new Conway(new Regles(r1, r2, r3), 2, nbLigne, nbColonne);
+            Jeu jeu = new Conway(new Regles(), 2, nbLigne, nbColonne);
 
             jeu.naissanceAleatoire(nbCell);
 
