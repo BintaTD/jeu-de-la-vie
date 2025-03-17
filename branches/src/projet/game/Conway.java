@@ -11,7 +11,7 @@ import projet.util.*;
 
 
 
-public class Conway extends Grille{
+public class Conway extends Grille implements Jeu{
 
     private static final int VERSION = 1;
 
@@ -151,9 +151,6 @@ public class Conway extends Grille{
         this.fireChangement();
     }
 
-<<<<<<< HEAD
-    
-=======
     @Override
     public Jeu copyJeu(){
         Conway copy = new Conway(this.regles, this.nb_vivants, super.getNbLigne(), super.getNbColonne());
@@ -190,6 +187,4 @@ public class Conway extends Grille{
             e.modeleMisAJour(this);
         }
     }
-
->>>>>>> affichageAmelioration
 }

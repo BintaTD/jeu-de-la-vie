@@ -1,6 +1,5 @@
 package projet.affichage;
 
-import projet.game.Grille;
 import javax.swing.*;
 
 import java.awt.*;
@@ -103,16 +102,11 @@ public class MenuFrame  extends JFrame implements ActionListener{
             int[] r1 = {3};
             int[] r2 = {2, 3};
             int[] r3 = {0,1,4,5, 6, 7, 8};
-            Conway jeu = new Conway(new Regles(r1, r2, r3), 2, nbLigne, nbColonne);
+            Jeu jeu = new Conway(new Regles(r1, r2, r3), 2, nbLigne, nbColonne);
 
-            jeu.bornRandomly(nbCell);
+            jeu.naissanceAleatoire(nbCell);
 
-            CanvasConway canvas = new CanvasConway(jeu, Color.WHITE, 20, 10);
-
-            ButtonCoupConway b = new ButtonCoupConway(jeu, canvas);
-            
-
-            FrameConway frame = new FrameConway(canvas, b);
+            new LancementConway(jeu, jeu.getVersion());
             
             this.dispose();
             System.out.println("BinT Tu GERES!");

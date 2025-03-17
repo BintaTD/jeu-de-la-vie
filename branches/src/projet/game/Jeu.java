@@ -6,6 +6,13 @@ import projet.util.*;
 public interface Jeu extends ModeleEcoutable {
 
     /**
+     * retourne la version du jeu
+     * 
+     * @return version du jeu 
+     */
+    int getVersion();
+
+    /**
      * retourne le nombre de ligne du jeu
      * 
      * @return le nombre de ligne
@@ -42,6 +49,14 @@ public interface Jeu extends ModeleEcoutable {
      * @return la position de la ligne et colonne donnée 
      */
     int getNombre(int ligne, int colonne);
+
+    /**
+     * Fait naître un nombre n d'éléments dans le jeu à des
+     * positions aléatoires
+     * 
+     * @param n le nombre d'éléments à faire naitre 
+     */
+    void naissanceAleatoire(int n);
 
     /**
      * Exécute un coup selon la régle du jeu
