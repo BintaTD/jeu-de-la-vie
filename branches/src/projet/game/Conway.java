@@ -79,7 +79,7 @@ public class Conway extends Grille implements Jeu{
         }
 
         this.nb_vivants+=1;
-
+        this.fireChangement();
     }
 
     public void naissanceAleatoire(int n){
