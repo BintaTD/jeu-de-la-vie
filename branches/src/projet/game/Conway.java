@@ -11,6 +11,7 @@ import projet.util.*;
 
 public class Conway extends Grille implements Jeu{
 
+    private static final int VERSION = 1;
 
     private Regles regles;
     private int nb_vivants;
@@ -26,6 +27,10 @@ public class Conway extends Grille implements Jeu{
         this.ecouteurs = new ArrayList<EcouteurModele>();
     }
 
+
+    public int getVersion(){
+        return Conway.VERSION;
+    }
 
     /**
      * Retourne le nombre d'élément vivantes dans le jeu
