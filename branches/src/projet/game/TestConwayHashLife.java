@@ -79,10 +79,14 @@ public class TestConwayHashLife {
 
         test.viderGrille();
         
-        for(int i=0; i < 20; i++){
+        /*for(int i=0; i < 20; i++){
             int l= (int)(Math.random() * 16);
             test.switchElement(l);
-        }
+        }*/
+
+       test.naissance(1,0);
+       test.naissance(1,1);
+       test.naissance(1,2);
 
         
         System.out.println("Grille remplie \n");

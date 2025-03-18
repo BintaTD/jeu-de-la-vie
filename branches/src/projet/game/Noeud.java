@@ -125,7 +125,7 @@ public class Noeud{
                 new Noeud(NCentre,NEst,NSud,NSudEst).evolution());
 
             
-            System.out.println("je passe");
+            
 
             return res;
     

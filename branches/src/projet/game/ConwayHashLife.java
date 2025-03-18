@@ -117,17 +117,20 @@ public class ConwayHashLife extends Grille{
             return arbre;
         }
 
-        int moitié =taille/2;
+        int moitie =taille/2;
 
-        return new Noeud(grilleToNoeud(x,y, moitié), 
-                         grilleToNoeud(x + moitié, y, moitié), 
-                         grilleToNoeud(x, y + moitié, moitié), 
-                         grilleToNoeud(x + moitié, y + moitié, moitié));
+        return new Noeud(grilleToNoeud(x,y, moitie), 
+                         grilleToNoeud(x , y + moitie, moitie), 
+                         grilleToNoeud(x + moitie, y , moitie), 
+                         grilleToNoeud(x + moitie, y + moitie, moitie));
 
     }
 
 
     public void noeudToGrille(Noeud arbre, int x, int y, int taille){
+
+        
+
         if(taille==1){
             if(arbre.estVide()){
                 mort(x, y);
@@ -138,12 +141,12 @@ public class ConwayHashLife extends Grille{
             
         }
         else{
-            int moitié=taille/2;
+            int moitie=taille/2;
 
-            noeudToGrille(arbre.getNo() , x, y, moitié);
-            noeudToGrille(arbre.getNe() , x + moitié, y, moitié);
-            noeudToGrille(arbre.getSo() , x, y + moitié, moitié);
-            noeudToGrille(arbre.getSe() , x + moitié, y + moitié, moitié);
+            noeudToGrille(arbre.getNo() ,x, y, moitie);
+            noeudToGrille(arbre.getNe() ,x ,y + moitie, moitie);
+            noeudToGrille(arbre.getSo() ,x + moitie,y, moitie);
+            noeudToGrille(arbre.getSe() ,x + moitie,y + moitie, moitie);
 
             
         }
@@ -158,6 +161,7 @@ public class ConwayHashLife extends Grille{
 
         Noeud arbre= grilleToNoeud(0,0,this.nb_ligne);
         arbre.coupHashLife();
+        viderGrille();
         noeudToGrille(arbre,0,0,this.nb_ligne);
 
     }
