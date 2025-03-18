@@ -1,4 +1,4 @@
-package projet.affichage;
+package projet.play;
 
 import javax.swing.*;
 
@@ -6,6 +6,7 @@ import java.awt.*;
 import java.awt.event.*;
 import projet.game.*;
 import projet.rules.Regles;
+import projet.affichage.*;
 
 public class MenuFrame  extends JFrame implements ActionListener{
     
