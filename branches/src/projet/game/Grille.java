@@ -202,7 +202,14 @@ public class Grille{
         Grille copie=new Grille(this.nb_ligne, this.nb_colonne);
         for(int i=0; i<nb_ligne; i++){
             for(int j=0; j<nb_colonne; j++){
-            copie.grille[i][j] = new Element(this.grille[i][j].getCouleur(), this.grille[i][j].getPosition());            }
+                            int pos=getNombre(i, j);
+
+                copie.grille[i][j]=new Human(pos);
+
+                if (getElement(pos).getEtat()) {
+                    copie.grille[i][j].setEtat();
+                }
+            }
         }
         return copie;
     }
