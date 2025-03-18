@@ -55,17 +55,43 @@ public class MenuFrame  extends JFrame implements ActionListener{
                 }
         });
 
-        panelNbLigne.setLayout(new BorderLayout());
-        panelNbLigne.add(texte1, BorderLayout.CENTER);
-        panelNbLigne.add(new JLabel("X"), BorderLayout.EAST);
+        panelNbLigne.setLayout(new GridBagLayout());
+        GridBagConstraints cPanelNbLigne = new GridBagConstraints();
 
-        panelNbColonne.setLayout(new BorderLayout());
-        panelNbColonne.add(texte2, BorderLayout.CENTER);
-        panelNbColonne.add(new JLabel("Y"), BorderLayout.EAST);
+        cPanelNbLigne.gridx = 0;
+        cPanelNbLigne.gridy = 0;
+        panelNbLigne.add(new JLabel("Nombre de lignes : "), cPanelNbLigne);
 
-        panelCellule.setLayout(new BorderLayout());
-        panelCellule.add(texte3, BorderLayout.CENTER);
-        panelCellule.add(new JLabel("C"), BorderLayout.EAST);
+        cPanelNbLigne.gridy = 1;
+        cPanelNbLigne.ipadx = 70;
+        cPanelNbLigne.ipady = 10;
+        panelNbLigne.add(texte1, cPanelNbLigne);
+
+
+        panelNbColonne.setLayout(new GridBagLayout());
+        GridBagConstraints cPanelNbColonne = new GridBagConstraints();
+
+        cPanelNbColonne.gridx = 0;
+        cPanelNbColonne.gridy = 0;
+        panelNbColonne.add(new JLabel("Nombre de colonnes : "), cPanelNbColonne);
+
+        cPanelNbColonne.gridy = 1;
+        cPanelNbColonne.ipadx = 70;
+        cPanelNbColonne.ipady = 10;
+        panelNbColonne.add(texte2, cPanelNbColonne);
+
+
+        panelCellule.setLayout(new GridBagLayout());
+        GridBagConstraints cPanelCellule = new GridBagConstraints();
+
+        cPanelCellule.gridx = 0;
+        cPanelCellule.gridy = 0;
+        panelCellule.add(new JLabel("Nombre d'éléments vivant au départ : "), cPanelCellule);
+
+        cPanelCellule.gridy = 1;
+        cPanelCellule.ipadx = 70;
+        cPanelCellule.ipady = 10;
+        panelCellule.add(texte3,cPanelCellule);
 
         panelJeu.setLayout(new GridLayout(1,1));
         JButton jeu = new JButton("Jouer");
