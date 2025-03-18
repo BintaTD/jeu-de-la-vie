@@ -38,7 +38,7 @@ public class LancementConway {
     }
 
     public static void main(String[] args){
-        Conway jeu = new Conway(new Regles(), 0, 50, 50);
+        Conway jeu = new Conway(new Regles(), 0, 8, 8);
         jeu.naissance(0, 0);
         jeu.naissance(5, 5);
         jeu.naissance(5, 6);

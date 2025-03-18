@@ -125,21 +125,21 @@ public class Conway extends Grille implements Jeu{
 
         for (int i = 0; i < this.nb_ligne; i++) {
             for (int j = 0; j < this.nb_colonne; j++) {
-                int nb_voisins=nbVoisins(i,j);
-                int futurEtat=this.regles.evolution(nb_voisins);
+                int nb_voisins=copieGrille.nbVoisins(i,j);
+                boolean etatActuel =copieGrille.getElement(c).getEtat();
+                System.out.println("cellule " + (c) + " avec " +(nb_voisins) +"voisins et d'état = " +(etatActuel));
+                int futurEtat=this.regles.evolution(nb_voisins, etatActuel);
 
-                boolean etatActuel =getElement(c).getEtat();
-
-                if (futurEtat == 1 && !etatActuel ){
+                if (futurEtat == 1){
                     System.out.println("naissance de la case " + (c) +" qui a "+ nb_voisins+ " voisins");
-                    copieGrille.switchElement(c);
+                    this.switchElement(c);
                     this.nb_vivants+=1;
                     
                 }
 
-                if (futurEtat == 2 && etatActuel ){
+                else if (futurEtat == 2){
                     System.out.println("mort de la case " + (c)+" qui a "+ nb_voisins+ " voisins");
-                    copieGrille.switchElement(c);
+                    this.switchElement(c);
                     this.nb_vivants-=1;
                 }
 
@@ -147,7 +147,7 @@ public class Conway extends Grille implements Jeu{
             }
         }
 
-        this.grille=copieGrille.getGrille();
+        //this.grille=copieGrille.getGrille();
         this.fireChangement();
     }
 

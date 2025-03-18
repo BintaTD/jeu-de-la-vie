@@ -164,14 +164,17 @@ public class Grille{
             for (int j = colonne - 1; j <= colonne + 1; j++) {
                 // Vérifier que i et j sont bien dans les bornes de la grille
                 if (i >= 0 && i < this.nb_ligne && j >= 0 && j < this.nb_colonne) {
-                    if (grille[i][j] != null && grille[i][j].getEtat()) {
-                        nb++;
+                    if (ligne != i || colonne != j) {
+                        if(grille[i][j] != null && grille[i][j].getEtat()){
+                            nb++;
+                        }  
                     }
                 }
             }
         }
         return nb;
     }
+
 
     /**
      * methode pour creer de facon aleatoire des elements
@@ -200,14 +203,14 @@ public class Grille{
     //
     public Grille copy(){
         Grille copie=new Grille(this.nb_ligne, this.nb_colonne);
+        Element[][] copieGrille = copie.getGrille();
         for(int i=0; i<nb_ligne; i++){
             for(int j=0; j<nb_colonne; j++){
-                            int pos=getNombre(i, j);
-
-                copie.grille[i][j]=new Human(pos);
+                int pos=getNombre(i, j);
+                copieGrille[i][j]=new Human(pos);
 
                 if (getElement(pos).getEtat()) {
-                    copie.grille[i][j].setEtat();
+                    copieGrille[i][j].setEtat();
                 }
             }
         }
