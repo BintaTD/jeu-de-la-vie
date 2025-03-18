@@ -51,6 +51,13 @@ public class Noeud{
         return this.se;
     }
 
+    public int getNiveau(){
+        return this.niveau;
+    }
+
+    public boolean getVivant(){
+        return this.vivant;
+    }
     public boolean estVide(){
 
         if (this.niveau == 0){
@@ -81,13 +88,13 @@ public class Noeud{
             }
             else{
                 Noeud res= petitNoeud();
-                res.voirNoeud();
+                voirNoeud(res);
                 return res;
             }
                 
         }
         else{
-
+            /*
             Noeud NNordOuest=this.no.centre();
             Noeud NNord=combine(this.no.ne,this.ne.no,this.no.se,this.ne.so).centre();
             Noeud NNordEst=this.ne.centre();
@@ -104,7 +111,7 @@ public class Noeud{
 
 
 
-            /* 
+             
             Noeud resultatNSudOuest= NNordOuest.evolution();
             Noeud resultatNSud= NSud.evolution();
             Noeud resultatNSudEst= NSudEst.evolution();
@@ -119,13 +126,15 @@ public class Noeud{
             
             
             Noeud res= new Noeud(
-                new Noeud(NNordOuest,NNord,NOuest,NCentre).evolution(),
-                new Noeud(NNord,NNordEst,NCentre,NEst).evolution(),
-                new Noeud(NOuest,NCentre,NSudOuest,NSud).evolution(),
-                new Noeud(NCentre,NEst,NSud,NSudEst).evolution());
+                getNo().evolution(),
+                getNe().evolution(),
+                getSo().evolution(),
+                getSo().evolution());
 
             
-            
+            voirNoeud(res);
+
+            System.out.println("je passe");
 
             return res;
     
@@ -139,51 +148,6 @@ public class Noeud{
     }
 
 
-
-    /* 
-    public Noeud newGen(){
-
-        System.out.println("Nouveau tour");
-        if (this.resultat != null){
-            return resultat;
-        }
-
-        System.out.println("je suis au niveau "+ this.niveau );
-
-        if (this.niveau == 2){
-            if (estVide()){
-                return this;
-            }
-            else{
-                return petitNoeud();
-            }
-                
-        }
-
-        
-
-        
-
-        Noeud n00 = this.no;
-        Noeud n01 = this.ne;
-        Noeud n10 = this.so;
-        Noeud n11 = this.se;
-
-        Noeud res= new Noeud(
-            n00.newGen(),
-            n01.newGen(),
-            n10.newGen(),
-            n11.newGen()
-        );
-
-        this.resultat= res;
-
-        return this.resultat;
-
-
-
-    }
-*/
 
     public Noeud petitNoeud() {
     // Construire un tableau 4x4 avec l'état actuel des cellules
@@ -239,7 +203,7 @@ public class Noeud{
                 nextGen[i][j] = false ;
             }
             
-            voirGrille(nextGen, 4, 4);
+            //voirGrille(nextGen, 4, 4);
         }
         
     }
@@ -302,9 +266,9 @@ public class Noeud{
 
 
 
-    public void coupHashLife(){
+    public Noeud coupHashLife(){
         // V1 Voué a rajouter une fontionalité de generation
-        evolution();
+        return this.evolution();
 
     }
 
@@ -325,16 +289,10 @@ public class Noeud{
         }
     }
 
-    public void voirNoeud(){
+    public void voirNoeud(Noeud n){
 
         
-
-        
-
-        
-            
-        }
-        
+    } 
 
 }
 

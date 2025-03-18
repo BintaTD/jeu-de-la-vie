@@ -15,7 +15,7 @@ public class TestConwayHashLife {
     int [] mort={0,1,7,8};
     Regles r = new Regles(naissance,vivant,mort);
     
-    ConwayHashLife test = new ConwayHashLife(r, 0, 4, 4);
+    ConwayHashLife test = new ConwayHashLife(r, 0, 1024, 1024);
 
 
     public void testNaissance(){
@@ -79,20 +79,21 @@ public class TestConwayHashLife {
 
         test.viderGrille();
         
-        /*for(int i=0; i < 20; i++){
+        /*for(int i=0; i < 5; i++){
             int l= (int)(Math.random() * 16);
             test.switchElement(l);
-        }*/
+        }
+        */
 
-       test.naissance(1,0);
-       test.naissance(1,1);
-       test.naissance(1,2);
-
+        test.naissance(1, 1);
+        test.naissance(1, 2);
+        test.naissance(1, 3);
         
         System.out.println("Grille remplie \n");
         test.afficherGrille();
         System.out.println("Coup executé \n");
         test.coup();
+        System.out.println("Voici la grille finale \n");
         test.afficherGrille();
 
 
@@ -103,6 +104,7 @@ public class TestConwayHashLife {
         TestConwayHashLife a =new TestConwayHashLife();
         //a.testNaissance();
         //a.testNaissanceAlea();
+        
         a.testCoup();
     }
     
