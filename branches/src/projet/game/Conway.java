@@ -117,7 +117,7 @@ public class Conway extends Grille implements Jeu{
 
 
     public void coup()
-    {/*Fait evoluer la gille à son prochait etat */
+    {/*Fait evoluer la gille à son prochain etat */
 
         Grille copieGrille=this.copy();
 
