@@ -1,0 +1,129 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[french]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx} 
+\usepackage{tikz} 
+\usepackage[french, onelanguage]{algorithm2e} 
+\usepackage{listings} 
+\usepackage{hyperref} 
+\usepackage{float} 
+\usepackage{fancyhdr} 
+\usepackage{geometry} 
+\usepackage{titlesec}
+\usepackage{setspace} 
+
+
+
+\geometry{a4paper, left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+
+
+\newcommand{\maketitlepage}{
+    \thispagestyle{empty} 
+    \begin{center}
+        
+        \includegraphics[width=0.4\textwidth]{images/logo.png} \\[1cm]
+        
+        
+        {\Large \textbf{Université de Caen Normandie}} \\[0.2cm]
+        {\large \textbf{Faculté des Sciences et Technologies}} \\[1.5cm]
+        
+        
+        {\Huge \textbf{Simulateur générique de jeux de la vie}} \\[1.5cm]
+        
+        
+        {\Large \textbf{Basse Carlos}} \\
+        {\large \textbf{Diallo Fatoumata Binta}} \\
+        {\Large \textbf{Donneger Kylian}} \\[1.5cm]
+        
+        {\large \textbf{Rapport sur le projet}} \\[0.2cm]
+        {\large \textbf{Jeu de la vie}} \\[1.5cm]
+        
+        
+        {\large \textbf{Enseignant : BONNET Gregory}} \\[0.2cm]
+        {\large \textbf{Chargé de TP : REDON Marjorie}} \\[0.2cm]
+        {\large \textbf{Année Universitaire: 2024-2025}} \\[0.2cm]
+        {\large \textbf{\today}} \\[2cm]
+        
+        
+        \rule{\textwidth}{0.4pt} \\[1cm]
+    \end{center}
+}
+
+
+
+\fancyfoot[C]{\thepage}
+
+
+
+\titleformat{\section}{\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
+\begin{document}
+
+\maketitlepage
+
+% Résumé (abstract)
+\newpage
+
+    
+    
+    
+
+
+
+
+
+\thispagestyle{empty} 
+\newpage
+\null
+\thispagestyle{empty} 
+
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+\subsection{Présentation du jeu}
+\subsection{Problématique}
+
+    
+
+    
+
+
+\section{Objectifs du projet}
+
+\subsection{Automate Cellulaire genérique}
+
+\subsection{Extention aux voisinages de Margolus}
+
+   
+
+\subsection{Optimisation avec Hashlife}
+    
+
+
+\section{Conception}
+    \subsection{algorithme naif}
+
+    \subsection{implementation de Margolus}
+    \subsection{Implementation de Hashlife}
+    \subsection{Architecture du code}
+        
+
+\section{Résultats}
+    \subsection{ce qui fonctionne}
+
+    \subsection{Ce qui ne fonctionne pas}
+
+
+
+        
+
+\section{Conclusion}
+
+
+
+\end{document}
