@@ -158,6 +158,10 @@ public class Conway extends Grille implements Jeu{
         return copy;
     }
 
+    public void margolus(){
+        
+    }
+
     /**
      * Ajout d'un Ecouteur dans la liste des ecouteurs
      * 
