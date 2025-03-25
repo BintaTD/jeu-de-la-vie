@@ -50,11 +50,11 @@ public class FrameConway extends JFrame{
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
 
-    /*public static void main(String[] args){
-        int[] r1 = {3};
-        int[] r2 = {2, 3, 4};
+    public static void main(String[] args){
+        int[] r1 = {1,2};
+        int[] r2 = {3, 4};
         int[] r3 = {5, 6, 7, 8};
-        Conway jeu = new Conway(new Regles(r1, r2, r3), 2, 10, 10);
+        Conway jeu = new Conway(new Regles(r1, r2, r3), 2, 100, 100);
         jeu.remplirGrille();
         jeu.getGrille()[0][0].setEtat();
         jeu.getGrille()[5][5].setEtat();
