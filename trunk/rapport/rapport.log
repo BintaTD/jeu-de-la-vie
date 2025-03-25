@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2024.3.18)  18 MAR 2025 03:07
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2024.3.15)  25 MAR 2025 17:49
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -36,9 +36,9 @@ Package: babel 2022/01/26 3.70 The Babel package
 (/usr/share/texlive/texmf-dist/tex/generic/babel-french/french.ldf
 Language: french 2021/07/20 v3.5m French support from the babel system
 Package babel Info: Hyphen rules for 'acadian' set to \l@french
-(babel)             (\language14). Reported on input line 91.
+(babel)             (\language85). Reported on input line 91.
 Package babel Info: Hyphen rules for 'canadien' set to \l@french
-(babel)             (\language14). Reported on input line 92.
+(babel)             (\language85). Reported on input line 92.
 \FB@nonchar=\count195
 Package babel Info: Making : an active character on input line 430.
 Package babel Info: Making ; an active character on input line 431.
@@ -782,7 +782,7 @@ Package rerunfilecheck Info: File `rapport.out' has not changed.
 Here is how much of TeX's memory you used:
  24174 strings out of 478287
  441522 string characters out of 5849289
- 741294 words of memory out of 5000000
+ 741295 words of memory out of 5000000
  41982 multiletter control sequences out of 15000+600000
  478179 words of font info for 45 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -793,9 +793,9 @@ cbx1095.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jknappe
 n/ec/ecbx2488.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/j
 knappen/ec/ecbx1200.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/lj
 four/jknappen/ec/ecbx1440.600pk>
-Output written on rapport.pdf (3 pages, 60247 bytes).
+Output written on rapport.pdf (3 pages, 64493 bytes).
 PDF statistics:
- 293 PDF objects out of 1000 (max. 8388607)
+ 306 PDF objects out of 1000 (max. 8388607)
  123 compressed objects within 2 object streams
  20 named destinations out of 1000 (max. 500000)
  146 words of extra memory for PDF output out of 10000 (max. 10000000)
