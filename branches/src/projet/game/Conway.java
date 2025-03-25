@@ -116,71 +116,66 @@ public class Conway extends Grille implements Jeu{
     }
 
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-    public void coup()
+
     {/*Fait evoluer la gille à son prochain etat */
-=======
+
     /*public void coup()
     {/*Fait evoluer la gille à son prochait etat 
->>>>>>> margolus
-=======
+
+
     /*public void coup()
     {/*Fait evoluer la gille à son prochait etat 
->>>>>>> margolus
+
 
         Grille copieGrille=this.copy();
 
         int c=0;
 
-<<<<<<< HEAD
-<<<<<<< HEAD
+
         for (int i = 0; i < this.nb_ligne; i++) {
             for (int j = 0; j < this.nb_colonne; j++) {
                 int nb_voisins=copieGrille.nbVoisins(i,j);
                 boolean etatActuel =copieGrille.getElement(c).getEtat();
                 System.out.println("cellule " + (c) + " avec " +(nb_voisins) +"voisins et d'état = " +(etatActuel));
                 int futurEtat=this.regles.evolution(nb_voisins, etatActuel);
-=======
-=======
->>>>>>> margolus
+
+
+
         for (int i = 0; i < this.nbLigne; i++) {
             for (int j = 0; j < this.nbColonne; j++) {
                 int nb_voisins=nbVoisins(i,j);
                 int futurEtat=this.regles.evolution(nb_voisins);
->>>>>>> margolus
+
 
                 if (futurEtat == 1){
                     System.out.println("naissance de la case " + (c) +" qui a "+ nb_voisins+ " voisins");
-<<<<<<< HEAD
-<<<<<<< HEAD
+
                     this.switchElement(c);
                     this.nb_vivants+=1;
-=======
+
                     copieGrille.switchElement(c);
                     this.nbVivant+=1;
->>>>>>> margolus
-=======
+
+
                     copieGrille.switchElement(c);
                     this.nbVivant+=1;
->>>>>>> margolus
+
                     
                 }
 
                 else if (futurEtat == 2){
                     System.out.println("mort de la case " + (c)+" qui a "+ nb_voisins+ " voisins");
-<<<<<<< HEAD
-<<<<<<< HEAD
+
                     this.switchElement(c);
                     this.nb_vivants-=1;
-=======
+
                     copieGrille.switchElement(c);
                     this.nbVivant-=1;
->>>>>>> margolus
-=======
+
+
                     copieGrille.switchElement(c);
                     this.nbVivant-=1;
->>>>>>> margolus
+
                 }
 
                 c++;
@@ -322,4 +317,5 @@ public class Conway extends Grille implements Jeu{
             e.modeleMisAJour(this);
         }
     }
+}
 }
