@@ -15,13 +15,15 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
     private Color couleurFond;
     private int tailleCase;
     private int marge;
+    private boolean ligneVisible;
 
-    public CanvasConway(Jeu jeu, Color fond, int tailleCase, int marge){
+    public CanvasConway(Jeu jeu, Color fond, int tailleCase, int marge, int ligneVisible){
         super();
         this.jeu = jeu;
         this.couleurFond = fond;
         this.tailleCase = tailleCase;
         this.marge = marge;
+        this.ligneVisible = ligneVisible;
 
         this.copyJeu = null;
 
@@ -32,7 +34,7 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
     }
 
     public CanvasConway(Jeu jeu){
-        this(jeu, Color.WHITE, 20, 0);
+        this(jeu, Color.WHITE, 20, 0, false);
     }
 
     /**
@@ -63,6 +65,26 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
     @Override
     public int largeurCanvas(){
         return 2*this.marge + this.jeu.getNbColonne() * this.tailleCase;
+    }
+
+    /**
+     * retourne la valeur qui dit si les lignes doivent être tracées
+     * 
+     * @return si la ligne est visible
+     */
+    @Override
+    public boolean getLigneVisible(){
+        return this.ligneVisible;
+    }
+
+    /**
+     * change la valeur de ligneVisible avec la nouvelle valeur 
+     * 
+     * @param newVisible la nouvelle valeur de ligneVisible
+     */
+    @Override
+    public void setLigneVisible(boolean newVisible){
+        this.ligneVisible = newVisible;
     }
 
     /**
@@ -102,9 +124,12 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
                     }
                 //}
                 
+                if(this.ligneVisible){
+                    g.setColor(Color.BLACK);
+                    g.drawRect(x,y,this.tailleCase,this.tailleCase);
+                }
+                
                 // avancement du x pour tracer le prochain
-                g.setColor(Color.BLACK);
-                g.drawRect(x,y,this.tailleCase,this.tailleCase);
                 x = x + this.tailleCase;
                 
             }
@@ -115,14 +140,6 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
 
         //mise à jour de la copie du jeu
         this.copyJeu = this.jeu.copyJeu();
-    }
-
-     /**
-     * fonction qui repaint le canvas
-     */ 
-    @Override
-    public void repaint(){
-        super.repaint();
     }
 
     /**
