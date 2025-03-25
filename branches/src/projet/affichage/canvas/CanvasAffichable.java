@@ -32,7 +32,7 @@ public interface CanvasAffichable extends EcouteurModele{
      * 
      * @param newVisible la nouvelle valeur de ligneVisible
      */
-    void setLigneVisible();
+    void setLigneVisible(boolean newVisible);
 
     /**
      * fonction qui dessine le canvas avec tout les élements

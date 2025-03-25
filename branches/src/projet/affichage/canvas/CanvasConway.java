@@ -17,7 +17,7 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
     private int marge;
     private boolean ligneVisible;
 
-    public CanvasConway(Jeu jeu, Color fond, int tailleCase, int marge, int ligneVisible){
+    public CanvasConway(Jeu jeu, Color fond, int tailleCase, int marge, boolean ligneVisible){
         super();
         this.jeu = jeu;
         this.couleurFond = fond;
