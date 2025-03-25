@@ -10,7 +10,7 @@ public class Noeud{
     private boolean vivant;
     private Noeud no, ne, so ,se;
 
-    private Noeud resultat ;
+    
     
     //Constructeur pour les feuilles
     
