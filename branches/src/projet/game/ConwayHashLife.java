@@ -6,7 +6,7 @@ import java.util.Random;
 
 import projet.rules.Regles;
 
-public class Conway extends Grille{
+public class ConwayHashLife extends Grille{
 
 
     private Regles regles;
@@ -14,7 +14,7 @@ public class Conway extends Grille{
 
 
 
-    public Conway (Regles regles, int nb_vivants , int nb_ligne,int nb_colonne )
+    public ConwayHashLife (Regles regles, int nb_vivants , int nb_ligne,int nb_colonne )
     {/*Accesseurs */
         super(nb_ligne,nb_colonne);
         this.regles=regles;
@@ -62,9 +62,23 @@ public class Conway extends Grille{
 
         if (this.grille[i][j].getEtat()==false){
             this.grille[i][j].setEtat();
+            this.nb_vivants+=1;
         }
 
-        this.nb_vivants+=1;
+        
+
+    }
+
+    public void mort(int i,int j){
+        
+        
+
+        if (this.grille[i][j].getEtat()==true){
+            this.grille[i][j].setEtat();
+            this.nb_vivants-=1;
+        }
+
+        
 
     }
 
@@ -94,12 +108,62 @@ public class Conway extends Grille{
 
     }
 
+    public Noeud grilleToNoeud(int x,int y,int taille){
+        
+        Noeud arbre;
 
-    public void coup(int generations)
+        if (taille==1){
+            arbre = new Noeud(this.grille[x][y].getEtat());
+            return arbre;
+        }
+
+        int moitie =taille/2;
+
+        return new Noeud(grilleToNoeud(x,y, moitie), 
+                         grilleToNoeud(x , y + moitie , moitie), 
+                         grilleToNoeud(x + moitie, y , moitie), 
+                         grilleToNoeud(x + moitie, y + moitie, moitie));
+
+    }
+
+
+    public void noeudToGrille(Noeud arbre, int x, int y, int taille){
+
+        
+
+        if(taille==1){
+            if(arbre.estVide()){
+                mort(x, y);
+            }
+            else{
+                naissance(x, y);
+            }
+            
+        }
+        else{
+            int moitie=taille/2;
+            
+
+            noeudToGrille(arbre.getNo() ,x, y, moitie);
+            noeudToGrille(arbre.getNe() ,x ,y + moitie, moitie);
+            noeudToGrille(arbre.getSo() ,x + moitie,y, moitie);
+            noeudToGrille(arbre.getSe() ,x + moitie,y + moitie, moitie);
+
+            
+        }
+
+        
+
+
+    }
+
+    public void coup()
     {/*Fait evoluer la gille à son prochait etat */
 
-        Noeud arbre= grilleToNoeud();
-        arbre=arbre.coupHashLife();
+        Noeud arbre= grilleToNoeud(0,0,this.nb_ligne);
+        arbre =arbre.coupHashLife();
+        viderGrille();
+        noeudToGrille(arbre,0,0,this.nb_ligne);
 
     }
 }
