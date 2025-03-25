@@ -1,36 +1,46 @@
-package projet.affichage;
+package projet.affichage.frame;
 
 import java.awt.*;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import java.awt.Toolkit;
 
 import projet.game.*;
 import projet.rules.Regles;
+import projet.affichage.canvas.*;
+
 
 public class FrameConway extends JFrame{
     
     private static String NAME = "Jeu de la vie";
-    private static int MARGE = 30;
 
-    public FrameConway(CanvasConway canvas, ButtonCoupConway bouton){
+    public FrameConway(CanvasAffichable canvas){
         super(FrameConway.NAME);
 
         // Dimentionnage de la Frame en fonction du canvas
-        this.setSize(new Dimension(canvas.longeurCanvas() + FrameConway.MARGE, canvas.largeurCanvas() + FrameConway.MARGE));
+        this.setMinimumSize(new Dimension(canvas.longeurCanvas(), canvas.largeurCanvas()));
+
+        // Pour que la Frame ne soit pas plus grande que l'écran 
+        Dimension tailleEcran = java.awt.Toolkit.getDefaultToolkit().getScreenSize(); 
+        this.setMaximumSize(new Dimension((int) tailleEcran.getWidth(), (int) tailleEcran.getHeight()));
+
+        // Centrage de la frame
+        int x = 0;
+        x = (int) tailleEcran.getWidth() / 2;
+        x = x - canvas.longeurCanvas()/2;
+        if (x<0){
+            x= 0;
+        }
+        this.setLocation(x, 0);
+        //System.out.println(tailleEcran.getHeight() + " " + tailleEcran.getWidth());
 
 
         Container cp = this.getContentPane();
         cp.setLayout(new BorderLayout());
 
         // ajout du canvas 
-        cp.add(canvas, BorderLayout.CENTER);
-
-        //Pour gérer le reste de l'interface
-        JPanel block = new JPanel();
-        block.setLayout(new BorderLayout());
-
-        block.add(bouton, BorderLayout.SOUTH);
-        this.add(block, BorderLayout.EAST);
+        // /!\ Utilisations de getCanvas pour dire au compilateur que CanvasAffichable est bien un Canvas donc un Component
+        cp.add(canvas.getCanvas(), BorderLayout.CENTER);
 
         // Pour ajouter les éléments et rendre la frame visible
         this.pack();
@@ -54,6 +64,7 @@ public class FrameConway extends JFrame{
 
         FrameConway frame = new FrameConway(canvas, b);
 
-    }
+    }*/
+
 
 }

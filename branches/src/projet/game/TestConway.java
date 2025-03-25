@@ -1,11 +1,13 @@
 
 package projet.game;
 
+
 import projet.rules.Regles;
 import projet.element.Element;
 
 
-import projet.element.Element;
+import projet.element.Human;
+
 
 
 public class TestConway {
@@ -24,14 +26,14 @@ public class TestConway {
 
         test.viderGrille();
 
-        test.afficherGrille();
+        //test.afficherGrille();
         test.naissance(1, 1);
         test.naissance(8, 1);
         test.naissance(1, 8);
         test.naissance(8, 8);
         System.out.println("=============================");
 
-        test.afficherGrille();
+        //test.afficherGrille();
 
         assert test.grille[1][1].getEtat()==true : "Erreur Naissance test 1";
         assert test.grille[8][1].getEtat()==true : "Erreur Naissance test 2";
@@ -63,7 +65,7 @@ public class TestConway {
 
         System.out.println("=============================");
 
-        test.afficherGrille();
+        //test.afficherGrille();
         System.out.println("test NaissanceAlea carré");
     }
 
@@ -86,9 +88,9 @@ public class TestConway {
 
         
         System.out.println("Grille remplie \n");
-        test.afficherGrille();
+        //test.afficherGrille();
         System.out.println("Coup executé \n");
-        test.Coup();
+        test.coup();
         test.afficherGrille();
 
 
