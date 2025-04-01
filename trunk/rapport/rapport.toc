@@ -1,17 +1,13 @@
 \babel@toc {french}{}\relax 
 \contentsline {section}{\numberline {1}Introduction}{3}{section.1}%
-\contentsline {subsection}{\numberline {1.1}Présentation du jeu}{3}{subsection.1.1}%
-\contentsline {subsection}{\numberline {1.2}Problématique}{3}{subsection.1.2}%
-\contentsline {section}{\numberline {2}Objectifs du projet}{3}{section.2}%
-\contentsline {subsection}{\numberline {2.1}Automate Cellulaire genérique}{3}{subsection.2.1}%
-\contentsline {subsection}{\numberline {2.2}Extention aux voisinages de Margolus}{3}{subsection.2.2}%
-\contentsline {subsection}{\numberline {2.3}Optimisation avec Hashlife}{3}{subsection.2.3}%
-\contentsline {section}{\numberline {3}Conception}{3}{section.3}%
-\contentsline {subsection}{\numberline {3.1}algorithme naif}{3}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}implementation de Margolus}{3}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}Implementation de Hashlife}{3}{subsection.3.3}%
-\contentsline {subsection}{\numberline {3.4}Architecture du code}{3}{subsection.3.4}%
-\contentsline {section}{\numberline {4}Résultats}{3}{section.4}%
-\contentsline {subsection}{\numberline {4.1}ce qui fonctionne}{3}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Ce qui ne fonctionne pas}{3}{subsection.4.2}%
-\contentsline {section}{\numberline {5}Conclusion}{3}{section.5}%
+\contentsline {paragraph}{}{3}{figure.1}%
+\contentsline {paragraph}{}{4}{figure.5}%
+\contentsline {section}{\numberline {2}Conception}{4}{section.2}%
+\contentsline {subsection}{\numberline {2.1}algorithme naif}{4}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}implementation de Margolus}{4}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Implementation de Hashlife}{5}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Architecture du code}{5}{subsection.2.4}%
+\contentsline {section}{\numberline {3}Résultats}{5}{section.3}%
+\contentsline {subsection}{\numberline {3.1}ce qui fonctionne}{5}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Ce qui ne fonctionne pas}{5}{subsection.3.2}%
+\contentsline {section}{\numberline {4}Conclusion}{5}{section.4}%
