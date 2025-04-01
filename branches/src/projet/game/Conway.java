@@ -16,15 +16,15 @@ public class Conway extends Grille implements Jeu{
     private static final int VERSION = 1;
 
     private Regles regles;
-    private int nb_vivants;
+    private int nbVivants;
 
     private List<EcouteurModele> ecouteurs;
 
-    public Conway (Regles regles, int nb_vivants , int nb_ligne,int nb_colonne )
+    public Conway (Regles regles, int nbVivants , int nbLigne,int nbColonne )
     {/*Accesseurs */
-        super(nb_ligne,nb_colonne);
+        super(nbLigne,nbColonne);
         this.regles=regles;
-        this.nb_vivants=nb_vivants;
+        this.nbVivants=nbVivants;
 
         this.ecouteurs = new ArrayList<EcouteurModele>();
     }
@@ -42,13 +42,13 @@ public class Conway extends Grille implements Jeu{
     @Override
     public int getNbVivant()
     {
-        return this.nb_vivants;
+        return this.nbVivants;
     }
 
     /*Remplir une grille avec des huimais*/
     public void remplirGrille() {
-        for (int i = 0; i < this.nb_ligne; i++) {
-            for (int j = 0; j < this.nb_colonne; j++) {
+        for (int i = 0; i < this.nbLigne; i++) {
+            for (int j = 0; j < this.nbColonne; j++) {
                 this.grille[i][j]=new Human(i+j);
                 if (this.grille[i][j].getEtat()==false){
                     this.grille[i][j].setEtat();
@@ -56,7 +56,7 @@ public class Conway extends Grille implements Jeu{
             }
             
         }
-        this.nb_vivants=this.nb_colonne*this.nb_ligne;
+        this.nbVivants=this.nbColonne*this.nbLigne;
     }
 
     /**
@@ -65,15 +65,15 @@ public class Conway extends Grille implements Jeu{
      */
     @Override
     public void vider() {
-        for (int i = 0; i < this.nb_ligne; i++) {
-            for (int j = 0; j < this.nb_colonne; j++) {
+        for (int i = 0; i < this.nbLigne; i++) {
+            for (int j = 0; j < this.nbColonne; j++) {
                 if (this.grille[i][j].getEtat()==true){
                     this.grille[i][j].setEtat();
                 }
             }
             
         }
-        this.nb_vivants=0;
+        this.nbVivants=0;
         this.fireChangement();
     }
 
@@ -85,7 +85,7 @@ public class Conway extends Grille implements Jeu{
             this.grille[i][j].setEtat();
         }
 
-        this.nb_vivants+=1;
+        this.nbVivants+=1;
         this.fireChangement();
     }
 
@@ -96,15 +96,15 @@ public class Conway extends Grille implements Jeu{
 
 
         while (i<n) {
-            int case_aleatoire= rand.nextInt(this.nb_colonne*this.nb_ligne);
-            int[] coor=getCoordonnee(case_aleatoire);
+            int caseAleatoire= rand.nextInt(this.nbColonne*this.nbLigne);
+            int[] coor=getCoordonnee(caseAleatoire);
             int l= coor[0];
             int c=coor[1];
             
             while (this.grille[l][c].getEtat()) {
-                case_aleatoire= rand.nextInt(this.nb_colonne*this.nb_ligne);
+                caseAleatoire= rand.nextInt(this.nbColonne*this.nbLigne);
 
-                coor=getCoordonnee(case_aleatoire);
+                coor=getCoordonnee(caseAleatoire);
                 l=coor[0];
                 c=coor[1];
             }
@@ -123,24 +123,21 @@ public class Conway extends Grille implements Jeu{
 
         int c=0;
 
-        for (int i = 0; i < this.nb_ligne; i++) {
-            for (int j = 0; j < this.nb_colonne; j++) {
-                int nb_voisins=copieGrille.nbVoisins(i,j);
+        for (int i = 0; i < this.nbLigne; i++) {
+            for (int j = 0; j < this.nbColonne; j++) {
+                int nbVoisins=copieGrille.nbVoisins(i,j);
                 boolean etatActuel =copieGrille.getElement(c).getEtat();
-                System.out.println("cellule " + (c) + " avec " +(nb_voisins) +"voisins et d'état = " +(etatActuel));
-                int futurEtat=this.regles.evolution(nb_voisins, etatActuel);
+                int futurEtat=this.regles.evolution(nbVoisins, etatActuel);
 
                 if (futurEtat == 1){
-                    System.out.println("naissance de la case " + (c) +" qui a "+ nb_voisins+ " voisins");
                     this.switchElement(c);
-                    this.nb_vivants+=1;
+                    this.nbVivants+=1;
                     
                 }
 
                 else if (futurEtat == 2){
-                    System.out.println("mort de la case " + (c)+" qui a "+ nb_voisins+ " voisins");
                     this.switchElement(c);
-                    this.nb_vivants-=1;
+                    this.nbVivants-=1;
                 }
 
                 c++;
@@ -153,7 +150,7 @@ public class Conway extends Grille implements Jeu{
 
     @Override
     public Jeu copyJeu(){
-        Conway copy = new Conway(this.regles, this.nb_vivants, super.getNbLigne(), super.getNbColonne());
+        Conway copy = new Conway(this.regles, this.nbVivants, super.getNbLigne(), super.getNbColonne());
         copy.setGrille(this.copy().getGrille());
         return copy;
     }

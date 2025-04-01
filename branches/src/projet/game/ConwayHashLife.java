@@ -9,29 +9,40 @@ import projet.rules.Regles;
 public class ConwayHashLife extends Grille{
 
 
+    private static final int VERSION = 2;
+
     private Regles regles;
-    private int nb_vivants;
+    private int nbVivants;
 
 
 
-    public ConwayHashLife (Regles regles, int nb_vivants , int nb_ligne,int nb_colonne )
+    public ConwayHashLife (Regles regles, int nbVivants , int nbLigne,int nbColonne )
     {/*Accesseurs */
-        super(nb_ligne,nb_colonne);
+        super(nbLigne,nbColonne);
         this.regles=regles;
-        this.nb_vivants=nb_vivants;
+        this.nbVivants=nbVivants;
+    }
+
+    /**
+     * retourne le nombre de ligne du jeu
+     * 
+     * @return le nombre de ligne
+     */
+    public int getVersion(){
+        return ConwayHashLife.VERSION;
     }
 
 
 
     public int getNbVivant()
     {/*Retourne le nombre de Cases vivantes */
-        return this.nb_vivants;
+        return this.nbVivants;
     }
 
     /*Remplir une grille avec des huimais*/
     public void remplirGrille() {
-        for (int i = 0; i < this.nb_ligne; i++) {
-            for (int j = 0; j < this.nb_colonne; j++) {
+        for (int i = 0; i < this.nbLigne; i++) {
+            for (int j = 0; j < this.nbColonne; j++) {
                 this.grille[i][j]=new Human(i+j);
                 if (this.grille[i][j].getEtat()==false){
                     this.grille[i][j].setEtat();
@@ -39,13 +50,13 @@ public class ConwayHashLife extends Grille{
             }
             
         }
-        this.nb_vivants=this.nb_colonne*this.nb_ligne;
+        this.nbVivants=this.nbColonne*this.nbLigne;
     }
 
 
     public void viderGrille() {
-        for (int i = 0; i < this.nb_ligne; i++) {
-            for (int j = 0; j < this.nb_colonne; j++) {
+        for (int i = 0; i < this.nbLigne; i++) {
+            for (int j = 0; j < this.nbColonne; j++) {
                 this.grille[i][j]=new Human(i+j);
                 if (this.grille[i][j].getEtat()==true){
                     this.grille[i][j].setEtat();
@@ -53,7 +64,7 @@ public class ConwayHashLife extends Grille{
             }
             
         }
-        this.nb_vivants=0;
+        this.nbVivants=0;
     }
 
     public void naissance(int i,int j){
@@ -62,7 +73,7 @@ public class ConwayHashLife extends Grille{
 
         if (this.grille[i][j].getEtat()==false){
             this.grille[i][j].setEtat();
-            this.nb_vivants+=1;
+            this.nbVivants+=1;
         }
 
         
@@ -75,7 +86,7 @@ public class ConwayHashLife extends Grille{
 
         if (this.grille[i][j].getEtat()==true){
             this.grille[i][j].setEtat();
-            this.nb_vivants-=1;
+            this.nbVivants-=1;
         }
 
         
@@ -89,15 +100,15 @@ public class ConwayHashLife extends Grille{
 
 
         while (i<n) {
-            int case_aleatoire= rand.nextInt(this.nb_colonne*this.nb_ligne);
-            int[] coor=getCoordonnee(case_aleatoire);
+            int caseAleatoire= rand.nextInt(this.nbColonne*this.nbLigne);
+            int[] coor=getCoordonnee(caseAleatoire);
             int l= coor[0];
             int c=coor[1];
             
             while (this.grille[l][c].getEtat()) {
-                case_aleatoire= rand.nextInt(this.nb_colonne*this.nb_ligne);
+                caseAleatoire= rand.nextInt(this.nbColonne*this.nbLigne);
 
-                coor=getCoordonnee(case_aleatoire);
+                coor=getCoordonnee(caseAleatoire);
                 l=coor[0];
                 c=coor[1];
             }
@@ -160,10 +171,10 @@ public class ConwayHashLife extends Grille{
     public void coup()
     {/*Fait evoluer la gille à son prochait etat */
 
-        Noeud arbre= grilleToNoeud(0,0,this.nb_ligne);
+        Noeud arbre= grilleToNoeud(0,0,this.nbLigne);
         arbre =arbre.coupHashLife();
         viderGrille();
-        noeudToGrille(arbre,0,0,this.nb_ligne);
+        noeudToGrille(arbre,0,0,this.nbLigne);
 
     }
 }

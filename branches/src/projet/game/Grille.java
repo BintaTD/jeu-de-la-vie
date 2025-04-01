@@ -8,17 +8,17 @@ import java.util.Random;
 public class Grille{
 
     //Nombre de ligne et de colonnes de la grille
-    protected int nb_ligne;
-    protected int nb_colonne;
+    protected int nbLigne;
+    protected int nbColonne;
     //Tableau 2D représentant la grille
     protected Element[][]grille;
     
 	//Constructeur de la classe
-	public Grille(int nb_ligne,int nb_colonne) {
+	public Grille(int nbLigne,int nbColonne) {
 
-		this.nb_ligne=nb_ligne;
-        this.nb_colonne=nb_colonne;
-        this.grille=new Element [nb_ligne][nb_colonne];//Initialisation de la grille
+		this.nbLigne=nbLigne;
+        this.nbColonne=nbColonne;
+        this.grille=new Element [nbLigne][nbColonne];//Initialisation de la grille
         this.init();
         
 	}
@@ -31,8 +31,8 @@ public class Grille{
      *affiche toute la grille
      */
     public void afficherGrille() {
-        for (int i = 0; i < nb_ligne; i++) {
-            for (int j = 0; j < nb_colonne; j++) {
+        for (int i = 0; i < nbLigne; i++) {
+            for (int j = 0; j < nbColonne; j++) {
 
                 if (grille[i][j].getEtat()==false){
                     System.out.print("0 ");
@@ -55,8 +55,8 @@ public class Grille{
      * /!\ fonction temporaire, ne doit pas créer que des Human
      */
     public void init() {
-        for (int i=0; i < this.nb_ligne; i++){
-            for (int j=0; j < this.nb_colonne; j++){
+        for (int i=0; i < this.nbLigne; i++){
+            for (int j=0; j < this.nbColonne; j++){
                 this.grille[i][j] = new Human(this.getNombre(i, j));
             }
 
@@ -69,8 +69,8 @@ public class Grille{
      * vide entierement  la grille
      */
     public void viderGrille() {
-        for (int i = 0; i < nb_ligne; i++) {
-            for (int j = 0; j < nb_colonne; j++) {
+        for (int i = 0; i < nbLigne; i++) {
+            for (int j = 0; j < nbColonne; j++) {
                 if (grille[i][j].getEtat()==true){
                     grille[i][j].setEtat();
                 }
@@ -98,7 +98,7 @@ public class Grille{
      * @return  le nombre de ligne de la grille
      */
     public int getNbLigne(){
-        return this.nb_ligne;  
+        return this.nbLigne;  
     }
 
     /**
@@ -107,7 +107,7 @@ public class Grille{
      * @return  le nombre de colonne de la grille
      */
     public int getNbColonne(){
-        return this.nb_colonne;  
+        return this.nbColonne;  
     }
 
     /**
@@ -117,8 +117,8 @@ public class Grille{
      */
     public int [] getCoordonnee(int nombre){
         int []res=new int [2];
-        res[0]=nombre/nb_colonne; 
-        res[1]=nombre%nb_colonne;
+        res[0]=nombre/nbColonne; 
+        res[1]=nombre%nbColonne;
         return res;
     }
 
@@ -129,7 +129,7 @@ public class Grille{
      * @return  le nombre obtenu a partir des coordonnées(ligne,colonne)
      */
     public int getNombre(int ligne, int colonne){
-        int nombre=ligne*nb_colonne+colonne;
+        int nombre=ligne*nbColonne+colonne;
         return nombre;
     }
     
@@ -163,7 +163,7 @@ public class Grille{
         for (int i = ligne - 1; i <= ligne + 1; i++) {
             for (int j = colonne - 1; j <= colonne + 1; j++) {
                 // Vérifier que i et j sont bien dans les bornes de la grille
-                if (i >= 0 && i < this.nb_ligne && j >= 0 && j < this.nb_colonne) {
+                if (i >= 0 && i < this.nbLigne && j >= 0 && j < this.nbColonne) {
                     if (ligne != i || colonne != j) {
                         if(grille[i][j] != null && grille[i][j].getEtat()){
                             nb++;
@@ -202,10 +202,10 @@ public class Grille{
      */
     //
     public Grille copy(){
-        Grille copie=new Grille(this.nb_ligne, this.nb_colonne);
+        Grille copie=new Grille(this.nbLigne, this.nbColonne);
         Element[][] copieGrille = copie.getGrille();
-        for(int i=0; i<nb_ligne; i++){
-            for(int j=0; j<nb_colonne; j++){
+        for(int i=0; i<nbLigne; i++){
+            for(int j=0; j<nbColonne; j++){
                 int pos=getNombre(i, j);
                 copieGrille[i][j]=new Human(pos);
 
