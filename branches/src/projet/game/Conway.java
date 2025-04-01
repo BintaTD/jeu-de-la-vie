@@ -47,8 +47,8 @@ public class Conway extends Grille implements Jeu{
 
     /*Remplir une grille avec des huimais*/
     public void remplirGrille() {
-        for (int i = 0; i < this.nbLigne; i++) {
-            for (int j = 0; j < this.nbColonne; j++) {
+        for (int i = 0; i < this.getNbLigne(); i++) {
+            for (int j = 0; j < this.getNbColonne(); j++) {
                 this.grille[i][j]=new Human(i+j);
                 if (this.grille[i][j].getEtat()==false){
                     this.grille[i][j].setEtat();
@@ -56,7 +56,7 @@ public class Conway extends Grille implements Jeu{
             }
             
         }
-        this.nbVivant=this.nbColonne*this.nbLigne;
+        this.nbVivant=this.getNbColonne()*this.getNbLigne();
     }
 
     /**
@@ -65,8 +65,8 @@ public class Conway extends Grille implements Jeu{
      */
     @Override
     public void vider() {
-        for (int i = 0; i < this.nbLigne; i++) {
-            for (int j = 0; j < this.nbColonne; j++) {
+        for (int i = 0; i < this.getNbLigne(); i++) {
+            for (int j = 0; j < this.getNbColonne(); j++) {
                 if (this.grille[i][j].getEtat()==true){
                     this.grille[i][j].setEtat();
                 }
@@ -96,13 +96,13 @@ public class Conway extends Grille implements Jeu{
 
 
         while (i<n) {
-            int case_aleatoire= rand.nextInt(this.nbColonne*this.nbLigne);
+            int case_aleatoire= rand.nextInt(this.getNbColonne()*this.getNbLigne());
             int[] coor=getCoordonnee(case_aleatoire);
             int l= coor[0];
             int c=coor[1];
             
             while (this.grille[l][c].getEtat()) {
-                case_aleatoire= rand.nextInt(this.nbColonne*this.nbLigne);
+                case_aleatoire= rand.nextInt(this.getNbColonne()*this.getNbLigne());
 
                 coor=getCoordonnee(case_aleatoire);
                 l=coor[0];
@@ -126,10 +126,10 @@ public class Conway extends Grille implements Jeu{
 
         int c=0;
 
-            for (int i = 0; i < this.nbLigne; i++) {
-                for (int j = 0; j < this.nbColonne; j++) {
+            for (int i = 0; i < this.getNbLigne(); i++) {
+                for (int j = 0; j < this.getNbColonne(); j++) {
                     int nbVoisins=nbVoisins(i,j);
-                    int futurEtat=this.regles.evolution(nbVoisins);
+                    int futurEtat=this.regles.evolution(nbVoisins, this.getElement(this.getNombre(i, j)).getEtat());
 
 
                     if (futurEtat == 1){
@@ -169,8 +169,8 @@ public class Conway extends Grille implements Jeu{
     public void margolus(){
         Grille margolus = copy();
         int debut=alterner ? 1 : 0;
-        for(int i = debut ; i<nbLigne-1; i+=2){
-            for(int j=debut; j<nbColonne-1; j+=2){
+        for(int i = debut ; i<this.getNbLigne()-1; i+=2){
+            for(int j=debut; j<this.getNbColonne()-1; j+=2){
                 //recupere les etats initiaux
                 boolean[] etats={
                     grille[i][j].getEtat(),
@@ -266,8 +266,8 @@ public class Conway extends Grille implements Jeu{
     /**methode qui compte le nombre de cellule vivante dans la grille */
     private int compterVivants() {
         int count = 0;
-        for (int i = 0; i < nbLigne; i++) {
-            for (int j = 0; j < nbColonne; j++) {
+        for (int i = 0; i < this.getNbLigne(); i++) {
+            for (int j = 0; j < this.getNbColonne(); j++) {
                 if (grille[i][j].getEtat()) count++;
             }
         }

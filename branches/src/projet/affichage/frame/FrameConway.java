@@ -7,7 +7,8 @@ import java.awt.Toolkit;
 
 import projet.game.*;
 import projet.rules.Regles;
-import projet.affichage.*;
+import projet.affichage.canvas.*;
+import projet.affichage.button.*;
 
 
 public class FrameConway extends JFrame{
@@ -48,22 +49,6 @@ public class FrameConway extends JFrame{
 
         // Pour fermer la page 
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-    }
-
-    public static void main(String[] args){
-        int[] r1 = {1,2};
-        int[] r2 = {3, 4};
-        int[] r3 = {5, 6, 7, 8};
-        Conway jeu = new Conway(new Regles(r1, r2, r3), 2, 100, 100);
-        jeu.remplirGrille();
-        jeu.getGrille()[0][0].setEtat();
-        jeu.getGrille()[5][5].setEtat();
-        CanvasConway canvas = new CanvasConway(jeu, Color.WHITE, 20, 10);
-        ButtonCoupConway b = new ButtonCoupConway(jeu, canvas);
-        //CanvasConway canvas = new CanvasConway(jeu);
-
-        FrameConway frame = new FrameConway(canvas, b);
-
     }
 
 

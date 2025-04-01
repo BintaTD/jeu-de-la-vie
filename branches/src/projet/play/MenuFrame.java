@@ -6,7 +6,7 @@ import java.awt.*;
 import java.awt.event.*;
 import projet.game.*;
 import projet.rules.Regles;
-import projet.affichage.*;
+import projet.affichage.button.*;
 
 public class MenuFrame  extends JFrame implements ActionListener{
     

@@ -6,6 +6,7 @@ import projet.game.*;
 import projet.rules.*;
 import projet.affichage.canvas.*;
 import projet.affichage.frame.*;
+import projet.affichage.LancementConway;
 
 public class LancementConway {
     
