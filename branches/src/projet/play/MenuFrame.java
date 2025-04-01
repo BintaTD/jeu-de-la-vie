@@ -7,17 +7,19 @@ import java.awt.event.*;
 import projet.game.*;
 import projet.rules.Regles;
 import projet.affichage.*;
+import projet.affichage.button.ButtonFermerFrame;
 
 public class MenuFrame  extends JFrame implements ActionListener{
     
     private JTextField texte1,texte2,texte3;
+    private JRadioButton radioButtonGrille, radioButtonArbre, radioButtonLigneVisible, radioButtonLigneInvisible;
     
     public MenuFrame(){
         super("Menu Conway");
         
 
         Container cp = this.getContentPane();
-        cp.setLayout(new GridLayout(4,1));
+        cp.setLayout(new GridLayout(7,1));
         
         JPanel panelNbLigne= new JPanel();
         JPanel panelNbColonne= new JPanel();
@@ -93,6 +95,61 @@ public class MenuFrame  extends JFrame implements ActionListener{
         cPanelCellule.ipady = 10;
         panelCellule.add(texte3,cPanelCellule);
 
+        // Choix du type de jeu (grille ou arbre )
+        JPanel panelChoixTypeJeu = new JPanel();
+        panelChoixTypeJeu.setLayout(new GridBagLayout());
+        GridBagConstraints cBagChoixTypeJeu = new GridBagConstraints();
+
+        JPanel panelBoutonRadioTypeJeu = new JPanel();
+        panelBoutonRadioTypeJeu.setLayout(new GridLayout(1,2));
+        // Création des boutons radios
+        this.radioButtonGrille = new JRadioButton("Grille");
+        this.radioButtonGrille.setSelected(true);
+        this.radioButtonArbre = new JRadioButton("Arbre");
+
+        //Groupe de bouton 
+        ButtonGroup groupeTypeJeu = new ButtonGroup();
+        groupeTypeJeu.add(this.radioButtonGrille);
+        groupeTypeJeu.add(this.radioButtonArbre);
+
+        // ajout au JPanel
+        panelBoutonRadioTypeJeu.add(this.radioButtonGrille);
+        panelBoutonRadioTypeJeu.add(this.radioButtonArbre);
+        cBagChoixTypeJeu.gridx = 0;
+        cBagChoixTypeJeu.gridy = 0;
+        panelChoixTypeJeu.add(new JLabel("Votre choix sur le type de jeu utilisé : "), cBagChoixTypeJeu);
+        cBagChoixTypeJeu.gridy = 1;
+        panelChoixTypeJeu.add(panelBoutonRadioTypeJeu, cBagChoixTypeJeu);
+
+        // choix de la visibilité des lignes dans le canvas
+        JPanel panelChoixVisibiliteLigne = new JPanel();
+        panelChoixVisibiliteLigne.setLayout(new GridBagLayout());
+        GridBagConstraints cBagChoixLigneVisible = new GridBagConstraints();
+
+        JPanel panelBoutonRadioChoixLigne = new JPanel();
+        panelBoutonRadioChoixLigne.setLayout(new GridLayout(1,2));
+        // Création des boutons radios 
+        this.radioButtonLigneVisible = new JRadioButton("avec ligne visible");
+        this.radioButtonLigneVisible.setSelected(true);
+        this.radioButtonLigneInvisible = new JRadioButton("sans ligne visible");
+
+        //Groupe de boutons 
+        ButtonGroup groupeChoixLigne = new ButtonGroup();
+        groupeChoixLigne.add(this.radioButtonLigneVisible);
+        groupeChoixLigne.add(this.radioButtonLigneInvisible);
+
+        // ajout au JPanel
+        panelBoutonRadioChoixLigne.add(this.radioButtonLigneVisible);
+        panelBoutonRadioChoixLigne.add(this.radioButtonLigneInvisible);
+        cBagChoixLigneVisible.gridx = 0;
+        cBagChoixLigneVisible.gridy = 0;
+        panelChoixVisibiliteLigne.add(new JLabel("Choix de la visibilité des lignes :"), cBagChoixLigneVisible);
+        cBagChoixLigneVisible.gridy = 1;
+        panelChoixVisibiliteLigne.add(panelBoutonRadioChoixLigne, cBagChoixLigneVisible);
+
+
+
+
         panelJeu.setLayout(new GridLayout(1,1));
         JButton jeu = new JButton("Jouer");
         jeu.addActionListener(this);
@@ -105,7 +162,10 @@ public class MenuFrame  extends JFrame implements ActionListener{
         cp.add(panelNbLigne);
         cp.add(panelNbColonne);
         cp.add(panelCellule);
+        cp.add(panelChoixTypeJeu);
+        cp.add(panelChoixVisibiliteLigne);
         cp.add(panelJeu);
+        cp.add(new ButtonFermerFrame(this));
 
         // Pour ajouter les éléments et rendre la frame visible
         this.pack();
@@ -119,24 +179,39 @@ public class MenuFrame  extends JFrame implements ActionListener{
 
     @Override
     public void actionPerformed(ActionEvent ae) {
-        
+
+        if (this.texte1.getText().equals("") || this.texte2.getText().equals("") || this.texte3.getText().equals("")){
+            JOptionPane.showMessageDialog(this, "Veuillez saisir une valeur.");
+        }
+        else{
             int nbLigne=Integer.parseInt(texte1.getText());
             int nbColonne=Integer.parseInt(texte2.getText());
             int nbCell=Integer.parseInt(texte3.getText());
-            
-            Jeu jeu = new Conway(new Regles(), 2, nbLigne, nbColonne);
+            if(nbLigne*nbColonne < nbCell){
+                JOptionPane.showMessageDialog(this, "Votre nombre d'éléments de départ est supérieur à la capacité de votre grille.");
+            }
+            else{
+                if(this.radioButtonGrille.isSelected()){ // avec une grille
+                    Jeu jeu = new Conway(new Regles(), nbCell, nbLigne, nbColonne);
+                    jeu.naissanceAleatoire(nbCell);
+                    new LancementConway(jeu, jeu.getVersion());
+                    this.dispose();
+                }
+                else{ // avec un arbre 
+                    if(nbLigne%4 == 0 && nbColonne%4 == 0){ // c'est ok
+                        System.out.println("arbre");
+                        this.dispose();
+                    }
+                    else{
+                        JOptionPane.showMessageDialog(this, "Votre nombre de lignes et de colonnes doivent être des multiples de 4.");
+                    }
+                }
+            }
 
-            jeu.naissanceAleatoire(nbCell);
 
-            new LancementConway(jeu, jeu.getVersion());
-            
-            this.dispose();
-            System.out.println("BinT Tu GERES!");
-        
-        
-        
-
+        }
     }
+
     public static void main(String[] args){
         new MenuFrame();
 

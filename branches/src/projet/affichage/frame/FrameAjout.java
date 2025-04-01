@@ -20,7 +20,7 @@ public class FrameAjout extends JFrame implements ActionListener{
 
     private JButton boutonValider;
     private JRadioButton radioAlea, radiaoAjoutMain;
-    private JTextField jTextAjout, jTexteLigne, jTexteColonne;
+    private JTextField jTextAjout;
     private Jeu jeu;
 
     public FrameAjout(Jeu jeu){
@@ -102,59 +102,8 @@ public class FrameAjout extends JFrame implements ActionListener{
                 }
                 else{ // ajout à la main
                     Container cp = this.getContentPane();
-                    cp.removeAll();
-                    cp.setLayout(new GridLayout(1, 3));
+                    //cp.removeAll();
                     
-                    // création des zone de textes
-                    this.jTexteLigne = new JTextField();
-                    this.jTexteColonne = new JTextField();
-                    this.jTexteLigne.addKeyListener(new KeyAdapter() {
-                        public void keyTyped(KeyEvent e) {
-                            char c = e.getKeyChar();
-                            if ( ((c < '0') || (c > '9')) && (c != KeyEvent.VK_BACK_SPACE)) {
-                                e.consume();  // ignorer l'événement
-                            }
-                        }
-                    });
-                    this.jTexteColonne.addKeyListener(new KeyAdapter() {
-                        public void keyTyped(KeyEvent e) {
-                            char c = e.getKeyChar();
-                            if ( ((c < '0') || (c > '9')) && (c != KeyEvent.VK_BACK_SPACE)) {
-                                e.consume();  // ignorer l'événement
-                            }
-                        }
-                    });
-
-                    // création des panels
-                    JPanel panelNbLigne= new JPanel();
-                    JPanel panelNbColonne= new JPanel();
-
-                    // ajout pour la ligne 
-                    panelNbLigne.setLayout(new GridBagLayout());
-                    GridBagConstraints cPanelNbLigne = new GridBagConstraints();
-                    cPanelNbLigne.gridx = 0;
-                    cPanelNbLigne.gridy = 0;
-                    panelNbLigne.add(new JLabel("Numéro de la ligne :"), cPanelNbLigne);
-                    cPanelNbLigne.gridy = 1;
-                    cPanelNbLigne.ipadx = 70;
-                    cPanelNbLigne.ipady = 10;
-                    panelNbLigne.add(this.jTexteLigne, cPanelNbLigne);
-                    cp.add(panelNbLigne);
-
-                    // ajout pour la colonne
-                    panelNbColonne.setLayout(new GridBagLayout());
-                    GridBagConstraints cPanelNbColonne = new GridBagConstraints();
-                    cPanelNbColonne.gridx = 0;
-                    cPanelNbColonne.gridy = 0;
-                    panelNbColonne.add(new JLabel("Numéro de la colonne : "), cPanelNbColonne);
-                    cPanelNbColonne.gridy = 1;
-                    cPanelNbColonne.ipadx = 70;
-                    cPanelNbColonne.ipady = 10;
-                    panelNbColonne.add(this.jTexteColonne, cPanelNbColonne);
-                    cp.add(panelNbColonne);
-
-                    
-
 
                     this.pack();
                     this.setVisible(true);
