@@ -16,7 +16,6 @@ public class Conway extends Grille implements Jeu{
     private static final int VERSION = 1;
 
     private Regles regles;
-<<<<<<< HEAD
     private int nbVivants;
 
     private List<EcouteurModele> ecouteurs;
@@ -26,17 +25,6 @@ public class Conway extends Grille implements Jeu{
         super(nbLigne,nbColonne);
         this.regles=regles;
         this.nbVivants=nbVivants;
-=======
-    private int nbVivant;
-    private boolean alterner = false;
-    private List<EcouteurModele> ecouteurs;
-
-    public Conway (Regles regles, int nbVivant , int nbLigne,int nbColonne )
-    {/*Accesseurs */
-        super(nbLigne,nbColonne);
-        this.regles=regles;
-        this.nbVivant=nbVivant;
->>>>>>> dd0eacdc703a34d51f11f17aade3551b74327500
 
         this.ecouteurs = new ArrayList<EcouteurModele>();
     }
@@ -54,11 +42,7 @@ public class Conway extends Grille implements Jeu{
     @Override
     public int getNbVivant()
     {
-<<<<<<< HEAD
         return this.nbVivants;
-=======
-        return this.nbVivant;
->>>>>>> dd0eacdc703a34d51f11f17aade3551b74327500
     }
 
     /*Remplir une grille avec des huimais*/
@@ -115,10 +99,9 @@ public class Conway extends Grille implements Jeu{
 
 <<<<<<< HEAD
         this.nbVivants+=1;
-=======
-        this.nbVivant+=1;
->>>>>>> dd0eacdc703a34d51f11f17aade3551b74327500
-        this.fireChangement();
+=======<<<<<<< HEAD
+<<<<<<< HEAD
+        for (
     }
 
     public void naissanceAleatoire(int n){
@@ -175,9 +158,7 @@ public class Conway extends Grille implements Jeu{
 
         int c=0;
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-        for (int i = 0; i < this.nbLigne; i++) {
+int i = 0; i < this.nbLigne; i++) {
             for (int j = 0; j < this.nbColonne; j++) {
                 int nbVoisins=copieGrille.nbVoisins(i,j);
                 boolean etatActuel =copieGrille.getElement(c).getEtat();
@@ -192,14 +173,12 @@ public class Conway extends Grille implements Jeu{
                 else if (futurEtat == 2){
                     this.switchElement(c);
                     this.nbVivants-=1;
-                }
-=======
-            for (int i = 0; i < this.nbLigne; i++) {
+                }            for (int i = 0; i < this.nbLigne; i++) {
                 for (int j = 0; j < this.nbColonne; j++) {
-=======
+
             for (int i = 0; i < this.getNbLigne(); i++) {
                 for (int j = 0; j < this.getNbColonne(); j++) {
->>>>>>> 76acfacde2bc204e0023271576f65417a749eb4e
+
                     int nbVoisins=nbVoisins(i,j);
                     int futurEtat=this.regles.evolution(nbVoisins, this.getElement(this.getNombre(i, j)).getEtat());
 
@@ -219,7 +198,6 @@ public class Conway extends Grille implements Jeu{
                         this.nbVivant-=1;
 
                     }
->>>>>>> dd0eacdc703a34d51f11f17aade3551b74327500
 
                 c++;
             }
@@ -232,11 +210,10 @@ public class Conway extends Grille implements Jeu{
 
     @Override
     public Jeu copyJeu(){
-<<<<<<< HEAD
+
         Conway copy = new Conway(this.regles, this.nbVivants, super.getNbLigne(), super.getNbColonne());
-=======
-        Conway copy = new Conway(this.regles, this.nbVivant, super.getNbLigne(), super.getNbColonne());
->>>>>>> dd0eacdc703a34d51f11f17aade3551b74327500
+
+
         copy.setGrille(this.copy().getGrille());
         return copy;
     }
