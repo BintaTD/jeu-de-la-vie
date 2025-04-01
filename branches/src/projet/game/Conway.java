@@ -56,15 +56,9 @@ public class Conway extends Grille implements Jeu{
             }
             
         }
-<<<<<<< HEAD
-<<<<<<< HEAD
-        this.nbVivants=this.nbColonne*this.nbLigne;
-=======
-        this.nbVivant=this.nbColonne*this.nbLigne;
->>>>>>> dd0eacdc703a34d51f11f17aade3551b74327500
-=======
+
         this.nbVivant=this.getNbColonne()*this.getNbLigne();
->>>>>>> 76acfacde2bc204e0023271576f65417a749eb4e
+
     }
 
     /**
@@ -81,11 +75,7 @@ public class Conway extends Grille implements Jeu{
             }
             
         }
-<<<<<<< HEAD
         this.nbVivants=0;
-=======
-        this.nbVivant=0;
->>>>>>> dd0eacdc703a34d51f11f17aade3551b74327500
         this.fireChangement();
     }
 
@@ -97,11 +87,8 @@ public class Conway extends Grille implements Jeu{
             this.grille[i][j].setEtat();
         }
 
-<<<<<<< HEAD
         this.nbVivants+=1;
-=======<<<<<<< HEAD
-<<<<<<< HEAD
-        for (
+
     }
 
     public void naissanceAleatoire(int n){
@@ -111,35 +98,15 @@ public class Conway extends Grille implements Jeu{
 
 
         while (i<n) {
-<<<<<<< HEAD
-<<<<<<< HEAD
+
             int caseAleatoire= rand.nextInt(this.nbColonne*this.nbLigne);
             int[] coor=getCoordonnee(caseAleatoire);
-=======
-            int case_aleatoire= rand.nextInt(this.nbColonne*this.nbLigne);
-=======
-            int case_aleatoire= rand.nextInt(this.getNbColonne()*this.getNbLigne());
->>>>>>> 76acfacde2bc204e0023271576f65417a749eb4e
+
+
             int[] coor=getCoordonnee(case_aleatoire);
->>>>>>> dd0eacdc703a34d51f11f17aade3551b74327500
+
             int l= coor[0];
             int c=coor[1];
-            
-            while (this.grille[l][c].getEtat()) {
-<<<<<<< HEAD
-<<<<<<< HEAD
-                caseAleatoire= rand.nextInt(this.nbColonne*this.nbLigne);
-=======
-                case_aleatoire= rand.nextInt(this.nbColonne*this.nbLigne);
->>>>>>> dd0eacdc703a34d51f11f17aade3551b74327500
-=======
-                case_aleatoire= rand.nextInt(this.getNbColonne()*this.getNbLigne());
->>>>>>> 76acfacde2bc204e0023271576f65417a749eb4e
-
-                coor=getCoordonnee(caseAleatoire);
-                l=coor[0];
-                c=coor[1];
-            }
 
             naissance(l, c);
             i++;
@@ -158,24 +125,7 @@ public class Conway extends Grille implements Jeu{
 
         int c=0;
 
-int i = 0; i < this.nbLigne; i++) {
-            for (int j = 0; j < this.nbColonne; j++) {
-                int nbVoisins=copieGrille.nbVoisins(i,j);
-                boolean etatActuel =copieGrille.getElement(c).getEtat();
-                int futurEtat=this.regles.evolution(nbVoisins, etatActuel);
-
-                if (futurEtat == 1){
-                    this.switchElement(c);
-                    this.nbVivants+=1;
-                    
-                }
-
-                else if (futurEtat == 2){
-                    this.switchElement(c);
-                    this.nbVivants-=1;
-                }            for (int i = 0; i < this.nbLigne; i++) {
-                for (int j = 0; j < this.nbColonne; j++) {
-
+        
             for (int i = 0; i < this.getNbLigne(); i++) {
                 for (int j = 0; j < this.getNbColonne(); j++) {
 
