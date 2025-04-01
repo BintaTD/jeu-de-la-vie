@@ -6,7 +6,7 @@ import projet.game.Conway;
 import projet.game.Grille;
 import projet.game.Jeu;
 import projet.element.Element;
-import projet.affichage.*;;
+import projet.affichage.*;
 
 public class CanvasConway extends Canvas implements CanvasAffichable{
 

@@ -7,7 +7,7 @@ import java.awt.Toolkit;
 
 import projet.game.*;
 import projet.rules.Regles;
-import projet.affichage.canvas.*;
+import projet.affichage.*;
 
 
 public class FrameConway extends JFrame{
@@ -64,7 +64,7 @@ public class FrameConway extends JFrame{
 
         FrameConway frame = new FrameConway(canvas, b);
 
-    }*/
+    }
 
 
 }
