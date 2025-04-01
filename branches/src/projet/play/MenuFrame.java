@@ -7,6 +7,7 @@ import java.awt.event.*;
 import projet.game.*;
 import projet.rules.Regles;
 import projet.affichage.button.*;
+import projet.affichage.LancementConway;
 
 public class MenuFrame  extends JFrame implements ActionListener{
     
