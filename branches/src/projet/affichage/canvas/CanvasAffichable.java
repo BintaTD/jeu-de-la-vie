@@ -21,16 +21,25 @@ public interface CanvasAffichable extends EcouteurModele{
     int largeurCanvas();
 
     /**
+     * retourne la valeur qui dit si les lignes doivent être tracées
+     * 
+     * @return si la ligne est visible
+     */
+    boolean getLigneVisible();
+
+    /**
+     * change la valeur de ligneVisible avec la nouvelle valeur 
+     * 
+     * @param newVisible la nouvelle valeur de ligneVisible
+     */
+    void setLigneVisible(boolean newVisible);
+
+    /**
      * fonction qui dessine le canvas avec tout les élements
      * 
      * @param g un element graphics
      */
     void paint(Graphics g);
-
-    /**
-     * fonction qui repaint le canvas
-     */
-    void repaint();
 
     /**
      * fonction qui retourne le canvas
