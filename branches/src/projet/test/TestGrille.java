@@ -1,7 +1,8 @@
-package projet.game;
+package projet.test;
+
 import java.awt.Color;
-import projet.element.Element;
-import projet.element.Human;
+import projet.element.*;
+import projet.game.Grille;
 
 public class TestGrille{
     
