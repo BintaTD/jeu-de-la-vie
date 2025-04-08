@@ -1,0 +1,213 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[french]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx} 
+\usepackage{tikz} 
+\usepackage[french, onelanguage]{algorithm2e} 
+\usepackage{listings} 
+\usepackage{hyperref} 
+\usepackage{float} 
+\usepackage{fancyhdr} 
+\usepackage{geometry} 
+\usepackage{titlesec}
+\usepackage{setspace} 
+
+
+
+\geometry{a4paper, left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+
+
+\newcommand{\maketitlepage}{
+    \thispagestyle{empty} 
+    \begin{center}
+        
+        \includegraphics[width=0.4\textwidth]{images/logo.png} \\[1cm]
+        
+        
+        {\Large \textbf{Université de Caen Normandie}} \\[0.2cm]
+        {\large \textbf{Faculté des Sciences et Technologies}} \\[1.5cm]
+        
+        
+        {\Huge \textbf{Simulateur générique de jeux de la vie}} \\[1.5cm]
+        
+        
+        {\Large \textbf{Basse Carlos}} \\
+        {\large \textbf{Diallo Fatoumata Binta}} \\
+        {\Large \textbf{Donneger Kylian}} \\[1.5cm]
+        
+        {\large \textbf{Rapport sur le projet}} \\[0.2cm]
+        {\large \textbf{Jeu de la vie}} \\[1.5cm]
+        
+        
+        {\large \textbf{Enseignant : BONNET Gregory}} \\[0.2cm]
+        {\large \textbf{Chargé de TP : REDON Marjorie}} \\[0.2cm]
+        {\large \textbf{Année Universitaire: 2024-2025}} \\[0.2cm]
+        {\large \textbf{\today}} \\[2cm]
+        
+        
+        \rule{\textwidth}{0.4pt} \\[1cm]
+    \end{center}
+}
+
+
+
+\fancyfoot[C]{\thepage}
+
+
+
+\titleformat{\section}{\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
+\begin{document}
+
+\maketitlepage
+
+% Résumé (abstract)
+\newpage
+
+    
+    
+    
+
+
+
+
+
+\thispagestyle{empty} 
+\newpage
+\null
+\thispagestyle{empty} 
+
+
+\tableofcontents
+\newpage
+\section{Introduction}
+Le jeu de la vie est une invention de John Horton Conway vers 1970. Il appartient
+à une vaste classe d'algorithmes appelés automates cellulaires. Ces systèmes ont pour but de simuler
+l'évolution d'une population de cellules vivantes réparties sur une grille. Comme pour les fractales, on
+peut obtenir des comportements très complexes avec des règles d'évolution très simples.
+Malgré son ancienneté, le jeu de la vie fait toujours l'objet d'intenses recherches, avec souvent des
+résultats surprenants.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics{images/gemeoflife.jpeg}
+\caption{Simulation d'une partie du jeu de la vie}
+\label{fig:Ex}
+\end{figure}
+
+\paragraph{}
+
+Le jeu de la vie (jdlv ou game of life) est un automate cellulaire évoluant sur une grille (de taille théoriquement infinie) 
+composée de cases carrées appelées cellules qui ont un état binaire (1 pour vivante et 0 pour morte). 
+Les cellules évoluent dans le temps en fonction de leur voisinage (chaque cellule a 8 cellules voisines), 
+ce qui modifie la grille à chaque étape d'évolution (appelée génération).Si une cellule vivante est entouré de 2 ou 3 cellules vivantes, 
+elle reste vivante sinon elle meurt. Si une cellule non vivante est entourée de 3 cellules vivantes, elle devient vivante.
+
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.45\textwidth}
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/cellule1.png}
+\end{minipage}
+\hspace{1cm}
+\begin{minipage}{0.45\textwidth}
+    
+    \raggedright
+    une cellule et ses 8  voisines.
+    \begin{itemize}
+        \item 3 voisins → naissance dans une case vide
+        \item 0, 1, 4, 5, 6, 7, 8 voisins → mort
+        \item 2 ou 3 voisins → survie ou naissance
+    \end{itemize}
+    
+\end{minipage}
+\end{figure}
+
+Exemple:
+
+\begin{figure}[H]
+
+    \begin{minipage}{0.24\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/cellule6.png}
+        \caption*{La case centrale a 5 voisins: elle meurt d'étouffement}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.24\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/cellule2.png}
+        \caption*{La case centrale a 1 voisin: elle meurt d'isolement}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.24\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/cellule4.png}
+        \caption*{La case centrale a 3 voisins: elle survit}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.24\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/cellule3.png}
+        \caption*{La case centrale a 3 voisins: elle nait}
+    \end{minipage}
+\end{figure}
+
+\paragraph{}
+
+le jeu de la vie de John Conway, nous montre comment des règles simples peuvent provoquer des
+comportements complexes et imprévisibles. Ce projet vise a explorer la modelisation et l'optimisation
+de cet automate cellulaire, en répondant aux problematiques suivantes: comment représenter efficacement une grille évolutive
+de grande taille? Peut on predire l'évolution d'une grille initiale? Quelles techniques permettent d'accelerer les calculs, 
+notamment avec des algorithmes comme Hashlife? Enfin, nous nous interrogerons  sur l'extention du modèles  à d'autres voisinages 
+et règles pour simuler des systèmes dynamiques plus variés.
+
+
+
+\begin{enumerate}
+    \item Automate Cellulaire genérique
+    \item Extention aux voisinages de Margolus
+    \item Optimisation avec Hashlife
+\end{enumerate}
+%\subsection{Automate Cellulaire genérique}
+
+%\subsection{Extention aux voisinages de Margolus}
+
+   
+
+%\subsection{Optimisation avec Hashlife}
+    
+
+
+\section{Conception}
+    Notre projet portant sur le jeu de la vie a 3 principaux Objectifs. Prémièrement, nous avions pour but d'implementer l'algorithme naif 
+    pour avoir un jeu fonctionnel. Ensuite, l'etendre aux voisinages de margolus pour y ajouter nos propres règles et enfin, optimiser le jeu 
+    avec l'algorithme de hashlife pour avoir un jeu plus performant et plus rapide avec les calculs en utilisants les arbres.
+    \subsection{algorithme naif}\label{sec:naif}
+
+    \subsection{implementation de Margolus}\label{sec:margo}
+    L'idée des règles de margolus est de diviser la grille en des blocs de 2x2 et appliquer à chaque bloc, des règlese d'evolutions.
+    Dans notre cas, nous avons choisi de faire nous même nos règles ainsi, si un bloc a 1 cellule vivante, elle meurt d'isolement. Si 
+    elle a 4 cellules vivantes, elle choisit une cellule au hasard et la met a false ainsi, on se retrouve avec 3 cellules vivantes. Si elle a 2 cellules vivantes, elle compare l'etat de chaque cellule avec  sa 
+    voisine direct et met a jour son etat ainsi la cellule vit si l'une des deux est vivante ou ne nait pas. Si un bloc a 3 cellules vivantes, une quatrieme cellule nait. C'est ainsi que nous avons établit nos règles de margolus. 
+    \subsection{Implementation de Hashlife}\label{sec:hashlife}
+    \subsection{Architecture du code}\label{sec:archi}
+        
+
+\section{Résultats}
+    \subsection{ce qui fonctionne}
+
+    \subsection{Ce qui ne fonctionne pas}
+
+
+
+        
+
+\section{Conclusion}
+
+
+
+\end{document}
