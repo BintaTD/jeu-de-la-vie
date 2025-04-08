@@ -6,8 +6,12 @@ import projet.game.Conway;
 import projet.game.Grille;
 import projet.game.Jeu;
 import projet.element.Element;
-import projet.affichage.*;;
+import projet.affichage.*;
 
+/**
+ * Class qui défini un canvas qui représenete le jeu.
+ * 
+ */
 public class CanvasConway extends Canvas implements CanvasAffichable{
 
     private Jeu jeu;
@@ -15,13 +19,26 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
     private Color couleurFond;
     private int tailleCase;
     private int marge;
+    private boolean ligneVisible;
 
-    public CanvasConway(Jeu jeu, Color fond, int tailleCase, int marge){
+    /**
+     * Constructeur de CanvasConway.
+     * Défini également une copy du jeu à null.
+     * S'abonne au jeu pour être informer des changements.
+     * 
+     * @param jeu jeu de Conway
+     * @param fond couleur du fond du Canvas
+     * @param tailleCase taille des cases
+     * @param marge marge sur le bord du canvas
+     * @param ligneVisible visibilité de la ligne
+     */
+    public CanvasConway(Jeu jeu, Color fond, int tailleCase, int marge, boolean ligneVisible){
         super();
         this.jeu = jeu;
         this.couleurFond = fond;
         this.tailleCase = tailleCase;
         this.marge = marge;
+        this.ligneVisible = ligneVisible;
 
         this.copyJeu = null;
 
@@ -31,12 +48,19 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
         this.setSize(new Dimension(this.largeurCanvas(), this.longeurCanvas()));
     }
 
-    public CanvasConway(Jeu jeu){
-        this(jeu, Color.WHITE, 20, 0);
+    /**
+     * Constructeur de CanvasConway.
+     * Demande moins de paramètres pour être plus rapide.
+     * 
+     * @param jeu jeu de Conway
+     * @param visibiliteLigne visibilité de la ligne
+     */
+    public CanvasConway(Jeu jeu, boolean visibiliteLigne){
+        this(jeu, Color.WHITE, 20, 0, visibiliteLigne);
     }
 
     /**
-     * fonction qui retourne le canvas
+     * Fonction qui retourne le canvas.
      * 
      * @return le canvas
      */
@@ -46,7 +70,7 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
     }
 
     /**
-     * calcul la longueur du canvas selon la marge et la taille des cases
+     * Calcul la longueur du canvas selon la marge et la taille des cases.
      * 
      * @return la longueur du canvas 
      */
@@ -56,7 +80,7 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
     }
 
     /**
-     * calcul la largeur du canvas selon la marge et la taille des cases
+     * Calcul la largeur du canvas selon la marge et la taille des cases.
      * 
      * @return la largeur du canvas 
      */
@@ -66,7 +90,27 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
     }
 
     /**
-     * fonction qui dessine le canvas avec tout les élements
+     * Retourne la valeur qui dit si les lignes doivent être tracées.
+     * 
+     * @return si la ligne est visible
+     */
+    @Override
+    public boolean getLigneVisible(){
+        return this.ligneVisible;
+    }
+
+    /**
+     * Change la valeur de ligneVisible avec la nouvelle valeur.
+     * 
+     * @param newVisible la nouvelle valeur de ligneVisible
+     */
+    @Override
+    public void setLigneVisible(boolean newVisible){
+        this.ligneVisible = newVisible;
+    }
+
+    /**
+     * Fonction qui dessine le canvas avec tout les élements.
      * 
      * @param g un element graphics
      */
@@ -102,9 +146,12 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
                     }
                 //}
                 
+                if(this.ligneVisible){
+                    g.setColor(Color.BLACK);
+                    g.drawRect(x,y,this.tailleCase,this.tailleCase);
+                }
+                
                 // avancement du x pour tracer le prochain
-                g.setColor(Color.BLACK);
-                g.drawRect(x,y,this.tailleCase,this.tailleCase);
                 x = x + this.tailleCase;
                 
             }
@@ -117,16 +164,8 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
         this.copyJeu = this.jeu.copyJeu();
     }
 
-     /**
-     * fonction qui repaint le canvas
-     */ 
-    @Override
-    public void repaint(){
-        super.repaint();
-    }
-
     /**
-     * Remise à jour du canvas suite au changemen du jeu
+     * Remise à jour du canvas suite au changemen du jeu.
      * 
      * @param source la source de la mise à jour
      */

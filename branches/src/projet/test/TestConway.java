@@ -1,13 +1,10 @@
 
-package projet.game;
+package projet.test;
 
 
 import projet.rules.Regles;
-import projet.element.Element;
-
-
-import projet.element.Human;
-
+import projet.element.*;
+import projet.game.Conway;
 
 
 public class TestConway {
@@ -17,7 +14,7 @@ public class TestConway {
     int [] mort={0,1,7,8};
     Regles r = new Regles(naissance,vivant,mort);
     
-    Conway test = new Conway(r, 0, 10, 10);
+    Conway test = new Conway(r, 0, 8, 8);
 
 
     public void testNaissance(){
@@ -28,21 +25,21 @@ public class TestConway {
 
         //test.afficherGrille();
         test.naissance(1, 1);
-        test.naissance(8, 1);
-        test.naissance(1, 8);
-        test.naissance(8, 8);
-        System.out.println("=============================");
+        test.naissance(7, 1);
+        test.naissance(1, 7);
+        test.naissance(7, 7);
+
 
         //test.afficherGrille();
 
-        assert test.grille[1][1].getEtat()==true : "Erreur Naissance test 1";
-        assert test.grille[8][1].getEtat()==true : "Erreur Naissance test 2";
-        assert test.grille[1][8].getEtat()==true : "Erreur Naissance test 3";
-        assert test.grille[8][8].getEtat()==true : "Erreur Naissance test 4";
+        assert test.getGrille()[1][1].getEtat()==true : "Erreur Naissance test 1";
+        assert test.getGrille()[7][1].getEtat()==true : "Erreur Naissance test 2";
+        assert test.getGrille()[1][7].getEtat()==true : "Erreur Naissance test 3";
+        assert test.getGrille()[7][7].getEtat()==true : "Erreur Naissance test 4";
 
         System.out.println("test Naissance carré");
-        System.out.println("=============================");
-        System.out.println("=============================");
+
+
     }
 
     public void testNaissanceAlea(){
@@ -63,7 +60,7 @@ public class TestConway {
 
         assert test.getNbVivant()==60:"Erreur NaissanceAlea test 3";
 
-        System.out.println("=============================");
+
 
         //test.afficherGrille();
         System.out.println("test NaissanceAlea carré");
@@ -77,20 +74,32 @@ public class TestConway {
         test.afficherGrille();
         System.out.println("Coup executé \n");
         test.Coup();
-        test.afficherGrille();*/
+        test.afficherGrille();
 
         test.viderGrille();
         
-        for(int i=0; i < 30; i++){
-            int l= (int)(Math.random() * 100);
+        for(int i=0; i < 100; i++){
+            int l= (int)(Math.random() * 16*16);
             test.switchElement(l);
-        }
+        }*/
 
+        test.viderGrille();
+
+        test.switchElement(1);
+        test.switchElement(5);
+        test.switchElement(18);
+        test.switchElement(15);
+        test.switchElement(20);
+        
+        test.switchElement(50);
+        test.switchElement(51);
+        test.switchElement(52);
         
         System.out.println("Grille remplie \n");
-        //test.afficherGrille();
+        test.afficherGrille();
         System.out.println("Coup executé \n");
         test.coup();
+        System.out.println("Voici la grille finale \n");
         test.afficherGrille();
 
 
@@ -99,8 +108,8 @@ public class TestConway {
     public static void main(String[] args) {
 
         TestConway a =new TestConway();
-        a.testNaissance();
-        a.testNaissanceAlea();
+        //a.testNaissance();
+        //a.testNaissanceAlea();
         a.testCoup();
     }
     

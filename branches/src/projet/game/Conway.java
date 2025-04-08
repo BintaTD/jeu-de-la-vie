@@ -16,15 +16,21 @@ public class Conway extends Grille implements Jeu{
     private static final int VERSION = 1;
 
     private Regles regles;
-    private int nb_vivants;
+<<<<<<< HEAD
+    private int nbVivant;
+    private Boolean alterner=false; 
+=======
+    private int nbVivants;
+    private boolean alterner = false;
 
+>>>>>>> 99a387184f0f57c22a18e0ee34e3656477db7556
     private List<EcouteurModele> ecouteurs;
 
-    public Conway (Regles regles, int nb_vivants , int nb_ligne,int nb_colonne )
+    public Conway (Regles regles, int nbVivant , int nbLigne,int nbColonne )
     {/*Accesseurs */
-        super(nb_ligne,nb_colonne);
+        super(nbLigne,nbColonne);
         this.regles=regles;
-        this.nb_vivants=nb_vivants;
+        this.nbVivant=nbVivant;
 
         this.ecouteurs = new ArrayList<EcouteurModele>();
     }
@@ -42,13 +48,13 @@ public class Conway extends Grille implements Jeu{
     @Override
     public int getNbVivant()
     {
-        return this.nb_vivants;
+        return this.nbVivant;
     }
 
     /*Remplir une grille avec des huimais*/
     public void remplirGrille() {
-        for (int i = 0; i < this.nb_ligne; i++) {
-            for (int j = 0; j < this.nb_colonne; j++) {
+        for (int i = 0; i < this.getNbLigne(); i++) {
+            for (int j = 0; j < this.getNbColonne(); j++) {
                 this.grille[i][j]=new Human(i+j);
                 if (this.grille[i][j].getEtat()==false){
                     this.grille[i][j].setEtat();
@@ -56,7 +62,9 @@ public class Conway extends Grille implements Jeu{
             }
             
         }
-        this.nb_vivants=this.nb_colonne*this.nb_ligne;
+
+        this.nbVivant=this.getNbColonne()*this.getNbLigne();
+
     }
 
     /**
@@ -65,15 +73,15 @@ public class Conway extends Grille implements Jeu{
      */
     @Override
     public void vider() {
-        for (int i = 0; i < this.nb_ligne; i++) {
-            for (int j = 0; j < this.nb_colonne; j++) {
+        for (int i = 0; i < this.getNbLigne(); i++) {
+            for (int j = 0; j < this.getNbColonne(); j++) {
                 if (this.grille[i][j].getEtat()==true){
                     this.grille[i][j].setEtat();
                 }
             }
             
         }
-        this.nb_vivants=0;
+        this.nbVivant=0;
         this.fireChangement();
     }
 
@@ -85,8 +93,8 @@ public class Conway extends Grille implements Jeu{
             this.grille[i][j].setEtat();
         }
 
-        this.nb_vivants+=1;
-        this.fireChangement();
+        this.nbVivant+=1;
+
     }
 
     public void naissanceAleatoire(int n){
@@ -96,18 +104,11 @@ public class Conway extends Grille implements Jeu{
 
 
         while (i<n) {
-            int case_aleatoire= rand.nextInt(this.nb_colonne*this.nb_ligne);
-            int[] coor=getCoordonnee(case_aleatoire);
+
+            int caseAleatoire= rand.nextInt(this.nbColonne*this.nbLigne);
+            int[] coor=getCoordonnee(caseAleatoire);
             int l= coor[0];
             int c=coor[1];
-            
-            while (this.grille[l][c].getEtat()) {
-                case_aleatoire= rand.nextInt(this.nb_colonne*this.nb_ligne);
-
-                coor=getCoordonnee(case_aleatoire);
-                l=coor[0];
-                c=coor[1];
-            }
 
             naissance(l, c);
             i++;
@@ -116,47 +117,172 @@ public class Conway extends Grille implements Jeu{
     }
 
 
+
+
     public void coup()
-    {/*Fait evoluer la gille à son prochain etat */
+    {/*Fait evoluer la gille à son prochait etat */
+
 
         Grille copieGrille=this.copy();
 
         int c=0;
 
-        for (int i = 0; i < this.nb_ligne; i++) {
-            for (int j = 0; j < this.nb_colonne; j++) {
-                int nb_voisins=copieGrille.nbVoisins(i,j);
-                boolean etatActuel =copieGrille.getElement(c).getEtat();
-                System.out.println("cellule " + (c) + " avec " +(nb_voisins) +"voisins et d'état = " +(etatActuel));
-                int futurEtat=this.regles.evolution(nb_voisins, etatActuel);
+        
+            for (int i = 0; i < this.getNbLigne(); i++) {
+                for (int j = 0; j < this.getNbColonne(); j++) {
 
-                if (futurEtat == 1){
-                    System.out.println("naissance de la case " + (c) +" qui a "+ nb_voisins+ " voisins");
-                    this.switchElement(c);
-                    this.nb_vivants+=1;
-                    
-                }
+                    int nbVoisins=nbVoisins(i,j);
+                    int futurEtat=this.regles.evolution(nbVoisins, this.getElement(this.getNombre(i, j)).getEtat());
 
-                else if (futurEtat == 2){
-                    System.out.println("mort de la case " + (c)+" qui a "+ nb_voisins+ " voisins");
-                    this.switchElement(c);
-                    this.nb_vivants-=1;
-                }
+
+                    if (futurEtat == 1){
+                        System.out.println("naissance de la case " + (c) +" qui a "+ nbVoisins+ " voisins");
+
+                        copieGrille.switchElement(c);
+                        this.nbVivants+=1;
+                        
+                    }
+
+                    else if (futurEtat == 2){
+                        System.out.println("mort de la case " + (c)+" qui a "+ nbVoisins+ " voisins");
+
+                        copieGrille.switchElement(c);
+                        this.nbVivants-=1;
+
+                    }
 
                 c++;
             }
         }
 
-        //this.grille=copieGrille.getGrille();
+        this.grille=copieGrille.getGrille();
         this.fireChangement();
     }
+    
 
     @Override
     public Jeu copyJeu(){
-        Conway copy = new Conway(this.regles, this.nb_vivants, super.getNbLigne(), super.getNbColonne());
+
+        Conway copy = new Conway(this.regles, this.nbVivant, super.getNbLigne(), super.getNbColonne());
+
+
         copy.setGrille(this.copy().getGrille());
         return copy;
     }
+    /** methode pour etendre le jeu aux voisinages de margolus
+     
+     */
+    public void margolus(){
+        Grille margolus = copy();
+        int debut= alterner ? 1 : 0;
+        for(int i = debut ; i<this.getNbLigne()-1; i+=2){
+            for(int j=debut; j<this.getNbColonne()-1; j+=2){
+                //recupere les etats initiaux
+                boolean[] etats={
+                    grille[i][j].getEtat(),
+                    grille[i][j+1].getEtat(),
+                    grille[i+1][j].getEtat(),
+                    grille[i+1][j+1].getEtat()
+                };
+                int vivant=0;
+                for(boolean etat : etats){
+                    if(etat){
+                        vivant++;
+                    }
+                }
+                boolean[] nouveauxEtats = appliquerReglesMargolus(etats, vivant);
+                
+                
+                nvEtat(margolus.getGrille(),i,j,nouveauxEtats);
+            }
+        }
+
+        this.grille = margolus.getGrille();
+        alterner = !alterner; 
+        this.nbVivants = compterVivants();
+        this.fireChangement();
+    }
+
+    /**methode pour appliquer les regles a la grille pour margolus
+     * @param etats tableau de boolean qui contient les etats precedents des celules
+     * @param vivants le nombre de cellules vivantes dans un bloc 2x2
+     * return les nouveaux etats apres transformations
+     */
+    private boolean[] appliquerReglesMargolus(boolean[] etats, int vivants) {
+        boolean[] nouveauxEtats = new boolean[4];
+        
+        Random rand=new Random();
+        //si le nombre de cellule dans un bloc est de 0 ou 1 la celule meure par isolement
+        if (vivants == 0 || vivants == 1 ) {
+
+            for(int i=0; i<4; i++){
+                nouveauxEtats[i]=false;
+            }
+        }
+        //si le nombre de cellule dans le bloc est de 3, il ya une naissance 
+        else if(vivants==3){
+            for(int i=0; i<4; i++){
+                nouveauxEtats[i]=true;
+            }
+        }
+        //si le nombre de cellule dans un bloc est de 4, on choisit deux cellules aleatoire pour les tuer
+        else if(vivants==4){
+            int i=rand.nextInt(4);
+            int j=rand.nextInt(4);
+            while(i==j){
+                j=rand.nextInt(4);
+            }
+            nouveauxEtats[i]=false;
+            nouveauxEtats[j]=false;
+        }
+        //si le nombre de cellule dans le bloc est de 2, la cellule reste vivante ou nait si son voisin direct est vivant
+        else {
+            nouveauxEtats[0] = etats[0] || etats[1];
+            nouveauxEtats[1] = etats[1] || etats[2];
+            nouveauxEtats[2] = etats[2] || etats[3];
+            nouveauxEtats[3] = etats[3] || etats[0];
+            
+            
+        }
+        
+        return nouveauxEtats;
+    }
+
+    /**la methode modifie la grille en mettant a jour l'etat d'un bloc   dont les coordonnées de la premiere cellule sont passées en parametre
+     * @param grille qui est la grille de jeu
+     * @param i,j les coordonnées de la cellule
+     * @param nouveauxEtats un tableau de boolean qui contient les nouveaux etats du bloc apres application des regles de margolus
+     */
+    private void nvEtat(Element[][] grille, int i, int j, boolean[] nouveauxEtats){
+
+        if(grille[i][j].getEtat() != nouveauxEtats[0]){
+            grille[i][j].setEtat();
+        }
+        if(grille[i][j+1].getEtat() != nouveauxEtats[1]){
+            grille[i][j+1].setEtat();
+        }
+        if(grille[i+1][j].getEtat() != nouveauxEtats[2]){
+            grille[i+1][j].setEtat();
+        }
+        if(grille[i+1][j+1].getEtat() != nouveauxEtats[3]){
+            grille[i+1][j+1].setEtat();
+        }
+    }
+
+    /**methode qui compte le nombre de cellule vivante dans la grille */
+    private int compterVivants() {
+        int count = 0;
+        for (int i = 0; i < this.getNbLigne(); i++) {
+            for (int j = 0; j < this.getNbColonne(); j++) {
+                if (grille[i][j].getEtat()) count++;
+            }
+        }
+        return count;
+    }
+
+    /*public void coup() {
+        margolus(); 
+    }*/
 
     /**
      * Ajout d'un Ecouteur dans la liste des ecouteurs
@@ -187,4 +313,5 @@ public class Conway extends Grille implements Jeu{
             e.modeleMisAJour(this);
         }
     }
+
 }

@@ -7,6 +7,7 @@ import projet.rules.*;
 import projet.affichage.canvas.*;
 import projet.affichage.frame.*;
 
+
 public class LancementConway {
     
     /**
@@ -16,13 +17,13 @@ public class LancementConway {
      * @param jeu un jeu de la vie
      * @param version une version du jeu
      */
-    public LancementConway(Jeu jeu, int version){
+    public LancementConway(Jeu jeu, int version, boolean visibiliteLigne){
         // Création du canvas avec tests de la version
         // version = 1 => avec une grille 
         // version = 2 => avec un arbre
         CanvasAffichable canvas = null;
         if(version == 1){
-            canvas = new CanvasConway(jeu);
+            canvas = new CanvasConway(jeu, visibiliteLigne);
         }
         else{
             System.out.println("Numéro de version inconu, impossible de faire l'affichage. Version reçue : " + String.valueOf(version));
@@ -44,7 +45,7 @@ public class LancementConway {
         jeu.naissance(5, 6);
         jeu.naissance(5, 4);
         
-        new LancementConway(jeu, 1);
+        new LancementConway(jeu, 1, false);
     }
 
 }

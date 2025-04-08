@@ -75,7 +75,7 @@ public class FrameCommande extends JFrame implements ActionListener{
             new FrameInfosConway(this.jeu);
         }
         else if (e.getSource() == this.buttonAjout){
-            System.out.println("ajout");
+            new FrameAjout(this.jeu);
         }
     }
 
