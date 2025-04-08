@@ -8,6 +8,10 @@ import projet.game.Jeu;
 import projet.element.Element;
 import projet.affichage.*;
 
+/**
+ * Class qui défini un canvas qui représenete le jeu.
+ * 
+ */
 public class CanvasConway extends Canvas implements CanvasAffichable{
 
     private Jeu jeu;
@@ -17,6 +21,17 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
     private int marge;
     private boolean ligneVisible;
 
+    /**
+     * Constructeur de CanvasConway.
+     * Défini également une copy du jeu à null.
+     * S'abonne au jeu pour être informer des changements.
+     * 
+     * @param jeu jeu de Conway
+     * @param fond couleur du fond du Canvas
+     * @param tailleCase taille des cases
+     * @param marge marge sur le bord du canvas
+     * @param ligneVisible visibilité de la ligne
+     */
     public CanvasConway(Jeu jeu, Color fond, int tailleCase, int marge, boolean ligneVisible){
         super();
         this.jeu = jeu;
@@ -33,12 +48,19 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
         this.setSize(new Dimension(this.largeurCanvas(), this.longeurCanvas()));
     }
 
+    /**
+     * Constructeur de CanvasConway.
+     * Demande moins de paramètres pour être plus rapide.
+     * 
+     * @param jeu jeu de Conway
+     * @param visibiliteLigne visibilité de la ligne
+     */
     public CanvasConway(Jeu jeu, boolean visibiliteLigne){
         this(jeu, Color.WHITE, 20, 0, visibiliteLigne);
     }
 
     /**
-     * fonction qui retourne le canvas
+     * Fonction qui retourne le canvas.
      * 
      * @return le canvas
      */
@@ -48,7 +70,7 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
     }
 
     /**
-     * calcul la longueur du canvas selon la marge et la taille des cases
+     * Calcul la longueur du canvas selon la marge et la taille des cases.
      * 
      * @return la longueur du canvas 
      */
@@ -58,7 +80,7 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
     }
 
     /**
-     * calcul la largeur du canvas selon la marge et la taille des cases
+     * Calcul la largeur du canvas selon la marge et la taille des cases.
      * 
      * @return la largeur du canvas 
      */
@@ -68,7 +90,7 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
     }
 
     /**
-     * retourne la valeur qui dit si les lignes doivent être tracées
+     * Retourne la valeur qui dit si les lignes doivent être tracées.
      * 
      * @return si la ligne est visible
      */
@@ -78,7 +100,7 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
     }
 
     /**
-     * change la valeur de ligneVisible avec la nouvelle valeur 
+     * Change la valeur de ligneVisible avec la nouvelle valeur.
      * 
      * @param newVisible la nouvelle valeur de ligneVisible
      */
@@ -88,7 +110,7 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
     }
 
     /**
-     * fonction qui dessine le canvas avec tout les élements
+     * Fonction qui dessine le canvas avec tout les élements.
      * 
      * @param g un element graphics
      */
@@ -143,7 +165,7 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
     }
 
     /**
-     * Remise à jour du canvas suite au changemen du jeu
+     * Remise à jour du canvas suite au changemen du jeu.
      * 
      * @param source la source de la mise à jour
      */
