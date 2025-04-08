@@ -1,7 +1,8 @@
-package projet.element;
+package projet.test;
 
 import java.awt.Color;
 import java.lang.reflect.Constructor;
+import projet.element.*;
 
 public class TestElementAll{
 

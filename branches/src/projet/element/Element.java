@@ -2,12 +2,23 @@ package projet.element;
 
 import java.awt.Color;
 
+/**
+ * Class modélisant un Element du jeu de Conway.
+ * Se fera hériter de tout les éléments pouvant être dans un jeu de Conway.
+ */
 public class Element {
 
     private Color couleur;
     private boolean etat;
     private int position;
 
+    /**
+     * Constructeur de la class Element.
+     * Défini également l'état de l'élement à <em>false</em> par défaut. 
+     * 
+     * @param couleur couleur de l'élément 
+     * @param position position de l'élément dans le jeu
+     */
     public Element(Color couleur, int position){
         this.couleur = couleur;
         this.position = position;
@@ -17,7 +28,7 @@ public class Element {
     }
 
     /**
-     * guetteur de l'attribut etat
+     * guetteur de l'attribut etat.
      * true = vivant 
      * false = mort
      * 
@@ -28,7 +39,7 @@ public class Element {
     }
 
     /**
-     * guetteur de l'attribut position
+     * guetteur de l'attribut position.
      * 
      * @return la position de l'element dans la grille
      */
@@ -37,7 +48,7 @@ public class Element {
     }
 
     /**
-     * geutteur de l'attribut couleur
+     * geutteur de l'attribut couleur.
      * 
      * @return
      */
@@ -46,7 +57,7 @@ public class Element {
     }
 
     /**
-     * modifie la valeur d'etat 
+     * modifie la valeur d'etat.
      * passe de true à false et inversement
      */
     public void setEtat(){

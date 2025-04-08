@@ -9,12 +9,20 @@ import projet.rules.Regles;
 import projet.affichage.button.*;
 import projet.affichage.LancementConway;
 
+/**
+ * Class pour le lancement de l'application.
+ * Demande à l'utilisateur toute les informations névessaire pour le lancement d'un jeu.
+ * La class traite également certaines erreurs possibles suite à la saisie de l'utilisateur.
+ */
 public class MenuFrame  extends JFrame implements ActionListener{
     
     private JTextField texte1,texte2,texte3;
     private JRadioButton radioButtonGrille, radioButtonArbre, radioButtonLigneVisible, radioButtonLigneInvisible;
 
-    
+    /**
+     * Constructeur de la class MenuFrame
+     * Fabrique la frame du menu.
+     */
     public MenuFrame(){
         super("Menu Conway");
         
@@ -175,6 +183,10 @@ public class MenuFrame  extends JFrame implements ActionListener{
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
 
+    /**
+     * Capte les actiosn des boutons.
+     * Traite également les erreurs avec la saisie de l'utilisateur.
+     */
     @Override
     public void actionPerformed(ActionEvent ae) {
         if (this.texte1.getText().equals("") || this.texte2.getText().equals("") || this.texte3.getText().equals("")){

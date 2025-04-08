@@ -2,13 +2,18 @@ package projet.affichage.button;
 
 import projet.game.Jeu;
 
+
+/**
+ * Class qui lance des coups du jeu en boucle et regénére son affichage en utilisant un thread.
+ */
 public class ThreadTraitementCoup extends Thread{
 
     private Jeu jeu;
     private Boolean etat;
 
     /**
-     * Class qui lance des coups du jeu en boucle et regénére son affichage en utilisant un thread
+     * Constructeur de ThreadTraitementCoup.
+     * Défini le parametre Daemon de la thread à true.
      * 
      * @param jeu un jeu de la vie 
      * @param canvas l'affichage du jeu 
@@ -20,16 +25,16 @@ public class ThreadTraitementCoup extends Thread{
     }
 
     /**
-     * fonction qui change l'etat de l'attribut état
-     * si true => false 
-     * si false => true
+     * Fonction qui change l'etat de l'attribut état.
+     * Si true => false, 
+     * si false => true.
      */
     public void setEtat(){
         this.etat = !this.etat;
     }    
 
     /**
-     * fonction d'exécution du thread qui fait des coups en boucle tant que sont état est true
+     * Fonction d'exécution du thread qui fait des coups en boucle tant que sont état est true.
      */
     @Override
     public void run(){
@@ -44,7 +49,6 @@ public class ThreadTraitementCoup extends Thread{
                 System.out.println("erreur de time");
             }   
         }
-
     }
 
 

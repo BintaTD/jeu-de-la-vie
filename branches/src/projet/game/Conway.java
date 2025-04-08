@@ -16,8 +16,14 @@ public class Conway extends Grille implements Jeu{
     private static final int VERSION = 1;
 
     private Regles regles;
+<<<<<<< HEAD
     private int nbVivant;
     private Boolean alterner=false; 
+=======
+    private int nbVivants;
+    private boolean alterner = false;
+
+>>>>>>> 99a387184f0f57c22a18e0ee34e3656477db7556
     private List<EcouteurModele> ecouteurs;
 
     public Conway (Regles regles, int nbVivant , int nbLigne,int nbColonne )
@@ -132,16 +138,16 @@ public class Conway extends Grille implements Jeu{
                     if (futurEtat == 1){
                         System.out.println("naissance de la case " + (c) +" qui a "+ nbVoisins+ " voisins");
 
-                        this.switchElement(c);
-                        this.nbVivant+=1;
+                        copieGrille.switchElement(c);
+                        this.nbVivants+=1;
                         
                     }
 
                     else if (futurEtat == 2){
                         System.out.println("mort de la case " + (c)+" qui a "+ nbVoisins+ " voisins");
 
-                        this.switchElement(c);
-                        this.nbVivant-=1;
+                        copieGrille.switchElement(c);
+                        this.nbVivants-=1;
 
                     }
 
@@ -168,7 +174,7 @@ public class Conway extends Grille implements Jeu{
      */
     public void margolus(){
         Grille margolus = copy();
-        int debut=alterner ? 1 : 0;
+        int debut= alterner ? 1 : 0;
         for(int i = debut ; i<this.getNbLigne()-1; i+=2){
             for(int j=debut; j<this.getNbColonne()-1; j+=2){
                 //recupere les etats initiaux
@@ -193,7 +199,7 @@ public class Conway extends Grille implements Jeu{
 
         this.grille = margolus.getGrille();
         alterner = !alterner; 
-        this.nbVivant = compterVivants();
+        this.nbVivants = compterVivants();
         this.fireChangement();
     }
 

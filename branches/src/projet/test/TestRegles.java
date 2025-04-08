@@ -1,6 +1,7 @@
-package projet.rules;
+package projet.test;
 
 import java.util.*;
+import projet.rules.Regles;
 
 public class TestRegles {
     
@@ -33,15 +34,15 @@ public class TestRegles {
     public void testEvolution(){
         Regles r = new Regles(naissance,vivant,mort);
 
-        assert r.evolution(0)==2:"Erreur dans evolution :Test 1";
-        assert r.evolution(1)==2:"Erreur dans evolution :Test 2";
-        assert r.evolution(2)==1:"Erreur dans evolution :Test 3";
-        assert r.evolution(3)==1:"Erreur dans evolution :Test 4";
-        assert r.evolution(4)==0:"Erreur dans evolution :Test 5";
-        assert r.evolution(5)==0:"Erreur dans evolution :Test 6";
-        assert r.evolution(6)==0:"Erreur dans evolution :Test 7";
-        assert r.evolution(7)==2:"Erreur dans evolution :Test 8";
-        assert r.evolution(8)==2:"Erreur dans evolution :Test 9";
+        assert r.evolution(0, true )==2:"Erreur dans evolution :Test 1";
+        assert r.evolution(1, true)==2:"Erreur dans evolution :Test 2";
+        assert r.evolution(2, false )==1:"Erreur dans evolution :Test 3";
+        assert r.evolution(3, false )==1:"Erreur dans evolution :Test 4";
+        assert r.evolution(4, true)==0:"Erreur dans evolution :Test 5";
+        assert r.evolution(5, true )==0:"Erreur dans evolution :Test 6";
+        assert r.evolution(6, true )==0:"Erreur dans evolution :Test 7";
+        assert r.evolution(7, true )==2:"Erreur dans evolution :Test 8";
+        assert r.evolution(8, true)==2:"Erreur dans evolution :Test 9";
         
     }
 
