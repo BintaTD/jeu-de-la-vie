@@ -16,15 +16,15 @@ public class Conway extends Grille implements Jeu{
     private static final int VERSION = 1;
 
     private Regles regles;
-    private int nbVivants;
-
+    private int nbVivant;
+    private Boolean alterner=false; 
     private List<EcouteurModele> ecouteurs;
 
-    public Conway (Regles regles, int nbVivants , int nbLigne,int nbColonne )
+    public Conway (Regles regles, int nbVivant , int nbLigne,int nbColonne )
     {/*Accesseurs */
         super(nbLigne,nbColonne);
         this.regles=regles;
-        this.nbVivants=nbVivants;
+        this.nbVivant=nbVivant;
 
         this.ecouteurs = new ArrayList<EcouteurModele>();
     }
@@ -42,7 +42,7 @@ public class Conway extends Grille implements Jeu{
     @Override
     public int getNbVivant()
     {
-        return this.nbVivants;
+        return this.nbVivant;
     }
 
     /*Remplir une grille avec des huimais*/
@@ -75,7 +75,7 @@ public class Conway extends Grille implements Jeu{
             }
             
         }
-        this.nbVivants=0;
+        this.nbVivant=0;
         this.fireChangement();
     }
 
@@ -87,7 +87,7 @@ public class Conway extends Grille implements Jeu{
             this.grille[i][j].setEtat();
         }
 
-        this.nbVivants+=1;
+        this.nbVivant+=1;
 
     }
 
@@ -101,10 +101,6 @@ public class Conway extends Grille implements Jeu{
 
             int caseAleatoire= rand.nextInt(this.nbColonne*this.nbLigne);
             int[] coor=getCoordonnee(caseAleatoire);
-
-
-            int[] coor=getCoordonnee(case_aleatoire);
-
             int l= coor[0];
             int c=coor[1];
 
@@ -161,7 +157,7 @@ public class Conway extends Grille implements Jeu{
     @Override
     public Jeu copyJeu(){
 
-        Conway copy = new Conway(this.regles, this.nbVivants, super.getNbLigne(), super.getNbColonne());
+        Conway copy = new Conway(this.regles, this.nbVivant, super.getNbLigne(), super.getNbColonne());
 
 
         copy.setGrille(this.copy().getGrille());
