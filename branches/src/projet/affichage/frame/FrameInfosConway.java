@@ -15,12 +15,20 @@ import projet.affichage.button.ButtonFermerFrame;
 import projet.game.*;
 import projet.util.EcouteurModele;
 
+/**
+ * Class qui défini une frame qui affiche des insformations sur le jeu de Conway.
+ */
 public class FrameInfosConway extends JFrame implements EcouteurModele{
 
     private Jeu jeu;
 
     private JLabel texteNBVivant;
 
+    /**
+     * Constructeur de FrameInfosConway.
+     * 
+     * @param jeu jeu de Conway
+     */
     public FrameInfosConway(Jeu jeu){
         super("Infos Conway");
 
@@ -52,12 +60,15 @@ public class FrameInfosConway extends JFrame implements EcouteurModele{
         this.setVisible(true);
     }
 
+    /**
+     * Met à jour le texte selon les informations du jeu.
+     */
     public void miseAJourTexte(){
         this.texteNBVivant.setText(Integer.toString(this.jeu.getNbVivant()));
     }
 
     /**
-     * Remise à jour toutes les informations à jour suite au changement du jeu
+     * Remise à jour toutes les informations à jour suite au changement du jeu.
      * 
      * @param source la source de la mise à jour
      */

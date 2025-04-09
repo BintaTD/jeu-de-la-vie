@@ -16,6 +16,11 @@ import projet.game.*;
 import projet.rules.*;
 import projet.affichage.button.ButtonFermerFrame;
 
+/**
+ * Class qui définie une frame pour ajouter des éléments dans le jeu de Conway.
+ * L'ajout peut être manuel ou bien aléatoire.
+ * le choix est laissé à l'utilisateur.
+ */
 public class FrameAjout extends JFrame implements ActionListener{
 
     private JButton boutonValider;
@@ -23,6 +28,12 @@ public class FrameAjout extends JFrame implements ActionListener{
     private JTextField jTextAjout;
     private Jeu jeu;
 
+    /**
+     * Constructeur de FrameAjout.
+     * Construit la frame et la rend visible à l'utilistateur.
+     * 
+     * @param jeu jeu de Conway
+     */
     public FrameAjout(Jeu jeu){
         super("Ajout d'éléments");
         this.jeu = jeu;
@@ -81,6 +92,9 @@ public class FrameAjout extends JFrame implements ActionListener{
         this.setVisible(true);
     }
 
+    /**
+     * Capte sa propre action et fait l'ajout des éléments selon la demande de l'utilisateur.
+     */
     @Override
     public void actionPerformed(ActionEvent e){
         if(e.getSource() == this.boutonValider){
