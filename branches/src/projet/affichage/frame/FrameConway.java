@@ -10,11 +10,18 @@ import projet.rules.Regles;
 import projet.affichage.canvas.*;
 import projet.affichage.button.*;
 
-
+/**
+ * Class qui défini une frame qui affiche le jeu de Conway.
+ */
 public class FrameConway extends JFrame{
     
     private static String NAME = "Jeu de la vie";
 
+    /**
+     * Constructeur de FrameConway.
+     * 
+     * @param canvas le canvas du jeu de Conway
+     */
     public FrameConway(CanvasAffichable canvas){
         super(FrameConway.NAME);
 

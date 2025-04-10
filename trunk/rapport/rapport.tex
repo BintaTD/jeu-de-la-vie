@@ -13,6 +13,7 @@
 \usepackage{geometry} 
 \usepackage{titlesec}
 \usepackage{setspace} 
+\usepackage{algpseudocode}
 
 
 
@@ -183,10 +184,74 @@ et règles pour simuler des systèmes dynamiques plus variés.
 
 
 \section{Conception}
-    Notre projet portant sur le jeu de la vie a 3 principaux Objectifs. Prémièrement, nous avions pour but d'implementer l'algorithme naif 
-    pour avoir un jeu fonctionnel. Ensuite, l'etendre aux voisinages de margolus pour y ajouter nos propres règles et enfin, optimiser le jeu 
+    Notre projet portant sur le jeu de la vie a 3 principaux Objectifs. Premièrement, nous avions pour but d'implementer l'algorithme naif 
+    pour avoir un jeu fonctionnel. Ensuite, l'étendre aux voisinages de margolus pour y ajouter nos propres règles et enfin, optimiser le jeu 
     avec l'algorithme de hashlife pour avoir un jeu plus performant et plus rapide avec les calculs en utilisants les arbres.
+    
     \subsection{algorithme naif}\label{sec:naif}
+
+    Dans un premier temps, nous avons décider d'implémenter un algorithme naïf sur notre jeu de Conway. Cette version naïve n'est pas obtimale est devient très couteuse en temps avec une grande grille de jeu.  
+
+    \begin{algorithm}
+        \DontPrintSemicolon % Pour ne pas imprimer les ";"
+
+        \SetKwData{cpt}{compteur}
+        \SetKwData{copy}{copyGrille}
+        \SetKwData{nbVoisins}{nbVoisins}
+        \SetKwData{futurEtat}{futurEtat}
+        
+        $\copy \gets copy()$\;
+        $\cpt \gets 0 $\;
+
+        \For{$i \gets 0 $ \textbf{à} $nbLigne$}{
+            \For{$j \gets 0 $ \textbf{à} $nbColonne$}{
+                $\nbVoisins \gets nbVoisins(i, j)$\;
+                $\futurEtat \gets evolution(\nbVoisins, etat)$\;
+
+                \uIf{\futurEtat == 1}{
+                    $\copy.changementEtat(\cpt)$\;
+                }
+                \ElseIf{\futurEtat == 2}{
+                    $\copy.changementEtat(\cpt)$\;
+                }
+
+                $\cpt \gets \cpt + 1$\;
+            }
+        }
+
+        $grille \gets \copy$\;
+        
+        
+        \caption{Algorithme naïf d'un coup de Conway}
+        \label{algoConwayNaif}
+    \end{algorithm}
+
+    Au début de cette Algorithme~\ref{algoConwayNaif}, nous commençons par définir deux variables, \textit{copyGrille} et \textit{compteur}. 
+    \textit{copyGrille} est une copie de la grille de notre objet, nous devons impérativement faire une copie pour que nos modifications ne se 
+    face pas sur la grille de nos calculs. L'autre variables, \textit{compteur} va nous servir de compteur pour savoir où nous nous sitions dans la 
+    grille.
+
+    A la ligne 3 et 4, nous faisons une double boucle pour pouvoir parcourir l'inétgramité de notre grille. 
+    Notre grille est un tableau de tableau possèdant des éléments de type \textbf{Element}.
+
+    La ligne 5 marque le début des calculs sur chaque élément. Nous commençons par calculer le nombre de voisins de
+    l'élément avec la méthode \textit{nbVoisins} définie dans la class \textbf{Grille}. Cette méthode prend la coordonnée \textit{i} et 
+    \textit{j} d'un élément et retourne sont nombre de voisins compris entre 0 et 8.
+
+    A la ligne 6, nous stockons dans \textit{futurEtat} la valeur de l'évolution de l'élément. Pour déterminer cette valeur, 
+    nous appelons la méthodes \textit{evolution} de la régle de notre jeu. Cette méthode prend en paramètre le nombre de voisins 
+    de notre élément et son état. \textit{futurEtat} aura donc une valeur comprise entre 0 et 2.
+
+    De la ligne 7 à la ligne 11, nous analysons et appliquons le résultat sur notre copie de la grille. 
+    Si \textit{futurEtat} est égal à 1 alors l'élément naît. Pour celà, à la ligne 8, nous appelons la méthodes \textit{changementEtat} de la 
+    classe \textbf{Grille} pour que l'état de l'élément passe de false à true. Si \textit{futurEtat} est égal à 2 alors l'élément meurt. Nous appelons 
+    alors la même méthodes qu'à la ligne 8. Cette fois l'état de l'élément passe de true à false.
+
+    A la fin de cette analyse, à la ligne 12, nous incrémentons le compteur de 1.
+
+    Pour finir à la ligne 15, nous remplaçons la grille de notre objet par \textit{copyGrille} qui est la grille après l'application du coup.
+
+
 
     \subsection{implementation de Margolus}\label{sec:margo}
     L'idée des règles de margolus est de diviser la grille en des blocs de 2x2 et appliquer à chaque bloc, des règlese d'evolutions.

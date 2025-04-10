@@ -12,12 +12,21 @@ import projet.game.*;
 import projet.affichage.canvas.*;
 import projet.affichage.button.*;
 
+/**
+ * Class qui définie une frame avec tout les boutons qui peuvent avoir une actions sur le jeu de Conway.
+ */
 public class FrameCommande extends JFrame implements ActionListener{
 
     private JButton buttonInfo;
     private JButton buttonAjout;
     private Jeu jeu;
     
+    /**
+     * Constructeur de FrameCommande. 
+     * Créé et positionne les boutons puis les rend visisble pour l'utilisateur.
+     * 
+     * @param jeu jeu de Conway
+     */
     public FrameCommande(Jeu jeu){
         super("Commandes du jeu de la vie");
         this.jeu = jeu;
@@ -69,6 +78,10 @@ public class FrameCommande extends JFrame implements ActionListener{
 
     }
 
+    /**
+     * Capte sa propre action pour aplliquer l'action demandée.
+     * Lance soit une frame d'informations soit une frame d'ajout.
+     */
     @Override
     public void actionPerformed(ActionEvent e){
         if(e.getSource() == this.buttonInfo){
