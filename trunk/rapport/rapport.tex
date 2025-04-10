@@ -180,15 +180,18 @@ et règles pour simuler des systèmes dynamiques plus variés.
    
 
 %\subsection{Optimisation avec Hashlife}
-    
+
+\section{Structure du projet}
+
+\subsection{Répartitions du travail}
 
 
 \section{Conception}
-    Notre projet portant sur le jeu de la vie a 3 principaux Objectifs. Premièrement, nous avions pour but d'implementer l'algorithme naif 
+    Notre projet portant sur le jeu de la vie a 3 principaux objectifs. Premièrement, nous avions pour but d'implementer l'algorithme naif 
     pour avoir un jeu fonctionnel. Ensuite, l'étendre aux voisinages de margolus pour y ajouter nos propres règles et enfin, optimiser le jeu 
     avec l'algorithme de hashlife pour avoir un jeu plus performant et plus rapide avec les calculs en utilisants les arbres.
     
-    \subsection{algorithme naif}\label{sec:naif}
+    \subsection{Algorithme naif}\label{sec:naif}
 
     Dans un premier temps, nous avons décider d'implémenter un algorithme naïf sur notre jeu de Conway. Cette version naïve n'est pas obtimale est devient très couteuse en temps avec une grande grille de jeu.  
 
@@ -253,25 +256,73 @@ et règles pour simuler des systèmes dynamiques plus variés.
 
 
 
-    \subsection{implementation de Margolus}\label{sec:margo}
+    \subsection{Implementation de Margolus}\label{sec:margo}
+
     L'idée des règles de margolus est de diviser la grille en des blocs de 2x2 et appliquer à chaque bloc, des règlese d'evolutions.
     Dans notre cas, nous avons choisi de faire nous même nos règles ainsi, si un bloc a 1 cellule vivante, elle meurt d'isolement. Si 
     elle a 4 cellules vivantes, elle choisit une cellule au hasard et la met a false ainsi, on se retrouve avec 3 cellules vivantes. Si elle a 2 cellules vivantes, elle compare l'etat de chaque cellule avec  sa 
     voisine direct et met a jour son etat ainsi la cellule vit si l'une des deux est vivante ou ne nait pas. Si un bloc a 3 cellules vivantes, une quatrieme cellule nait. C'est ainsi que nous avons établit nos règles de margolus. 
+    
     \subsection{Implementation de Hashlife}\label{sec:hashlife}
-    \subsection{Architecture du code}\label{sec:archi}
-        
+
+
+    
+\section{Architecture du code}\label{sec:archi}
+    Pour travailler sur ce projet et pouvoir rendre un rendu graphique, nous avons décidé de nous tourner vers une architecture MVC (Modéle Vue Controleur). 
+    L'architecture MVC est une architecture qui sépare le modéle, ici notre jeu de Conway, de son affichage. Ce n'est pas le jeu qui géré son affichage 
+    mais une autre classe ou plusieurs autres classes.
+    
+    Dans un premier temps, nous allons voir la structure autour du jeu de Conway puis nous verrons ensuite sa place dans cette architecture pour lui permettre 
+    d'être au centre d'une application fonctionnelle.
+
+    \subsection{Structure du jeu}
+
+    \begin{figure}[ht] 
+        \centering
+        \includegraphics[width=1\textwidth]{images/digramme/diagrammeModele.jpeg}
+        \caption{\label{archiCodeModeleConway} Architecture du jeu} 
+    \end{figure}
+
+    Dans cette Figure \ref{archiCodeModeleConway}, nous pouvons voir la structure de notre code.
+
+    Nous avons \textbf{Conway} et \textbf{ConwayHashLife} qui sont nos deux class de jeu. La première avec l'algorithme naïf et la seconde avec le 
+    modèle des arbres. Ces deux classes possèdes une \textit{regle} qui est un objet de type \textbf{Regles} qui nous permet de déterminer
+    le comportement à adopter lors d'un coup (voir la section \ref{sec:naif} pour le'explication d'un coup).  
+
+    Nous deux classes de jeu hérite également de la class \textbf{Grille}. Chaque jeu malgrès sa manière de stocker les valeurs à un lien très étroit avec
+    une grille. 
+
+    Une \textbf{Grille} est définie par des méthodes qui sont indispençable pour notre jeu. Nous avons la méthode \textit{nbVoisins} qui calcul le 
+    nombre de voisins d'une cellules données. Nous piuvons également faire une copie de notre grille avec la méthode \textit{copy} qui créer une nouvelle 
+    grille avec de nouveaux éléments aillant les mêmes valeurs. Pour finir,nous avons \textit{bornRandomly} qui effectue des naissances aléatoire dans 
+    la grille.
+
+    Cette grille est remplie d'humain de type \textbf{Human} qui sont des objets qui hérite directement de la class \textbf{Element}. Un élément possède 
+    une \textit{couleur} et une \textit{position}. La \textit{couleur} sert lors de l'affichage du jeu et la \textit{position} est tout simplement la 
+    positionn de l'élément danns la grille. La classe \textbf{Element} redéfini également la méthode \textit{equals} pour permettre aux éléments de se 
+    comparer selon leur position dans la grille.
+
+    Pour finir cette partie de la conception, nos deux classes de jeu \textbf{Conway} et \textbf{ConwayHashLife} implémente l'interface \textbf{Jeu}.
+    Cette interface défini une nombre de méthodes obligatoire pour posséder le type \textbf{Jeu}. Dans ses méthodes, nous avons bien évidement \textit{coup}
+    qui permet de jouer un coup mais aussi \textit{getNbLigne} et \textit{getNbColonne} pour connaître la dimention de la grille.
+
+
+    \subsection{Structure de l'affichage}
+
+
+    \subsection{Structure des paquetages}
+
 
 \section{Résultats}
-    \subsection{ce qui fonctionne}
-
-    \subsection{Ce qui ne fonctionne pas}
+    \subsection{Rendu visuel de l'application}
 
 
-
+    \subsection{Comparaison de performance}
         
 
 \section{Conclusion}
+    %créer un vrai modul d'analyse du jeu de conway
+    % laisser la possibilité à l'utilisateur de modifier les régles 
 
 
 
