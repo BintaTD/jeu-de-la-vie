@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2024.3.15)  1 APR 2025 17:31
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2024.3.18)  8 APR 2025 23:49
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -36,9 +36,9 @@ Package: babel 2022/01/26 3.70 The Babel package
 (/usr/share/texlive/texmf-dist/tex/generic/babel-french/french.ldf
 Language: french 2021/07/20 v3.5m French support from the babel system
 Package babel Info: Hyphen rules for 'acadian' set to \l@french
-(babel)             (\language85). Reported on input line 91.
+(babel)             (\language14). Reported on input line 91.
 Package babel Info: Hyphen rules for 'canadien' set to \l@french
-(babel)             (\language85). Reported on input line 92.
+(babel)             (\language14). Reported on input line 92.
 \FB@nonchar=\count195
 Package babel Info: Making : an active character on input line 430.
 Package babel Info: Making ; an active character on input line 431.
@@ -776,7 +776,7 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 \openout5 = `rapport.toc'.
 
  [2]
-<images/gemeoflife.jpeg, id=74, 460.72125pt x 239.89626pt>
+<images/gemeoflife.jpeg, id=73, 460.72125pt x 239.89626pt>
 File: images/gemeoflife.jpeg Graphic file (type jpg)
 <use images/gemeoflife.jpeg>
 Package pdftex.def Info: images/gemeoflife.jpeg  used on input line 96.
@@ -786,27 +786,27 @@ Overfull \hbox (5.47601pt too wide) in paragraph at lines 96--97
  [][] 
  []
 
-<images/cellule1.png, id=75, 132.495pt x 130.98938pt>
+<images/cellule1.png, id=74, 132.495pt x 130.98938pt>
 File: images/cellule1.png Graphic file (type png)
 <use images/cellule1.png>
 Package pdftex.def Info: images/cellule1.png  used on input line 114.
 (pdftex.def)             Requested size: 81.94212pt x 81.01068pt.
-<images/cellule6.png, id=77, 155.83218pt x 141.52875pt>
+<images/cellule6.png, id=76, 155.83218pt x 141.52875pt>
 File: images/cellule6.png Graphic file (type png)
 <use images/cellule6.png>
 Package pdftex.def Info: images/cellule6.png  used on input line 136.
 (pdftex.def)             Requested size: 109.26108pt x 99.23357pt.
-<images/cellule2.png, id=78, 152.06813pt x 140.77594pt>
+<images/cellule2.png, id=77, 152.06813pt x 140.77594pt>
 File: images/cellule2.png Graphic file (type png)
 <use images/cellule2.png>
 Package pdftex.def Info: images/cellule2.png  used on input line 142.
 (pdftex.def)             Requested size: 109.26108pt x 101.1502pt.
-<images/cellule4.png, id=79, 149.05687pt x 137.7647pt>
+<images/cellule4.png, id=78, 149.05687pt x 137.7647pt>
 File: images/cellule4.png Graphic file (type png)
 <use images/cellule4.png>
 Package pdftex.def Info: images/cellule4.png  used on input line 148.
 (pdftex.def)             Requested size: 109.26108pt x 100.9836pt.
-<images/cellule3.png, id=80, 146.04562pt x 141.52875pt>
+<images/cellule3.png, id=79, 146.04562pt x 141.52875pt>
 File: images/cellule3.png Graphic file (type png)
 <use images/cellule3.png>
 Package pdftex.def Info: images/cellule3.png  used on input line 154.
@@ -839,30 +839,32 @@ l.213 \end{document}
 l.213 \end{document}
                      <./images/cellule6.png> <./images/cellule2.png> <./images/
 cellule4.png> <./images/cellule3.png>] [5] (./rapport.aux)
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
 Package rerunfilecheck Info: File `rapport.out' has not changed.
 (rerunfilecheck)             Checksum: C685864F9F82E4D8C0ECE702453E8F9F;1402.
  ) 
 Here is how much of TeX's memory you used:
- 24237 strings out of 478287
- 442675 string characters out of 5849289
+ 24235 strings out of 478287
+ 442636 string characters out of 5849289
  746351 words of memory out of 5000000
  42030 multiletter control sequences out of 15000+600000
- 479972 words of font info for 48 fonts, out of 8000000 for 9000
+ 479196 words of font info for 47 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,8n,89p,755b,426s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 84i,8n,89p,433b,426s stack positions out of 5000i,500n,10000p,200000b,80000s
  </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm109
 5.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/ec/e
 ccc1095.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jknappe
 n/ec/ecrm1095.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/j
 knappen/ec/ecbx1095.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/lj
-four/jknappen/ec/ecbx0800.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts
-/pk/ljfour/jknappen/ec/ecbx2488.600pk> </home/diallo2313/.texlive2021/texmf-var
-/fonts/pk/ljfour/jknappen/ec/ecbx1200.600pk> </home/diallo2313/.texlive2021/tex
-mf-var/fonts/pk/ljfour/jknappen/ec/ecbx1440.600pk>
-Output written on rapport.pdf (5 pages, 148291 bytes).
+four/jknappen/ec/ecbx2488.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts
+/pk/ljfour/jknappen/ec/ecbx1200.600pk> </home/diallo2313/.texlive2021/texmf-var
+/fonts/pk/ljfour/jknappen/ec/ecbx1440.600pk>
+Output written on rapport.pdf (5 pages, 148093 bytes).
 PDF statistics:
- 338 PDF objects out of 1000 (max. 8388607)
- 120 compressed objects within 2 object streams
+ 333 PDF objects out of 1000 (max. 8388607)
+ 116 compressed objects within 2 object streams
  24 named destinations out of 1000 (max. 500000)
  128 words of extra memory for PDF output out of 10000 (max. 10000000)
 
