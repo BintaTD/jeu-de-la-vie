@@ -4,7 +4,7 @@
 \contentsline {paragraph}{}{4}{figure.5}%
 \contentsline {section}{\numberline {2}Conception}{4}{section.2}%
 \contentsline {subsection}{\numberline {2.1}algorithme naif}{4}{subsection.2.1}%
-\contentsline {subsection}{\numberline {2.2}implementation de Margolus}{4}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.2}implementation de Margolus}{5}{subsection.2.2}%
 \contentsline {subsection}{\numberline {2.3}Implementation de Hashlife}{5}{subsection.2.3}%
 \contentsline {subsection}{\numberline {2.4}Architecture du code}{5}{subsection.2.4}%
 \contentsline {section}{\numberline {3}Résultats}{5}{section.3}%

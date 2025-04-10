@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2024.3.18)  8 APR 2025 23:49
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2024.3.18)  10 APR 2025 11:55
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -648,47 +648,66 @@ Package: titlesec 2021/07/05 v2.14 Sectioning titles
 (/usr/share/texlive/texmf-dist/tex/latex/setspace/setspace.sty
 Package: setspace 2011/12/19 v6.7a set line spacing
 )
-(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+(/usr/share/texlive/texmf-dist/tex/latex/algorithmicx/algpseudocode.sty
+Package: algpseudocode 
+
+(/usr/share/texlive/texmf-dist/tex/latex/algorithmicx/algorithmicx.sty
+Package: algorithmicx 2005/04/27 v1.2 Algorithmicx
+
+Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
+\c@ALG@line=\count316
+\c@ALG@rem=\count317
+\c@ALG@nested=\count318
+\ALG@tlm=\skip80
+\ALG@thistlm=\skip81
+\c@ALG@Lnr=\count319
+\c@ALG@blocknr=\count320
+\c@ALG@storecount=\count321
+\c@ALG@tmpcounter=\count322
+\ALG@tmplength=\skip82
+)
+Document Style - pseudocode environments for use with the `algorithmicx' style
+) (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2022-01-12 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count316
+\l__color_backend_stack_int=\count323
 \l__pdf_internal_box=\box74
 )
 (./rapport.aux)
 \openout1 = `rapport.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 62.
-LaTeX Font Info:    ... okay on input line 62.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 62.
-LaTeX Font Info:    ... okay on input line 62.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 62.
-LaTeX Font Info:    ... okay on input line 62.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 62.
-LaTeX Font Info:    ... okay on input line 62.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 62.
-LaTeX Font Info:    ... okay on input line 62.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 62.
-LaTeX Font Info:    ... okay on input line 62.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 62.
-LaTeX Font Info:    ... okay on input line 62.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 62.
-LaTeX Font Info:    ... okay on input line 62.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 62.
-LaTeX Font Info:    ... okay on input line 62.
-LaTeX Info: Redefining \degres on input line 62.
-LaTeX Info: Redefining \up on input line 62.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 63.
+LaTeX Font Info:    ... okay on input line 63.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 63.
+LaTeX Font Info:    ... okay on input line 63.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 63.
+LaTeX Font Info:    ... okay on input line 63.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 63.
+LaTeX Font Info:    ... okay on input line 63.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 63.
+LaTeX Font Info:    ... okay on input line 63.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 63.
+LaTeX Font Info:    ... okay on input line 63.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 63.
+LaTeX Font Info:    ... okay on input line 63.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 63.
+LaTeX Font Info:    ... okay on input line 63.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 63.
+LaTeX Font Info:    ... okay on input line 63.
+LaTeX Info: Redefining \degres on input line 63.
+LaTeX Info: Redefining \up on input line 63.
 
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count317
+\scratchcounter=\count324
 \scratchdimen=\dimen283
 \scratchbox=\box75
-\nofMPsegments=\count318
-\nofMParguments=\count319
+\nofMPsegments=\count325
+\nofMParguments=\count326
 \everyMPshowfont=\toks37
-\MPscratchCnt=\count320
+\MPscratchCnt=\count327
 \MPscratchDim=\dimen284
-\MPnumerator=\count321
-\makeMPintoPDFobject=\count322
+\MPnumerator=\count328
+\makeMPintoPDFobject=\count329
 \everyMPtoPDFconversion=\toks38
 ) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
@@ -699,8 +718,8 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-\c@lstlisting=\count323
-Package hyperref Info: Link coloring OFF on input line 62.
+\c@lstlisting=\count330
+Package hyperref Info: Link coloring OFF on input line 63.
 
 (/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
@@ -711,11 +730,11 @@ Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
 (/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
 Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
-\c@section@level=\count324
+\c@section@level=\count331
 )
-LaTeX Info: Redefining \ref on input line 62.
-LaTeX Info: Redefining \pageref on input line 62.
-LaTeX Info: Redefining \nameref on input line 62.
+LaTeX Info: Redefining \ref on input line 63.
+LaTeX Info: Redefining \pageref on input line 63.
+LaTeX Info: Redefining \nameref on input line 63.
 
 (./rapport.out) (./rapport.out)
 \@outlinefile=\write4
@@ -759,7 +778,7 @@ LaTeX Info: Redefining \nameref on input line 62.
 <images/logo.png, id=47, 276.03125pt x 183.68625pt>
 File: images/logo.png Graphic file (type png)
 <use images/logo.png>
-Package pdftex.def Info: images/logo.png  used on input line 64.
+Package pdftex.def Info: images/logo.png  used on input line 65.
 (pdftex.def)             Requested size: 182.09486pt x 121.18002pt.
 [1
 
@@ -779,66 +798,88 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 <images/gemeoflife.jpeg, id=73, 460.72125pt x 239.89626pt>
 File: images/gemeoflife.jpeg Graphic file (type jpg)
 <use images/gemeoflife.jpeg>
-Package pdftex.def Info: images/gemeoflife.jpeg  used on input line 96.
+Package pdftex.def Info: images/gemeoflife.jpeg  used on input line 97.
 (pdftex.def)             Requested size: 460.72012pt x 239.89566pt.
 
-Overfull \hbox (5.47601pt too wide) in paragraph at lines 96--97
+Overfull \hbox (5.47601pt too wide) in paragraph at lines 97--98
  [][] 
  []
 
 <images/cellule1.png, id=74, 132.495pt x 130.98938pt>
 File: images/cellule1.png Graphic file (type png)
 <use images/cellule1.png>
-Package pdftex.def Info: images/cellule1.png  used on input line 114.
+Package pdftex.def Info: images/cellule1.png  used on input line 115.
 (pdftex.def)             Requested size: 81.94212pt x 81.01068pt.
 <images/cellule6.png, id=76, 155.83218pt x 141.52875pt>
 File: images/cellule6.png Graphic file (type png)
 <use images/cellule6.png>
-Package pdftex.def Info: images/cellule6.png  used on input line 136.
+Package pdftex.def Info: images/cellule6.png  used on input line 137.
 (pdftex.def)             Requested size: 109.26108pt x 99.23357pt.
 <images/cellule2.png, id=77, 152.06813pt x 140.77594pt>
 File: images/cellule2.png Graphic file (type png)
 <use images/cellule2.png>
-Package pdftex.def Info: images/cellule2.png  used on input line 142.
+Package pdftex.def Info: images/cellule2.png  used on input line 143.
 (pdftex.def)             Requested size: 109.26108pt x 101.1502pt.
 <images/cellule4.png, id=78, 149.05687pt x 137.7647pt>
 File: images/cellule4.png Graphic file (type png)
 <use images/cellule4.png>
-Package pdftex.def Info: images/cellule4.png  used on input line 148.
+Package pdftex.def Info: images/cellule4.png  used on input line 149.
 (pdftex.def)             Requested size: 109.26108pt x 100.9836pt.
 <images/cellule3.png, id=79, 146.04562pt x 141.52875pt>
 File: images/cellule3.png Graphic file (type png)
 <use images/cellule3.png>
-Package pdftex.def Info: images/cellule3.png  used on input line 154.
+Package pdftex.def Info: images/cellule3.png  used on input line 155.
 (pdftex.def)             Requested size: 109.26108pt x 105.88498pt.
 [3pdfTeX warning (ext4): destination with the same identifier (name{figure.1}) 
 has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.158 
-       <./images/gemeoflife.jpeg> <./images/cellule1.png>] [4pdfTeX warning (ex
-t4): destination with the same identifier (name{figure.2}) has been already use
-d, duplicate ignored
+l.159 
+       <./images/gemeoflife.jpeg> <./images/cellule1.png>]
+LaTeX Font Info:    Trying to load font information for T1+cmss on input line 2
+03.
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/t1cmss.fd
+File: t1cmss.fd 2019/12/16 v2.5j Standard LaTeX font definitions
+)
+
+LaTeX Warning: Reference `algoConwayNaif' on page 4 undefined on input line 229
+.
+
+[4pdfTeX warning (ext4): destination with the same identifier (name{figure.2}) 
+has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.213 \end{document}
-                    pdfTeX warning (ext4): destination with the same identifier
- (name{figure.3}) has been already used, duplicate ignored
+l.245     D
+           e la ligne 7 à la ligne 11, nous analysons et appliquons le rés...
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3}) ha
+s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.213 \end{document}
-                    pdfTeX warning (ext4): destination with the same identifier
- (name{figure.4}) has been already used, duplicate ignored
+l.245     D
+           e la ligne 7 à la ligne 11, nous analysons et appliquons le rés...
+pdfTeX warning (ext4): destination with the same identifier (name{figure.4}) ha
+s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.213 \end{document}
-                    pdfTeX warning (ext4): destination with the same identifier
- (name{figure.5}) has been already used, duplicate ignored
+l.245     D
+           e la ligne 7 à la ligne 11, nous analysons et appliquons le rés...
+pdfTeX warning (ext4): destination with the same identifier (name{figure.5}) ha
+s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.213 \end{document}
-                     <./images/cellule6.png> <./images/cellule2.png> <./images/
-cellule4.png> <./images/cellule3.png>] [5] (./rapport.aux)
+l.245     D
+           e la ligne 7 à la ligne 11, nous analysons et appliquons le rés...
+ <./images/cellule6.png> <./images/cellule2.png> <./images/cellule4.png> <./ima
+ges/cellule3.png>] [5pdfTeX warning (ext4): destination with the same identifie
+r (name{algocf.1}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.278 \end{document}
+                    ] (./rapport.aux)
+
+LaTeX Warning: There were undefined references.
+
 
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
@@ -846,25 +887,31 @@ Package rerunfilecheck Info: File `rapport.out' has not changed.
 (rerunfilecheck)             Checksum: C685864F9F82E4D8C0ECE702453E8F9F;1402.
  ) 
 Here is how much of TeX's memory you used:
- 24235 strings out of 478287
- 442636 string characters out of 5849289
- 746351 words of memory out of 5000000
- 42030 multiletter control sequences out of 15000+600000
- 479196 words of font info for 47 fonts, out of 8000000 for 9000
+ 24763 strings out of 478287
+ 451338 string characters out of 5849289
+ 757208 words of memory out of 5000000
+ 42543 multiletter control sequences out of 15000+600000
+ 481359 words of font info for 50 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,8n,89p,433b,426s stack positions out of 5000i,500n,10000p,200000b,80000s
- </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm109
+ 84i,18n,89p,433b,529s stack positions out of 5000i,500n,10000p,200000b,80000s
+ </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbi109
 5.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/ec/e
-ccc1095.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jknappe
-n/ec/ecrm1095.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/j
-knappen/ec/ecbx1095.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/lj
-four/jknappen/ec/ecbx2488.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts
-/pk/ljfour/jknappen/ec/ecbx1200.600pk> </home/diallo2313/.texlive2021/texmf-var
-/fonts/pk/ljfour/jknappen/ec/ecbx1440.600pk>
-Output written on rapport.pdf (5 pages, 148093 bytes).
+css1095.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jknappe
+n/ec/ecti1095.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/j
+knappen/ec/tcrm1095.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/lj
+four/jknappen/ec/eccc1095.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts
+/pk/ljfour/jknappen/ec/ecrm1095.600pk> </home/diallo2313/.texlive2021/texmf-var
+/fonts/pk/ljfour/jknappen/ec/ecbx1095.600pk> </home/diallo2313/.texlive2021/tex
+mf-var/fonts/pk/ljfour/jknappen/ec/ecbx2488.600pk> </home/diallo2313/.texlive20
+21/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1200.600pk> </home/diallo2313/.tex
+live2021/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1440.600pk></usr/share/texli
+ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/tex
+mf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist
+/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
+Output written on rapport.pdf (5 pages, 196897 bytes).
 PDF statistics:
- 333 PDF objects out of 1000 (max. 8388607)
- 116 compressed objects within 2 object streams
- 24 named destinations out of 1000 (max. 500000)
+ 418 PDF objects out of 1000 (max. 8388607)
+ 140 compressed objects within 2 object streams
+ 26 named destinations out of 1000 (max. 500000)
  128 words of extra memory for PDF output out of 10000 (max. 10000000)
 
