@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2024.3.18)  11 APR 2025 13:17
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2024.3.18)  11 APR 2025 17:47
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -667,9 +667,30 @@ Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
 \ALG@tmplength=\skip82
 )
 Document Style - pseudocode environments for use with the `algorithmicx' style
-) (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+) (/usr/share/texlive/texmf-dist/tex/latex/caption/caption.sty
+Package: caption 2020/10/26 v3.5g Customizing captions (AR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption3.sty
+Package: caption3 2020/10/21 v2.2e caption3 kernel (AR)
+\captionmargin=\dimen283
+\captionmargin@=\dimen284
+\captionwidth=\dimen285
+\caption@tempdima=\dimen286
+\caption@indent=\dimen287
+\caption@parindent=\dimen288
+\caption@hangindent=\dimen289
+Package caption Info: Standard document class detected.
+Package caption Info: french babel package is loaded.
+)
+\c@caption@flags=\count323
+\c@continuedfloat=\count324
+Package caption Info: float package is loaded.
+Package caption Info: hyperref package is loaded.
+Package caption Info: listings package is loaded.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2022-01-12 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count323
+\l__color_backend_stack_int=\count325
 \l__pdf_internal_box=\box74
 )
 (./rapport.aux)
@@ -698,16 +719,16 @@ LaTeX Info: Redefining \up on input line 63.
 
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count324
-\scratchdimen=\dimen283
+\scratchcounter=\count326
+\scratchdimen=\dimen290
 \scratchbox=\box75
-\nofMPsegments=\count325
-\nofMParguments=\count326
+\nofMPsegments=\count327
+\nofMParguments=\count328
 \everyMPshowfont=\toks37
-\MPscratchCnt=\count327
-\MPscratchDim=\dimen284
-\MPnumerator=\count328
-\makeMPintoPDFobject=\count329
+\MPscratchCnt=\count329
+\MPscratchDim=\dimen291
+\MPnumerator=\count330
+\makeMPintoPDFobject=\count331
 \everyMPtoPDFconversion=\toks38
 ) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
@@ -718,7 +739,7 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-\c@lstlisting=\count330
+\c@lstlisting=\count332
 Package hyperref Info: Link coloring OFF on input line 63.
 
 (/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
@@ -730,7 +751,7 @@ Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
 (/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
 Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
-\c@section@level=\count331
+\c@section@level=\count333
 )
 LaTeX Info: Redefining \ref on input line 63.
 LaTeX Info: Redefining \pageref on input line 63.
@@ -775,7 +796,9 @@ LaTeX Info: Redefining \nameref on input line 63.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-<images/logo.png, id=67, 276.03125pt x 183.68625pt>
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: End \AtBeginDocument code.
+<images/logo.png, id=71, 276.03125pt x 183.68625pt>
 File: images/logo.png Graphic file (type png)
 <use images/logo.png>
 Package pdftex.def Info: images/logo.png  used on input line 65.
@@ -795,7 +818,7 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 \openout5 = `rapport.toc'.
 
  [2]
-<images/gemeoflife.jpeg, id=98, 460.72125pt x 239.89626pt>
+<images/gemeoflife.jpeg, id=105, 460.72125pt x 239.89626pt>
 File: images/gemeoflife.jpeg Graphic file (type jpg)
 <use images/gemeoflife.jpeg>
 Package pdftex.def Info: images/gemeoflife.jpeg  used on input line 97.
@@ -805,96 +828,90 @@ Overfull \hbox (5.47601pt too wide) in paragraph at lines 97--98
  [][] 
  []
 
-<images/cellule1.png, id=99, 132.495pt x 130.98938pt>
+<images/cellule1.png, id=107, 132.495pt x 130.98938pt>
 File: images/cellule1.png Graphic file (type png)
 <use images/cellule1.png>
 Package pdftex.def Info: images/cellule1.png  used on input line 115.
 (pdftex.def)             Requested size: 81.94212pt x 81.01068pt.
-<images/cellule6.png, id=101, 155.83218pt x 141.52875pt>
+<images/cellule6.png, id=109, 155.83218pt x 141.52875pt>
 File: images/cellule6.png Graphic file (type png)
 <use images/cellule6.png>
 Package pdftex.def Info: images/cellule6.png  used on input line 137.
 (pdftex.def)             Requested size: 109.26108pt x 99.23357pt.
-<images/cellule2.png, id=102, 152.06813pt x 140.77594pt>
+
+Underfull \hbox (badness 4673) in paragraph at lines 138--138
+\T1/cmr/m/n/10.95 voi-sins : elle meurt
+ []
+
+<images/cellule2.png, id=110, 152.06813pt x 140.77594pt>
 File: images/cellule2.png Graphic file (type png)
 <use images/cellule2.png>
 Package pdftex.def Info: images/cellule2.png  used on input line 143.
 (pdftex.def)             Requested size: 109.26108pt x 101.1502pt.
-<images/cellule4.png, id=103, 149.05687pt x 137.7647pt>
+
+Underfull \hbox (badness 10000) in paragraph at lines 144--144
+[]|\T1/cmr/m/n/10.95 La case cen-trale a
+ []
+
+<images/cellule4.png, id=111, 149.05687pt x 137.7647pt>
 File: images/cellule4.png Graphic file (type png)
 <use images/cellule4.png>
 Package pdftex.def Info: images/cellule4.png  used on input line 149.
 (pdftex.def)             Requested size: 109.26108pt x 100.9836pt.
-<images/cellule3.png, id=104, 146.04562pt x 141.52875pt>
+<images/cellule3.png, id=112, 146.04562pt x 141.52875pt>
 File: images/cellule3.png Graphic file (type png)
 <use images/cellule3.png>
 Package pdftex.def Info: images/cellule3.png  used on input line 155.
 (pdftex.def)             Requested size: 109.26108pt x 105.88498pt.
-[3pdfTeX warning (ext4): destination with the same identifier (name{figure.1}) 
-has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.159 
-       <./images/gemeoflife.jpeg> <./images/cellule1.png>]
+[3 <./images/gemeoflife.jpeg> <./images/cellule1.png>]
 LaTeX Font Info:    Trying to load font information for T1+cmss on input line 2
 06.
 
 (/usr/share/texlive/texmf-dist/tex/latex/base/t1cmss.fd
 File: t1cmss.fd 2019/12/16 v2.5j Standard LaTeX font definitions
-) [4pdfTeX warning (ext4): destination with the same identifier (name{figure.2}
-) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.244     A
-            la ligne 6, nous stockons dans \textit{futurEtat} la valeur de l...
-pdfTeX warning (ext4): destination with the same identifier (name{figure.3}) ha
-s been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.244     A
-            la ligne 6, nous stockons dans \textit{futurEtat} la valeur de l...
-pdfTeX warning (ext4): destination with the same identifier (name{figure.4}) ha
-s been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.244     A
-            la ligne 6, nous stockons dans \textit{futurEtat} la valeur de l...
-pdfTeX warning (ext4): destination with the same identifier (name{figure.5}) ha
-s been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.244     A
-            la ligne 6, nous stockons dans \textit{futurEtat} la valeur de l...
- <./images/cellule6.png> <./images/cellule2.png> <./images/cellule4.png> <./ima
-ges/cellule3.png>] [5pdfTeX warning (ext4): destination with the same identifie
-r (name{algocf.1}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.278     \subsection{Structure du jeu}
-                                       ]
+)
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+[4 <./images/cellule6.png> <./images/cellule2.png> <./images/cellule4.png> <./i
+mages/cellule3.png>]
 <images/digramme/diagrammeModele.jpeg, id=141, 943.525pt x 735.74875pt>
 File: images/digramme/diagrammeModele.jpeg Graphic file (type jpg)
 <use images/digramme/diagrammeModele.jpeg>
 Package pdftex.def Info: images/digramme/diagrammeModele.jpeg  used on input li
 ne 282.
 (pdftex.def)             Requested size: 455.24411pt x 354.99655pt.
- [6pdfTeX warning (ext4): destination with the same identifier (name{figure.6})
- has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.304 
-       <./images/digramme/diagrammeModele.jpeg>] [7] (./rapport.aux)
+ [5]
+<images/digramme/diagrammeMVC.jpeg, id=154, 1045.9075pt x 265.99374pt>
+File: images/digramme/diagrammeMVC.jpeg Graphic file (type jpg)
+<use images/digramme/diagrammeMVC.jpeg>
+Package pdftex.def Info: images/digramme/diagrammeMVC.jpeg  used on input line 
+314.
+(pdftex.def)             Requested size: 455.24411pt x 115.77939pt.
+ [6 <./images/digramme/diagrammeModele.jpeg>]
+<images/digramme/diagrammePaquage.jpeg, id=164, 724.7075pt x 404.51125pt>
+File: images/digramme/diagrammePaquage.jpeg Graphic file (type jpg)
+<use images/digramme/diagrammePaquage.jpeg>
+Package pdftex.def Info: images/digramme/diagrammePaquage.jpeg  used on input l
+ine 345.
+(pdftex.def)             Requested size: 455.24411pt x 254.10892pt.
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+[7 <./images/digramme/diagrammeMVC.jpeg>] (./rapport.bbl) [8 <./images/digramme
+/diagrammePaquage.jpeg>] (./rapport.aux)
 Package rerunfilecheck Info: File `rapport.out' has not changed.
-(rerunfilecheck)             Checksum: 8B0A3F30701031AB2E8E333450371BB1;2294.
+(rerunfilecheck)             Checksum: 3760473C0E94ECE5E1C2263DEDF0A56C;2488.
  ) 
 Here is how much of TeX's memory you used:
- 24781 strings out of 478287
- 451743 string characters out of 5849289
- 757285 words of memory out of 5000000
- 42551 multiletter control sequences out of 15000+600000
+ 26017 strings out of 478287
+ 476581 string characters out of 5849289
+ 778446 words of memory out of 5000000
+ 43770 multiletter control sequences out of 15000+600000
  481359 words of font info for 50 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,18n,89p,433b,529s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 84i,18n,89p,433b,546s stack positions out of 5000i,500n,10000p,200000b,80000s
  </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbi109
 5.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/ec/e
 css1095.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jknappe
@@ -909,10 +926,10 @@ live2021/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1440.600pk></usr/share/texli
 ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/tex
 mf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist
 /fonts/type1/public/amsfonts/cm/cmsy10.pfb>
-Output written on rapport.pdf (7 pages, 303574 bytes).
+Output written on rapport.pdf (8 pages, 410046 bytes).
 PDF statistics:
- 481 PDF objects out of 1000 (max. 8388607)
- 178 compressed objects within 2 object streams
- 34 named destinations out of 1000 (max. 500000)
- 173 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 519 PDF objects out of 1000 (max. 8388607)
+ 202 compressed objects within 3 object streams
+ 40 named destinations out of 1000 (max. 500000)
+ 191 words of extra memory for PDF output out of 10000 (max. 10000000)
 

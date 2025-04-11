@@ -14,7 +14,7 @@
 \usepackage{titlesec}
 \usepackage{setspace} 
 \usepackage{algpseudocode}
-
+\usepackage{caption}
 
 
 \geometry{a4paper, left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
@@ -86,10 +86,10 @@
 \section{Introduction}
 Le jeu de la vie est une invention de John Horton Conway vers 1970. Il appartient
 à une vaste classe d'algorithmes appelés automates cellulaires. Ces systèmes ont pour but de simuler
-l'évolution d'une population de cellules vivantes réparties sur une grille. Comme pour les fractales, on
+l'évolution d'une population de cellules vivantes réparties sur une grille \cite{delahaye2009royaume}. Comme pour les fractales, on
 peut obtenir des comportements très complexes avec des règles d'évolution très simples.
 Malgré son ancienneté, le jeu de la vie fait toujours l'objet d'intenses recherches, avec souvent des
-résultats surprenants.
+résultats surprenants \cite{delahaye2019formes}.
 
 
 \begin{figure}[H]
@@ -101,7 +101,7 @@ résultats surprenants.
 
 \paragraph{}
 
-Le jeu de la vie (jdlv ou game of life) est un automate cellulaire évoluant sur une grille (de taille théoriquement infinie) 
+Le jeu de la vie (jdlv ou game of life) est un automate cellulaire évoluant sur une grille \cite{izhikevich2015game} (de taille théoriquement infinie) 
 composée de cases carrées appelées cellules qui ont un état binaire (1 pour vivante et 0 pour morte). 
 Les cellules évoluent dans le temps en fonction de leur voisinage (chaque cellule a 8 cellules voisines), 
 ce qui modifie la grille à chaque étape d'évolution (appelée génération).Si une cellule vivante est entouré de 2 ou 3 cellules vivantes, 
@@ -162,8 +162,8 @@ Exemple:
 le jeu de la vie de John Conway, nous montre comment des règles simples peuvent provoquer des
 comportements complexes et imprévisibles. Ce projet vise a explorer la modelisation et l'optimisation
 de cet automate cellulaire, en répondant aux problematiques suivantes: comment représenter efficacement une grille évolutive
-de grande taille? Peut on predire l'évolution d'une grille initiale? Quelles techniques permettent d'accelerer les calculs, 
-notamment avec des algorithmes comme Hashlife? Enfin, nous nous interrogerons  sur l'extention du modèles  à d'autres voisinages 
+de grande taille, peut on predire l'évolution d'une grille initiale, quelles techniques permettent d'accelerer les calculs, 
+notamment avec des algorithmes comme Hashlife. Enfin, nous nous interrogerons  sur l'extention du modèles  à d'autres voisinages 
 et règles pour simuler des systèmes dynamiques plus variés.
 
 
@@ -380,5 +380,6 @@ et règles pour simuler des systèmes dynamiques plus variés.
     % laisser la possibilité à l'utilisateur de modifier les régles 
 
 
-
+    \bibliographystyle{plain}
+    \bibliography{biblio}
 \end{document}
