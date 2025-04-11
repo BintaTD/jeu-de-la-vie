@@ -195,7 +195,7 @@ et règles pour simuler des systèmes dynamiques plus variés.
 
     Dans un premier temps, nous avons décider d'implémenter un algorithme naïf sur notre jeu de Conway. Cette version naïve n'est pas obtimale est devient très couteuse en temps avec une grande grille de jeu.  
 
-    \begin{algorithm}
+    \begin{algorithm}[h!]
         \DontPrintSemicolon % Pour ne pas imprimer les ";"
 
         \SetKwData{cpt}{compteur}
@@ -270,14 +270,14 @@ et règles pour simuler des systèmes dynamiques plus variés.
 \section{Architecture du code}\label{sec:archi}
     Pour travailler sur ce projet et pouvoir rendre un rendu graphique, nous avons décidé de nous tourner vers une architecture MVC (Modéle Vue Controleur). 
     L'architecture MVC est une architecture qui sépare le modéle, ici notre jeu de Conway, de son affichage. Ce n'est pas le jeu qui géré son affichage 
-    mais une autre classe ou plusieurs autres classes.
+    mais une autre ou plusieurs autres classes.
     
     Dans un premier temps, nous allons voir la structure autour du jeu de Conway puis nous verrons ensuite sa place dans cette architecture pour lui permettre 
     d'être au centre d'une application fonctionnelle.
 
     \subsection{Structure du jeu}
 
-    \begin{figure}[ht] 
+    \begin{figure}[h!] 
         \centering
         \includegraphics[width=1\textwidth]{images/digramme/diagrammeModele.jpeg}
         \caption{\label{archiCodeModeleConway} Architecture du jeu} 
@@ -307,13 +307,68 @@ et règles pour simuler des systèmes dynamiques plus variés.
     qui permet de jouer un coup mais aussi \textit{getNbLigne} et \textit{getNbColonne} pour connaître la dimention de la grille.
 
 
-    \subsection{Structure de l'affichage}
+    \subsection{Structure de l'affichage}\label{sec:structMVC}
+
+    \begin{figure}[h!] 
+        \centering
+        \includegraphics[width=1\textwidth]{images/digramme/diagrammeMVC.jpeg}
+        \caption{\label{archiCodeMVCConway} Architecture de l'affichage du jeu} 
+    \end{figure}
+
+    La Figure~\ref{archiCodeMVCConway} montre de façon simplifiée la structure de notre projet avec l'architecture MVC.
+
+    Sur cette figure, nous n'avons que \textbf{Conway} comme classe mais nous pouvons voir que toute les classes qui implémentent l'interface \textbf{Jeu}
+    sont aussi de type \textbf{ModeleEcoutable}. Ce qui inclu, comme le montre la Figure~\ref{archiCodeModeleConway}, que \textbf{ConwayHashLife} suit la 
+    même architecture. 
+
+    La structure MVC réside autour des interfaces \textbf{ModeleEcoutable} et \textbf{EcouteurModele}. \textbf{ModeleEcoutable} sera implémentée par le 
+    modéle, ça sera nos \textbf{Jeu} pour notre cas, pour que ces derniers puissent informer des ecouteurs lors de leur changements. Les écouteurs qui
+    implémenterons \textbf{EcouteurModele} devront se mettre à jour, le plus souvent en se rédessinant, une fois qu'ils seront informé d'un changement.
+
+    Sur notre figure, nous voyons que la classe \textbf{CanvasConway} hérite directement de la classe \textbf{Canvas} qui fait partie de la bibliothèque 
+    graphique swing de Java. \textbf{CanvasConway} implémente deux interfaces, \textbf{EcouteurModele} pour faire suivre l'architecture MVC et 
+    \textbf{CanvasAffichable} pour permettre à notre application de gérer son insertion. La classe \textbf{CanvasConway} est la partie Vue de l'architecture MVC.
+
+    Pour la partie Controleur, nous avons les classes à droite de la Figure~\ref{archiCodeMVCConway} qui hérite de la classe \textbf{JButton} qui est aussi une classe 
+    de la bibliothèque graphique de Java. La classe \textbf{ButtonCoupConway} appel la méthode \textit{coup} de la classe \textbf{Conway}. Quand à la classe 
+    \textbf{ButtonViderConway}, elle appel la méthode \textit{vider} toujours de la classe \textbf{Conway}. Ces deux méthodes, \textit{coup} et \textit{vider} donnerons 
+    l'informations à toute les classes qui les écoutent qu'il y a eu un changement et qu'une mise à jour est nécessaire.  
 
 
     \subsection{Structure des paquetages}
 
+    En Java, nous rangeons nos classes dans des dossiers que nous appelons paquetages. Nous avons donc organiser notre code dans différents paquetages que la Figure~\ref{archiPackage} 
+    modélise.
+
+    \begin{figure}[h!] 
+        \centering
+        \includegraphics[width=1\textwidth]{images/digramme/diagrammePaquage.jpeg}
+        \caption{\label{archiPackage} Architecture des paquetages du jeu} 
+    \end{figure}
+
+    Au centre de cette figure, nous avons le paquetages \textit{game} qui regroupe tout notre modéle de jeu. Nous y retrouvons les classes \textbf{Conway} et \textbf{ConwayHashLife} 
+    mais aussi l'interface \textbf{Jeu}.
+
+    Comme vu dans la Figure~\ref{archiCodeModeleConway}, les jeux de la vie suivent une règle qui se trouve dans le paquetage \textit{regles}. Nos jeux sont aussi remplis 
+    d'humain qui sont aussi, pour rappel, des éléments de type \textbf{Element}. \textbf{Human} et \textbf{Element} sont regroupés dans le paquetage \textit{element}.
+
+    Pour faire l'affichage mais aussi pouvoir faire des actions sur notre jeu, nous avons créé le paquetage \textit{affichage} qui comporte les classes de type \textbf{JButton} et 
+    \textbf{CanvasAffichable}. La classe \textbf{LancementConway} est le point d'entré de ce paquetage et se charge de lancer l'application graphique.
+
+    Comme expliqué dans la section~\ref{sec:structMVC}, notre application à besoin de classes pour appliquer l'architecture MVC. Ces deux classes, \textbf{ModeleEcoutable} et 
+    \textbf{EcouteurModele} sont dans le paquetage \textit{util}.
+
+    Le paquetage \textit{test} est le dossier où se trouve notre code qui se charge de tester le bon fonctionnement de notre jeu. La classe \textbf{TestLancement} permet de lancer
+    une batterie de test sur notre code.
+    
+    Pour finir, le paquetage \textit{play} est le dossier qui éberge le point d'acccès de notre application. La classe \textbf{MenuFrame} permet de lancer une fenêtre de dialogue 
+    avec l'utilisateur pour lui permettre de lancer une partie.
+
 
 \section{Résultats}
+
+    \subsection{Lancement de l'application}
+
     \subsection{Rendu visuel de l'application}
 
 
