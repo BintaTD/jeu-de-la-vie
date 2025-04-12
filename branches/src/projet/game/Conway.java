@@ -16,14 +16,8 @@ public class Conway extends Grille implements Jeu{
     private static final int VERSION = 1;
 
     private Regles regles;
-<<<<<<< HEAD
     private int nbVivant;
-    private Boolean alterner=false; 
-=======
-    private int nbVivants;
     private boolean alterner = false;
-
->>>>>>> 99a387184f0f57c22a18e0ee34e3656477db7556
     private List<EcouteurModele> ecouteurs;
 
     public Conway (Regles regles, int nbVivant , int nbLigne,int nbColonne )
@@ -113,7 +107,7 @@ public class Conway extends Grille implements Jeu{
             naissance(l, c);
             i++;
         }
-
+        this.fireChangement();
     }
 
 
@@ -139,7 +133,7 @@ public class Conway extends Grille implements Jeu{
                         System.out.println("naissance de la case " + (c) +" qui a "+ nbVoisins+ " voisins");
 
                         copieGrille.switchElement(c);
-                        this.nbVivants+=1;
+                        this.nbVivant+=1;
                         
                     }
 
@@ -147,7 +141,7 @@ public class Conway extends Grille implements Jeu{
                         System.out.println("mort de la case " + (c)+" qui a "+ nbVoisins+ " voisins");
 
                         copieGrille.switchElement(c);
-                        this.nbVivants-=1;
+                        this.nbVivant-=1;
 
                     }
 
@@ -199,7 +193,7 @@ public class Conway extends Grille implements Jeu{
 
         this.grille = margolus.getGrille();
         alterner = !alterner; 
-        this.nbVivants = compterVivants();
+        this.nbVivant = compterVivants();
         this.fireChangement();
     }
 
