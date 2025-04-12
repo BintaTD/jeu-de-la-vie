@@ -161,7 +161,7 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
         }
 
         //mise à jour de la copie du jeu
-        this.copyJeu = this.jeu.copyJeu();
+        //this.copyJeu = this.jeu.copyJeu();
     }
 
     /**

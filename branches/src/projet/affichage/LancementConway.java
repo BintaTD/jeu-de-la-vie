@@ -40,15 +40,4 @@ public class LancementConway {
         new FrameCommande(jeu);
 
     }
-
-    public static void main(String[] args){
-        Conway jeu = new Conway(new Regles(), 0, 8, 8);
-        jeu.naissance(0, 0);
-        jeu.naissance(5, 5);
-        jeu.naissance(5, 6);
-        jeu.naissance(5, 4);
-        
-        new LancementConway(jeu, 1, false);
-    }
-
 }

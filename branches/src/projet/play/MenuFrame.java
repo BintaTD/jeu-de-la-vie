@@ -202,7 +202,6 @@ public class MenuFrame  extends JFrame implements ActionListener{
             else{
                 if(this.radioButtonGrille.isSelected()){ // avec une grille
                     Jeu jeu = new Conway(new Regles(), nbCell, nbLigne, nbColonne);
-                    jeu.naissanceAleatoire(nbCell);
                     new LancementConway(jeu, jeu.getVersion(), this.radioButtonLigneVisible.isSelected());
                     this.dispose();
                 }

@@ -5,6 +5,7 @@ import projet.element.Human;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.concurrent.Flow.Subscriber;
 
 import projet.rules.Regles;
 import projet.util.*;
@@ -27,6 +28,7 @@ public class Conway extends Grille implements Jeu{
         this.nbVivant=nbVivant;
 
         this.ecouteurs = new ArrayList<EcouteurModele>();
+        this.naissanceAleatoire(nbVivant);
     }
 
 
@@ -62,8 +64,8 @@ public class Conway extends Grille implements Jeu{
     }
 
     /**
-     * Vide l'intégraliter du jeu 
-     * Met tout les Elements à mort 
+     * Vide l'intégraliter du jeu.
+     * Met tout les Elements à mort.
      */
     @Override
     public void vider() {
@@ -93,20 +95,25 @@ public class Conway extends Grille implements Jeu{
 
     public void naissanceAleatoire(int n){
 
-        int i=0;
+        //int i=0;
         Random rand = new Random();
 
+        ArrayList<Integer> listePossible = new ArrayList<>();
+        for(int i = 0; i < this.nbLigne*this.nbColonne; i++){
+            listePossible.add(i);
+        }
 
-        while (i<n) {
-
-            int caseAleatoire= rand.nextInt(this.nbColonne*this.nbLigne);
+        for(int j= 0; j < n; j++){
+            int pos = rand.nextInt(listePossible.size() -1);
+            int caseAleatoire= listePossible.get(pos);
             int[] coor=getCoordonnee(caseAleatoire);
             int l= coor[0];
             int c=coor[1];
 
             naissance(l, c);
-            i++;
+            listePossible.remove(pos);
         }
+        this.nbVivant = this.compterVivants();
         this.fireChangement();
     }
 
