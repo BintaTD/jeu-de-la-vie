@@ -5,7 +5,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage{graphicx} 
 \usepackage{tikz} 
-\usepackage[french, onelanguage]{algorithm2e} 
+\usepackage[linesnumbered , ruled , french , onelanguage ]{ algorithm2e }
 \usepackage{listings} 
 \usepackage{hyperref} 
 \usepackage{float} 
@@ -231,7 +231,7 @@ et règles pour simuler des systèmes dynamiques plus variés.
 
     Au début de cette Algorithme \ref{algoConwayNaif}, nous commençons par définir deux variables, \textit{copyGrille} et \textit{compteur}. 
     \textit{copyGrille} est une copie de la grille de notre objet, nous devons impérativement faire une copie pour que nos modifications ne se 
-    face pas sur la grille de nos calculs. L'autre variables, \textit{compteur} va nous servir de compteur pour savoir où nous nous sitions dans la 
+    face pas sur la grille de nos calculs. L'autre variable, \textit{compteur} nous servira de compteur pour savoir où nous nous situons dans la 
     grille.
 
     A la ligne 3 et 4, nous faisons une double boucle pour pouvoir parcourir l'inétgramité de notre grille. 
@@ -250,7 +250,7 @@ et règles pour simuler des systèmes dynamiques plus variés.
     classe \textbf{Grille} pour que l'état de l'élément passe de false à true. Si \textit{futurEtat} est égal à 2 alors l'élément meurt. Nous appelons 
     alors la même méthodes qu'à la ligne 8. Cette fois l'état de l'élément passe de true à false.
 
-    A la fin de cette analyse, à la ligne 12, nous incrémentons le compteur de 1.
+    A la fin de cette analyse, à la ligne 12, nous incrémentons le compteur de 1.\textit{copyGrille}, \textit{compteur}
 
     Pour finir à la ligne 15, nous remplaçons la grille de notre objet par \textit{copyGrille} qui est la grille après l'application du coup.
 
@@ -258,11 +258,95 @@ et règles pour simuler des systèmes dynamiques plus variés.
 
     \subsection{Implementation de Margolus}\label{sec:margo}
 
-    L'idée des règles de margolus est de diviser la grille en des blocs de 2x2 et appliquer à chaque bloc, des règlese d'evolutions.
-    Dans notre cas, nous avons choisi de faire nous même nos règles ainsi, si un bloc a 1 cellule vivante, elle meurt d'isolement. Si 
+    L'idée des règles de margolus est de diviser la grille en des blocs de 2x2 et appliquer à chaque bloc, des règles d'evolutions definies par nous.
+    Dans notre cas, nous avons defini nos règles de la manière suivante: si un bloc a 1 cellule vivante, elle meurt d'isolement. Si 
     elle a 4 cellules vivantes, elle choisit une cellule au hasard et la met a false ainsi, on se retrouve avec 3 cellules vivantes. Si elle a 2 cellules vivantes, elle compare l'etat de chaque cellule avec  sa 
-    voisine direct et met a jour son etat ainsi la cellule vit si l'une des deux est vivante ou ne nait pas. Si un bloc a 3 cellules vivantes, une quatrieme cellule nait. C'est ainsi que nous avons établit nos règles de margolus. 
+    voisine direct et met a jour son etat ainsi la cellule vit si l'une des deux est vivante ou ne nait pas. Si un bloc a 3 cellules vivantes, une quatrieme cellule nait. 
     
+    \begin{algorithm}[h!]
+        \DontPrintSemicolon % Pour ne pas imprimer les ";"
+
+        \SetKwData{db}{debut}
+        \SetKwData{copy}{copyGrille}
+        \SetKwData{etats}{etats}
+        \SetKwData{vivant}{vivant}
+        \SetKwData{nouveauxEtats}{nouveauxEtats}
+        
+        $\copy \gets copy()$\;
+        $\db \gets alterner 1 ? 0 $\;
+
+        \For{$i \gets \db $ \textbf{à} $nbLigne - 1$}{
+            \For{$j \gets \db $ \textbf{à} $nbColonne - 1$}{
+                $\etats \gets \{$\\
+                \Indp
+                    $\copy[i][j].getEtat()$,\\
+                    $\copy[i][j+1].getEtat()$,\\
+                    $\copy[i+1][j].getEtat()$,\\
+                    $\copy[i+1][j+1].getEtat()$\\
+                \Indm
+                $\}$\;
+                $\vivant \gets 0 $\;
+                \For{$etat$ \textbf{in} \etats}{
+                    \uIf{$etat==1$}{
+                        $\vivant \gets \vivant + 1$\;
+                }
+                }
+               $\nouveauxEtats \gets appliquerReglesMargolus(\etats, \vivant)$\; 
+                nvEtat(\copy.getGrille(),$i$,$j$,\nouveauxEtats)\;
+            }
+        }
+
+        $grille \gets \copy.getGrille()$\;
+        $alterner \gets !alterner $\;
+        $nbVivant \gets compterVivant() $\;
+        
+        \caption{\label{algoConwayMargo} Algorithme du Margolus sur Conway}
+        
+    \end{algorithm}
+
+    Dans l'algo du Margolus \ref{algoConwayMargo}, nous commençons par définir cinq variables, \textit{copyGrille}, \textit{debut}, \textit{etats}, \textit{vivant} et \textit{nouveauxEtats}. 
+    \textit{copyGrille} est une copie de la grille de notre objet, la deuxième variable, \textit{debut} pour savoir oû commencer, la variable \textit{etats} nous permetra de stocker les états des cellules du bloc 2x2 avant toute transformation,
+    la variable \textit{vivant} nous permet de connaitre le nombre de cellules vivante dans un bloc 2x2 et enfin la dernière variable \textit{nouveauxEtats} stocke les nouveaux etats des cellules apres transformation avec la methode \textit{appliquerReglesMargolus}.
+    A la ligne 3 et 4, nous faisons une double boucle pour pouvoir parcourir l'inétgramité de notre grille. 
+    Notre grille est un tableau de tableau possèdant des éléments de type \textbf{Element}.
+    La ligne 5, on recupère les anciens étas du bloc 2x2 qu'on stocke dans etats avec la methode getEtat defini dans la classe Element.
+    La ligne 11 on initialisela variable vivant a 0 et a partir de la ligne 12, a l'aide d'une boucle, on recupere le nombre  d'elements vivants du bloc 2x2 recuperer a l'aide de la variable etat
+    La ligne 16 la variable nouveauxEtats recupere les nouveaux etats des cellules du bloc 2x2 apres application de la methode appliquerReglesMargolus, defini comme suit dans 
+    A la ligne 17, on applique la methode nvEtat a la grille, a la cellule defini par les coordonnées i,j et ses nouveaux etats.
+    Aux lignes 20, 21,22,nous remplaçons la grille de notre objet par \textit{copyGrille} , on alterne la grille et on met a jour le nombre de cellule vivante dans la grille.
+
+    \begin{algorithm}[h!]
+        \DontPrintSemicolon % Pour ne pas imprimer les ";"
+
+        \SetKwData{nouveauxEtats}{nouveauxEtats}
+        \SetKwData{rand}{rand}
+        
+        $\nouveauxEtats \gets new boolean [4]$\;
+        $\rand \gets new Random()$\;
+
+        \uIf{vivant == 0 \textbf{or} vivant == 1}{
+                \For{$i \gets 0 $ \textbf{à} $4$}{
+                    $\nouveauxEtats[i] \gets False $\;
+                }
+        }
+        \ElseIf{vivant == 3}{
+            \For{$i \gets 0 $ \textbf{à} $4$}{
+                $\nouveauxEtats[i] \gets True $\;
+            }
+        }
+        \ElseIf{vivant == 4}{
+            $i \gets$ \rand.nextInt(4)\;
+            $j \gets$ \rand.nextInt(4)\;
+            \While($i==j$){
+                $j \gets$ \rand.nextInt(4)\;
+            }
+            \nouveauxEtats[i] $\gets$ False \;
+            \nouveauxEtats[j] $\gets$ False \;
+        }
+        \caption{\label{algoConwayEtat} Algorithme du nouveauxEtat}
+        
+    \end{algorithm}
+
     \subsection{Implementation de Hashlife}\label{sec:hashlife}
 
 
