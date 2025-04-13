@@ -461,7 +461,7 @@ et règles pour simuler des systèmes dynamiques plus variés.
 
     \begin{figure}[h!] 
         \centering
-        \includegraphics[width=1\textwidth]{images/rendu/menu.png}
+        \includegraphics[width=0.5\textwidth]{images/rendu/menu.png}
         \caption{\label{renduMenu}Fenêtre de lancement de l'application} 
     \end{figure}
 
@@ -470,7 +470,56 @@ et règles pour simuler des systèmes dynamiques plus variés.
     est pour la façon de stocker le jeu, en grille ou en arbre. Pour finir, le dernier renseignement est pûrement esthétique et demande si l'utilisateur s'il veut que ses 
     éléments soit séparé par des lignes.
 
+    \begin{figure}[H]
+        \centering
+        \begin{minipage}{0.45\textwidth}
+            \centering
+            \includegraphics[width=0.7\textwidth]{images/rendu/commandes.png}
+            \caption{Fenêtre de commandes\label{renduCommandes}}
+        \end{minipage}
+        \hspace{1cm}
+        \begin{minipage}{0.45\textwidth}
+            \centering
+            \includegraphics[width=0.7\textwidth]{images/rendu/affichage.png}
+            \caption{Affichage du jeu\label{renduAffichage}}    
+        \end{minipage}
+    \end{figure}
+
+    Dans cette Figure~\ref{renduAffichage}, nous avons l'affichage du joueur selon ses paramètres et ses paramètres esthétique. Cette affichage est mis à jour en temps réel dès 
+    qu'une modification au jeu est faite. 
+
+    Pour commander le jeu et pouvoir lancer des coups, il faut utiliser la fenêtre de commandes que nous voyons dans la Figure~\ref{renduCommandes}. Le boutons coup de cette 
+    fenêtre nous permet de lancer un coup et unique coup sur le jeu. Bien évidement, l'utilisateur peut appuyer autant de fois qu'il le veut sur ce bouton pour faire autant de coup
+    qu'il désire. Mais pour faire des coups et laisser tourner le jeux en pleine autonomie, c'est avec le bouton lancer en vert qu'il faudra procéder. En appyuant dessus, ce dernier 
+    changera de couleur pour informer qu'il est enclanché et lancera des coups successif jusqu'à ce que l'utilisateur décide de recliquer dessus pour l'arrêter.
     
+    Le bouton fermer sert à fermer le jeu. Il ferme les fenêtres mais aussi quitte le jeu.
+
+    Le bouton vider sert lui à vider le jeu de tout ses humains vivants et donne une grille complétement vide. L'utilisateur peut ensuite cliquer sur le bouton ajout
+    pour voir la fenêtre visible dans le Figure~\ref{renduAjout} apparaitre.
+
+    \begin{figure}[H]
+        \centering
+        \begin{minipage}{0.45\textwidth}
+            \centering
+            \includegraphics[width=0.7\textwidth]{images/rendu/ajout.png}
+            \caption{Fenêtre d'ajout d'éléments\label{renduAjout}}
+        \end{minipage}
+        \hspace{1cm}
+        \begin{minipage}{0.45\textwidth}
+            \centering
+            \includegraphics[width=0.7\textwidth]{images/rendu/info.png}
+            \caption{Fenêtre d'informations sur le jeu\label{renduInfo}}    
+        \end{minipage}
+    \end{figure}
+
+    Cette fenêtre d'ajout demander à l'utilisateur le nombre d'élément qu'il veut ajouter et la façon dont il veut le faire, aléatoirement ou manuellement. Pour valider son choix, 
+    il suffit d'appuyer sur le bouton valider ou de fermer la fenêtre si aucun ajout ne veut être fait. Si l'utilisateur décide de le faire aléatoirement, alors la fenêtre se ferme
+    et le nombre d'éléments décidé apparaît dans la fenêtre d'affichage qui est pour rappel la Figure~\ref{renduAffichage}.
+    
+    L'utilisateur peut également décider dans la fenêtre de commande (Figure~\ref{renduCommandes}) de vouloir avoir des informations sur le jeu. Pour celà, il lui de cliquer 
+    sur le bouton info et la fenêtre d'information visible dans le Figure~\ref{renduInfo} apparaitra. Cette fenêtre permet de savoir le nombre d'élément vivant dans le jeu et 
+    est également mis à jour en temps réelle. 
 
     \subsection{Comparaison de performance}
         
