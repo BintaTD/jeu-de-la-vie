@@ -26,7 +26,7 @@ public class ConwayHashLife extends Grille{
     /**
      * retourne le nombre de ligne du jeu
      * 
-     * @return le nombre de ligne
+     * @return la version du jeu
      */
     public int getVersion(){
         return ConwayHashLife.VERSION;
@@ -53,7 +53,11 @@ public class ConwayHashLife extends Grille{
         this.nbVivants=this.nbColonne*this.nbLigne;
     }
 
-
+    /**
+     * methode pour vider la grille
+     * 
+     * vide entierement  la grille
+     */
     public void viderGrille() {
         for (int i = 0; i < this.nbLigne; i++) {
             for (int j = 0; j < this.nbColonne; j++) {
@@ -67,6 +71,13 @@ public class ConwayHashLife extends Grille{
         this.nbVivants=0;
     }
 
+    /**
+     * creer une naissance
+     * @param i n° de la ligne
+     * @param j n° de la colonne
+     * 
+     * creer une naissance aux bonnes coordonées
+     */
     public void naissance(int i,int j){
         
         
@@ -80,6 +91,14 @@ public class ConwayHashLife extends Grille{
 
     }
 
+
+    /**
+     * tue une licence
+     * @param i n° de la ligne
+     * @param j n° de la colonne
+     * 
+     * tue la cellule aux bonnes coordonées
+     */
     public void mort(int i,int j){
         
         
@@ -93,6 +112,11 @@ public class ConwayHashLife extends Grille{
 
     }
 
+    /**
+     * creer une naissance aléatoire
+     * 
+     * creer une naissance aléatoire
+     */
     public void naissanceAleatoire(int n){
 
         int i=0;
@@ -119,6 +143,15 @@ public class ConwayHashLife extends Grille{
 
     }
 
+    /**
+     * Transforme une grille en arbre
+     * 
+     * @param x n° de ligne de la ligne de départ
+     * @param y n° de ligne de la colonne de départ
+     * @param taille taille de la grille
+     * 
+     * @return l'arbre crée
+     */
     public Noeud grilleToNoeud(int x,int y,int taille){
         
         Noeud arbre;
@@ -137,7 +170,15 @@ public class ConwayHashLife extends Grille{
 
     }
 
-
+    /**
+     * Transforme un arbre en grille
+     * 
+     * @param x n° de ligne de la ligne de départ
+     * @param y n° de ligne de la colonne de départ
+     * @param taille taille de la grille
+     * 
+     * @return la grille crée
+     */
     public void noeudToGrille(Noeud arbre, int x, int y, int taille){
 
         
@@ -168,8 +209,12 @@ public class ConwayHashLife extends Grille{
 
     }
 
+
+    /**
+     *Fait evoluer la gille à son prochait etat
+     */
     public void coup()
-    {/*Fait evoluer la gille à son prochait etat */
+    {
 
         Noeud arbre= grilleToNoeud(0,0,this.nbLigne);
         arbre =arbre.coupHashLife();

@@ -31,7 +31,11 @@ public class Conway extends Grille implements Jeu{
         this.naissanceAleatoire(nbVivant);
     }
 
-
+    /**
+     * retourne le nombre de ligne du jeu
+     * 
+     * @return la version du jeu
+     */
     public int getVersion(){
         return Conway.VERSION;
     }
@@ -81,6 +85,13 @@ public class Conway extends Grille implements Jeu{
         this.fireChangement();
     }
 
+    /**
+     * creer une naissance
+     * @param i n° de la ligne
+     * @param j n° de la colonne
+     * 
+     * creer une naissance aux bonnes coordonées
+     */
     public void naissance(int i,int j){
         
         
@@ -93,6 +104,11 @@ public class Conway extends Grille implements Jeu{
 
     }
 
+    /**
+     * creer une naissance aléatoire
+     * 
+     * creer une naissance aléatoire
+     */
     public void naissanceAleatoire(int n){
 
         //int i=0;
@@ -119,9 +135,9 @@ public class Conway extends Grille implements Jeu{
 
 
 
-
+    /*Fait evoluer la gille à son prochait etat */
     public void coup()
-    {/*Fait evoluer la gille à son prochait etat */
+    {
 
 
         Grille copieGrille=this.copy();

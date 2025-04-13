@@ -34,30 +34,68 @@ public class Noeud{
         this.se = se ;
     }
 
-
+    /**
+     * retourne le noeud Nord ouest
+     * 
+     * @return  le noeud nord ouest
+     */
     public Noeud getNo(){
         return this.no;
     }
 
+    /**
+     * retourne le noeud Nord est
+     * 
+     * @return  le noeud nord est
+     */
     public Noeud getNe(){
         return this.ne;
     }
 
+
+    /**
+     * retourne le noeud Sud ouest
+     * 
+     * @return  le noeud Sud ouest
+     */
     public Noeud getSo(){
         return this.so;
     }
 
+
+    /**
+     * retourne le noeud Sud est
+     * 
+     * @return  le noeud Sud est
+     */
     public Noeud getSe(){
         return this.se;
     }
 
+    /**
+     * Retourne le niveau du noeud
+     * 
+     * @return  le niveau du noeud
+     */
     public int getNiveau(){
         return this.niveau;
     }
 
+    /**
+     * Retourne l'etat d'une cellule
+     * 
+     * @return  l'etat d'une cellule
+     */
     public boolean getVivant(){
         return this.vivant;
     }
+
+
+    /**
+     * retourne True si l'arbre est vide False sinon
+     * 
+     * @return  True si l'arbre est vide
+     */
     public boolean estVide(){
 
         if (this.niveau == 0){
@@ -67,6 +105,12 @@ public class Noeud{
         return ne.estVide() && no.estVide() && so.estVide() && se.estVide() ;
     }
 
+
+    /**
+     * retourne Le nombre de de vivants de l'arbre
+     * 
+     * @return  Le nombre de de vivants de l'arbre
+     */
     public int nbVivants(){
 
         if (this.niveau == 0){
@@ -79,6 +123,11 @@ public class Noeud{
         return ne.nbVivants() + no.nbVivants() + so.nbVivants() + se.nbVivants() ;
     }
 
+    /**
+     * methode pour faire evoluer l'arbre
+     * 
+     * fait évoluer l'arbre
+     */
     public Noeud evolution(){
         
         if (this.niveau == 2){
@@ -133,7 +182,12 @@ public class Noeud{
     }
 
 
-
+    
+    /**
+     * methode pour faire evoluer un arbre de niveau 2
+     * 
+     * fait évoluer un arbre de niveau 2
+     */
     public Noeud petitNoeud() {
     // Construire un tableau 4x4 avec l'état actuel des cellules
     boolean[][] miniGrille = new boolean[4][4];
@@ -161,8 +215,12 @@ public class Noeud{
     miniGrille[3][2] = this.se.so.vivant; 
     miniGrille[3][3] = this.se.se.vivant;
 
-   
+    
+
+
     voirGrille(miniGrille,4,4);
+
+
     // Calculer la prochaine génération pour la zone centrale 4x4
     boolean[][] nextGen = new boolean[4][4];
     int l =0;
@@ -216,7 +274,18 @@ public class Noeud{
  
 
 
-    // Compte le nombre de voisins vivants d'une cellule
+    
+
+    /**
+     * Compte le nombre de voisins vivants d'une cellule
+     * 
+     * @param grid grille de booleens
+     * @param x numéro de la ligne 
+     * @param y numéro de la colonne
+     * 
+     * 
+     * @return le nombre de voisins 
+     */
     public int nbVoisins(boolean[][] grid, int x, int y) {
         
         int count = 0;
@@ -243,23 +312,44 @@ public class Noeud{
         return count;
     }
 
+    /**
+     * retourne le centre de l'arbre
+     * 
+     * @return  le centre de l'arbre
+     */
     public Noeud centre(){
         return new Noeud(this.no.getSe(), this.ne.getSo(), this.so.getNe(), this.se.getNo());
     }
 
+    /**
+     * Crée un noeud a partir de quatres autres noeuds
+     * 
+     * @param a un noeud
+     * @param b un noeud
+     * @param c un noeud
+     * @param d un noeud
+     * 
+     * @return  le noeud crée
+     */
     public Noeud combine(Noeud a, Noeud b,Noeud c, Noeud d){
         return new Noeud(a, b, c, d);
     }
 
 
 
-    public Noeud coupHashLife(){
-        // V1 Voué a rajouter une fontionalité de generation
-        return this.evolution();
 
-    }
+   
 
-
+    /**
+     * Compte le nombre de voisins vivants d'une cellule
+     * 
+     * @param grid grille de booleens
+     * @param x nombre de ligne 
+     * @param y nombre de colonne
+     * 
+     * 
+     * affiche la grille
+     */
     public void voirGrille(boolean [][] grille,int nbLigne,int nbColonne){
         for (int i = 0; i < nbLigne; i++) {
             for (int j = 0; j < nbColonne; j++) {
@@ -276,10 +366,7 @@ public class Noeud{
         }
     }
 
-    public void voirNoeud(Noeud n){
-
-        
-    } 
+    
 
 }
 
