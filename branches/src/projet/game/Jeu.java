@@ -74,7 +74,7 @@ public interface Jeu extends ModeleEcoutable {
      * 
      * @return une copie du jeu 
      */
-    Jeu copyJeu();
+    //Jeu copyJeu();
     
 } 
   
