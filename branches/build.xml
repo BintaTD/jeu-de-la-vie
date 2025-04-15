@@ -24,8 +24,8 @@
 <mkdir dir="${basedir}/gen"/>
 </target>
 
-<target name="run" description="execution" depends="compile">
-	<java classname="projet.game.TestGrille" fork="true">
+<target name="play" description="execution" depends="compile">
+	<java classname="projet.play.MenuFrame" fork="true">
 		<classpath refid="projet.classpath"/>
 	</java>
 </target>
@@ -37,7 +37,7 @@
 </target>
 
 <target name="test" description="execution" depends="compile">
-	<java classname="projet.game.TestConway" fork="true">
+	<java classname="projet.test.TestLancement" fork="true">
 		<classpath refid="projet.classpath"/>
 	</java>
 </target>

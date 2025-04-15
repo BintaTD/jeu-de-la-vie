@@ -2,9 +2,10 @@ package projet.affichage;
 
 import java.awt.*;
 
-import projet.game.*;
+import projet.game.Jeu;
 import projet.rules.*;
-import projet.affichage.canvas.*;
+import projet.affichage.canvas.CanvasAffichable;
+import projet.affichage.canvas.CanvasConway;
 import projet.affichage.frame.*;
 
 /**
