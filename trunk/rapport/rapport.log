@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2024.3.18)  14 APR 2025 17:15
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2024.3.18)  15 APR 2025 09:28
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -897,64 +897,66 @@ ine 483.
 <images/rendu/menu.png, id=261, 400.49625pt x 298.11375pt>
 File: images/rendu/menu.png Graphic file (type png)
 <use images/rendu/menu.png>
-Package pdftex.def Info: images/rendu/menu.png  used on input line 518.
+Package pdftex.def Info: images/rendu/menu.png  used on input line 526.
 (pdftex.def)             Requested size: 227.62206pt x 169.43532pt.
 <images/rendu/commandes.png, id=262, 331.2375pt x 113.42375pt>
 File: images/rendu/commandes.png Graphic file (type png)
 <use images/rendu/commandes.png>
-Package pdftex.def Info: images/rendu/commandes.png  used on input line 531.
+Package pdftex.def Info: images/rendu/commandes.png  used on input line 539.
 (pdftex.def)             Requested size: 143.40028pt x 49.10355pt.
 <images/rendu/affichage.png, id=263, 201.75375pt x 238.8925pt>
 File: images/rendu/affichage.png Graphic file (type png)
 <use images/rendu/affichage.png>
-Package pdftex.def Info: images/rendu/affichage.png  used on input line 537.
+Package pdftex.def Info: images/rendu/affichage.png  used on input line 545.
 (pdftex.def)             Requested size: 143.40028pt x 169.7971pt.
- [10 <./images/rendu/menu.png> <./images/rendu/commandes.png> <./images/rendu/a
-ffichage.png>]
-<images/rendu/ajout.png, id=277, 262.9825pt x 213.79875pt>
+ [10 <./images/rendu/menu.png>]
+<images/rendu/ajout.png, id=273, 262.9825pt x 213.79875pt>
 File: images/rendu/ajout.png Graphic file (type png)
 <use images/rendu/ajout.png>
-Package pdftex.def Info: images/rendu/ajout.png  used on input line 559.
+Package pdftex.def Info: images/rendu/ajout.png  used on input line 567.
 (pdftex.def)             Requested size: 143.40028pt x 116.58487pt.
-<images/rendu/info.png, id=278, 213.79875pt x 87.32625pt>
+<images/rendu/info.png, id=274, 213.79875pt x 87.32625pt>
 File: images/rendu/info.png Graphic file (type png)
 <use images/rendu/info.png>
-Package pdftex.def Info: images/rendu/info.png  used on input line 565.
+Package pdftex.def Info: images/rendu/info.png  used on input line 573.
 (pdftex.def)             Requested size: 143.40028pt x 58.57224pt.
-
-(./rapport.bbl) [11 <./images/rendu/ajout.png> <./images/rendu/info.png>]
+ (./rapport.bbl [11 <./images/rendu/commandes.png> <./images/rendu/affichage.pn
+g> <./images/rendu/ajout.png> <./images/rendu/info.png>]) [12]
 (./rapport.aux)
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
 Package rerunfilecheck Info: File `rapport.out' has not changed.
 (rerunfilecheck)             Checksum: 3760473C0E94ECE5E1C2263DEDF0A56C;2488.
  ) 
 Here is how much of TeX's memory you used:
- 26168 strings out of 478287
- 479089 string characters out of 5849289
+ 26169 strings out of 478287
+ 479096 string characters out of 5849289
  782006 words of memory out of 5000000
  43832 multiletter control sequences out of 15000+600000
  482424 words of font info for 52 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  84i,21n,89p,468b,648s stack positions out of 5000i,500n,10000p,200000b,80000s
- </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt109
-5.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/ec/e
-cit1095.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jknappe
-n/ec/ecti1095.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/j
-knappen/ec/ecbi1095.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/lj
-four/jknappen/ec/ecss1095.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts
-/pk/ljfour/jknappen/ec/ecbx0800.600pk> </home/diallo2313/.texlive2021/texmf-var
-/fonts/pk/ljfour/jknappen/ec/eccc1095.600pk> </home/diallo2313/.texlive2021/tex
-mf-var/fonts/pk/ljfour/jknappen/ec/ecrm1095.600pk> </home/diallo2313/.texlive20
-21/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1095.600pk> </home/diallo2313/.tex
-live2021/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx2488.600pk> </home/diallo231
-3/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1200.600pk> </home/dia
-llo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1440.600pk></usr
+ </home/donnege231/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt109
+5.600pk> </home/donnege231/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/ec/e
+cit1095.600pk> </home/donnege231/.texlive2021/texmf-var/fonts/pk/ljfour/jknappe
+n/ec/ecti1095.600pk> </home/donnege231/.texlive2021/texmf-var/fonts/pk/ljfour/j
+knappen/ec/ecbi1095.600pk> </home/donnege231/.texlive2021/texmf-var/fonts/pk/lj
+four/jknappen/ec/ecss1095.600pk> </home/donnege231/.texlive2021/texmf-var/fonts
+/pk/ljfour/jknappen/ec/ecbx0800.600pk> </home/donnege231/.texlive2021/texmf-var
+/fonts/pk/ljfour/jknappen/ec/eccc1095.600pk> </home/donnege231/.texlive2021/tex
+mf-var/fonts/pk/ljfour/jknappen/ec/ecrm1095.600pk> </home/donnege231/.texlive20
+21/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1095.600pk> </home/donnege231/.tex
+live2021/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx2488.600pk> </home/donnege23
+1/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1200.600pk> </home/don
+nege231/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1440.600pk></usr
 /share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texliv
 e/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
-Output written on rapport.pdf (11 pages, 479777 bytes).
+Output written on rapport.pdf (12 pages, 482259 bytes).
 PDF statistics:
- 726 PDF objects out of 1000 (max. 8388607)
- 322 compressed objects within 4 object streams
- 119 named destinations out of 1000 (max. 500000)
+ 737 PDF objects out of 1000 (max. 8388607)
+ 325 compressed objects within 4 object streams
+ 120 named destinations out of 1000 (max. 500000)
  211 words of extra memory for PDF output out of 10000 (max. 10000000)
 
