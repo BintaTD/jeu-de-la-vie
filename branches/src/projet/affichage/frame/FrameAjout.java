@@ -11,7 +11,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JTextField;
-
+import projet.affichage.canvas.CanvasConway;
 import projet.game.*;
 import projet.rules.*;
 import projet.affichage.button.ButtonFermerFrame;
@@ -27,17 +27,17 @@ public class FrameAjout extends JFrame implements ActionListener{
     private JRadioButton radioAlea, radiaoAjoutMain;
     private JTextField jTextAjout;
     private Jeu jeu;
-
+    private CanvasConway canvas;
     /**
      * Constructeur de FrameAjout.
      * Construit la frame et la rend visible à l'utilistateur.
      * 
      * @param jeu jeu de Conway
      */
-    public FrameAjout(Jeu jeu){
+    public FrameAjout(Jeu jeu, CanvasConway canvas){
         super("Ajout d'éléments");
         this.jeu = jeu;
-        
+        this.canvas=canvas;
         Container cp = this.getContentPane();
         cp.setLayout(new GridLayout(4, 1));
 
@@ -117,10 +117,12 @@ public class FrameAjout extends JFrame implements ActionListener{
                 else{ // ajout à la main
                     Container cp = this.getContentPane();
                     //cp.removeAll();
+                    int nb = Integer.parseInt(this.jTextAjout.getText());
                     
-
-                    this.pack();
-                    this.setVisible(true);
+                    this.canvas.ajoutManuel(nb);
+                    this.dispose();
+                    /*this.pack();
+                    this.setVisible(true);*/
                 } 
             }
         }

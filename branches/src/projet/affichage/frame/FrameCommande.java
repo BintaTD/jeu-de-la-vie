@@ -9,7 +9,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import projet.game.*;
-import projet.affichage.canvas.*;
+import projet.affichage.canvas.CanvasConway;
 import projet.affichage.button.*;
 
 /**
@@ -20,17 +20,17 @@ public class FrameCommande extends JFrame implements ActionListener{
     private JButton buttonInfo;
     private JButton buttonAjout;
     private Jeu jeu;
-    
+    private CanvasConway canvas;
     /**
      * Constructeur de FrameCommande. 
      * Créé et positionne les boutons puis les rend visisble pour l'utilisateur.
      * 
      * @param jeu jeu de Conway
      */
-    public FrameCommande(Jeu jeu){
+    public FrameCommande(Jeu jeu,CanvasConway canvas){
         super("Commandes du jeu de la vie");
         this.jeu = jeu;
-
+        this.canvas=canvas;
         Container cp = this.getContentPane();
         cp.setLayout(new GridLayout(3, 1));
 
@@ -88,7 +88,7 @@ public class FrameCommande extends JFrame implements ActionListener{
             new FrameInfosConway(this.jeu);
         }
         else if (e.getSource() == this.buttonAjout){
-            new FrameAjout(this.jeu);
+            new FrameAjout(this.jeu,this.canvas);
         }
     }
 

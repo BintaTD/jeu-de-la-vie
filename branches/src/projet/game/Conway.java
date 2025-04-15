@@ -101,8 +101,10 @@ public class Conway extends Grille implements Jeu{
         }
 
         this.nbVivant+=1;
-
+       this.fireChangement();
     }
+
+    
 
     /**
      * creer une naissance aléatoire

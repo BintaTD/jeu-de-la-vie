@@ -1,9 +1,10 @@
 package projet.affichage.canvas;
-
+import javax.swing.*;
 import java.awt.*;
-
+import java.awt.event.*;
 import projet.game.Conway;
 import projet.game.Grille;
+import projet.game.Conway;
 import projet.game.Jeu;
 import projet.element.Element;
 import projet.affichage.*;
@@ -20,7 +21,7 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
     private int tailleCase;
     private int marge;
     private boolean ligneVisible;
-
+    private int nbRestant;
     /**
      * Constructeur de CanvasConway.
      * Défini également une copy du jeu à null.
@@ -39,7 +40,7 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
         this.tailleCase = tailleCase;
         this.marge = marge;
         this.ligneVisible = ligneVisible;
-
+        
         this.copyJeu = null;
 
         //abonnement au jeu pour savoir quand il se modifie
@@ -164,6 +165,28 @@ public class CanvasConway extends Canvas implements CanvasAffichable{
         //this.copyJeu = this.jeu.copyJeu();
     }
 
+    public void ajoutManuel(int nb){
+        this.nbRestant=nb;
+        this.addMouseListener(new MouseAdapter(){
+            @Override
+            public void mouseClicked(MouseEvent e){
+                if(nbRestant>0){
+                    int x = (e.getY()-marge)/tailleCase;
+                    int y=(e.getX() - marge)/tailleCase;
+                    if(x>= 0 && x< jeu.getNbLigne() && y>=0 && y<jeu.getNbColonne()){
+                        ((Conway)jeu).naissance(x,y);
+                        nbRestant--;
+                        repaint();
+                    }
+                }
+                else if(nbRestant==0){
+                    removeMouseListener(this);
+                    JOptionPane.showMessageDialog(CanvasConway.this,"Tout les ajouts sont bon!");
+                    
+                }
+            }
+        });
+    }
     /**
      * Remise à jour du canvas suite au changemen du jeu.
      * 
