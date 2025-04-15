@@ -178,8 +178,6 @@ public class Conway extends Grille implements Jeu{
         this.fireChangement();
     }
     
-
-    @Override
     public Jeu copyJeu(){
 
         Conway copy = new Conway(this.regles, this.nbVivant, super.getNbLigne(), super.getNbColonne());

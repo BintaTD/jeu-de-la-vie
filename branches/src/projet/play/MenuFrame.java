@@ -207,7 +207,8 @@ public class MenuFrame  extends JFrame implements ActionListener{
                 }
                 else{ // avec un arbre 
                     if(nbLigne%4 == 0 && nbColonne%4 == 0){ // c'est ok
-                        System.out.println("arbre");
+                        Jeu jeu = new ConwayHashLife(new Regles(), nbCell, nbLigne, nbColonne);
+                        new LancementConway(jeu, jeu.getVersion(), this.radioButtonLigneVisible.isSelected());
                         this.dispose();
                     }
                     else{

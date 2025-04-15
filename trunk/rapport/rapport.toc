@@ -14,5 +14,5 @@
 \contentsline {section}{\numberline {5}Résultats}{10}{section.5}%
 \contentsline {subsection}{\numberline {5.1}Lancement de l'application}{10}{subsection.5.1}%
 \contentsline {subsection}{\numberline {5.2}Rendu visuel de l'application}{10}{subsection.5.2}%
-\contentsline {subsection}{\numberline {5.3}Comparaison de performance}{11}{subsection.5.3}%
-\contentsline {section}{\numberline {6}Conclusion}{11}{section.6}%
+\contentsline {subsection}{\numberline {5.3}Comparaison de performance}{12}{subsection.5.3}%
+\contentsline {section}{\numberline {6}Conclusion}{12}{section.6}%

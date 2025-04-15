@@ -3,16 +3,20 @@ import projet.element.Element;
 import projet.element.Human;
 
 import java.util.Random;
+import java.util.ArrayList;
+import java.util.List;
 
 import projet.rules.Regles;
+import projet.util.*;
 
-public class ConwayHashLife extends Grille{
+public class ConwayHashLife extends Grille implements Jeu {
 
 
     private static final int VERSION = 2;
 
     private Regles regles;
     private int nbVivants;
+    private List<EcouteurModele> ecouteurs;
 
 
 
@@ -21,6 +25,9 @@ public class ConwayHashLife extends Grille{
         super(nbLigne,nbColonne);
         this.regles=regles;
         this.nbVivants=nbVivants;
+
+        this.ecouteurs = new ArrayList<EcouteurModele>();
+        this.naissanceAleatoire(nbVivants);
     }
 
     /**
@@ -33,9 +40,13 @@ public class ConwayHashLife extends Grille{
     }
 
 
-
+    /**
+     * Retourne le nombre d'élément vivantes dans le jeu
+     * 
+     * @return le nombre d'élément vivant 
+     */
     public int getNbVivant()
-    {/*Retourne le nombre de Cases vivantes */
+    {
         return this.nbVivants;
     }
 
@@ -58,7 +69,8 @@ public class ConwayHashLife extends Grille{
      * 
      * vide entierement  la grille
      */
-    public void viderGrille() {
+    @Override
+    public void vider() {
         for (int i = 0; i < this.nbLigne; i++) {
             for (int j = 0; j < this.nbColonne; j++) {
                 this.grille[i][j]=new Human(i+j);
@@ -69,6 +81,7 @@ public class ConwayHashLife extends Grille{
             
         }
         this.nbVivants=0;
+        this.fireChangement();
     }
 
     /**
@@ -115,7 +128,7 @@ public class ConwayHashLife extends Grille{
     /**
      * creer une naissance aléatoire
      * 
-     * creer une naissance aléatoire
+     * @param n le nombre d'éléments à faire naitre 
      */
     public void naissanceAleatoire(int n){
 
@@ -140,6 +153,7 @@ public class ConwayHashLife extends Grille{
             naissance(l, c);
             i++;
         }
+        this.fireChangement();
 
     }
 
@@ -212,7 +226,7 @@ public class ConwayHashLife extends Grille{
 
     /**
      *Fait evoluer la gille à son prochait etat
-     */
+     */@Override
     public void coup()
     {
 
@@ -221,5 +235,36 @@ public class ConwayHashLife extends Grille{
         viderGrille();
         noeudToGrille(arbre,0,0,this.nbLigne);
 
+        this.fireChangement();
+    }
+
+        /**
+     * Ajout d'un Ecouteur dans la liste des ecouteurs
+     * 
+     * @param e un ecouteur
+     */
+    @Override
+    public void ajoutEcouteur(EcouteurModele e){
+        this.ecouteurs.add(e);
+    }
+
+    /**
+     * Retrait d'un Ecouteur dans la liste des ecouteurs 
+     * 
+     * @param e un ecouteur
+     */
+    @Override
+    public void retraitEcouteur(EcouteurModele e){
+        this.ecouteurs.remove(e);
+    }
+
+    /**
+     * Prévuiens tout les ecouteurs qui écoutent le jeu que le jeu à changer
+     * et qu'il faut se mettre à jour 
+     */
+    protected void fireChangement(){
+        for(projet.util.EcouteurModele e : this.ecouteurs){
+            e.modeleMisAJour(this);
+        }
     }
 }
