@@ -206,9 +206,10 @@ Enfin, nous nous interrogerons  sur l'extention du modèle  à d'autres types vo
         \item \textbf{Optimisation via Hashlife}\\ 
              Exploite la structure arborescente des motifs pour accelerer le calcul et les simulations sur le long terme et les grilles de grande taille.
     \end{enumerate}
+
     \subsection{Algorithme naif}\label{sec:naif}
 
-    Dans un premier temps, nous avons décider d'implémenter un algorithme naïf sur notre jeu de Conway. Cette version naïve n'est pas obtimale est devient très couteuse en temps avec une grande grille de jeu.  
+    Dans un premier temps, nous avons décidé d'implémenter un algorithme naïf sur notre jeu de Conway. Cette version naïve n'est pas optimale et devient très coûteuse en temps avec une grande grille de jeu.  
 
     \begin{algorithm}[H]
         \DontPrintSemicolon % Pour ne pas imprimer les ";"
@@ -244,26 +245,26 @@ Enfin, nous nous interrogerons  sur l'extention du modèle  à d'autres types vo
         
     \end{algorithm}
 
-    Au début de cette Algorithme \ref{algoConwayNaif}, nous commençons par définir deux variables, \textit{copyGrille} et \textit{compteur}. 
+    Au début de cet Algorithme \ref{algoConwayNaif}, nous commençons par définir deux variables, \textit{copyGrille} et \textit{compteur}. 
     \textit{copyGrille} est une copie de la grille de notre objet, nous devons impérativement faire une copie pour que nos modifications ne se 
     face pas sur la grille de nos calculs. L'autre variable, \textit{compteur} nous servira de compteur pour savoir où nous nous situons dans la 
     grille.
 
-    A la ligne 3 et 4, nous faisons une double boucle pour pouvoir parcourir l'inétgramité de notre grille. 
+    A la ligne 3 et 4, nous faisons une double boucle pour pouvoir parcourir l'intégralité de notre grille. 
     Notre grille est un tableau de tableau possèdant des éléments de type \textbf{Element}.
 
     La ligne 5 marque le début des calculs sur chaque élément. Nous commençons par calculer le nombre de voisins de
-    l'élément avec la méthode \textit{nbVoisins} définie dans la class \textbf{Grille}. Cette méthode prend la coordonnée \textit{i} et 
-    \textit{j} d'un élément et retourne sont nombre de voisins compris entre 0 et 8.
+    l'élément avec la méthode \textit{nbVoisins} définie dans la classe \textbf{Grille}. Cette méthode prend la coordonnée \textit{i} et 
+    \textit{j} d'un élément et retourne son nombre de voisins compris entre 0 et 8.
 
     A la ligne 6, nous stockons dans \textit{futurEtat} la valeur de l'évolution de l'élément. Pour déterminer cette valeur, 
-    nous appelons la méthodes \textit{evolution} de la régle de notre jeu. Cette méthode prend en paramètre le nombre de voisins 
+    nous appelons la méthode \textit{evolution} de la règle de notre jeu. Cette méthode prend en paramètre le nombre de voisins 
     de notre élément et son état. \textit{futurEtat} aura donc une valeur comprise entre 0 et 2.
 
     De la ligne 7 à la ligne 11, nous analysons et appliquons le résultat sur notre copie de la grille. 
-    Si \textit{futurEtat} est égal à 1 alors l'élément naît. Pour celà, à la ligne 8, nous appelons la méthodes \textit{changementEtat} de la 
+    Si \textit{futurEtat} est égal à 1 alors l'élément naît. Pour cela, à la ligne 8, nous appelons la méthode \textit{changementEtat} de la 
     classe \textbf{Grille} pour que l'état de l'élément passe de false à true. Si \textit{futurEtat} est égal à 2 alors l'élément meurt. Nous appelons 
-    alors la même méthodes qu'à la ligne 8. Cette fois l'état de l'élément passe de true à false.
+    alors la même méthode qu'à la ligne 8. Cette fois l'état de l'élément passe de true à false.
 
     A la fin de cette analyse, à la ligne 12, nous incrémentons le compteur de 1.\textit{copyGrille}, \textit{compteur}
 
@@ -406,8 +407,8 @@ Enfin, nous nous interrogerons  sur l'extention du modèle  à d'autres types vo
 
     
 \section{Architecture du code}\label{sec:archi}
-    Pour travailler sur ce projet et pouvoir rendre un rendu graphique, nous avons décidé de nous tourner vers une architecture MVC (Modéle Vue Controleur). 
-    L'architecture MVC est une architecture qui sépare le modéle, ici notre jeu de Conway, de son affichage. Ce n'est pas le jeu qui géré son affichage 
+    Pour travailler sur ce projet et pouvoir rendre un rendu graphique, nous avons décidé de nous tourner vers une architecture MVC (Modèle Vue Contrôleur). 
+    L'architecture MVC est une architecture qui sépare le modèle, ici notre jeu de Conway, de son affichage. Ce n'est pas le jeu qui gère son affichage 
     mais une autre ou plusieurs autres classes.
     
     Dans un premier temps, nous allons voir la structure autour du jeu de Conway puis nous verrons ensuite sa place dans cette architecture pour lui permettre 
@@ -423,26 +424,26 @@ Enfin, nous nous interrogerons  sur l'extention du modèle  à d'autres types vo
 
     Dans cette Figure \ref{archiCodeModeleConway}, nous pouvons voir la structure de notre code.
 
-    Nous avons \textbf{Conway} et \textbf{ConwayHashLife} qui sont nos deux class de jeu. La première avec l'algorithme naïf et la seconde avec le 
-    modèle des arbres. Ces deux classes possèdes une \textit{regle} qui est un objet de type \textbf{Regles} qui nous permet de déterminer
-    le comportement à adopter lors d'un coup (voir la section \ref{sec:naif} pour le'explication d'un coup).  
+    Nous avons \textbf{Conway} et \textbf{ConwayHashLife} qui sont nos deux classes de jeu. La première avec l'algorithme naïf et la seconde avec le 
+    modèle des arbres. Ces deux classes possèdent une \textit{regle} qui est un objet de type \textbf{Regles} qui nous permet de déterminer
+    le comportement à adopter lors d'un coup (voir la section \ref{sec:naif} pour l'explication d'un coup).  
 
-    Nous deux classes de jeu hérite également de la class \textbf{Grille}. Chaque jeu malgrès sa manière de stocker les valeurs à un lien très étroit avec
+    Nous deux classes de jeu héritent également de la classe \textbf{Grille}. Chaque jeu malgré sa manière de stocker les valeurs à un lien très étroit avec
     une grille. 
 
-    Une \textbf{Grille} est définie par des méthodes qui sont indispençable pour notre jeu. Nous avons la méthode \textit{nbVoisins} qui calcul le 
-    nombre de voisins d'une cellules données. Nous piuvons également faire une copie de notre grille avec la méthode \textit{copy} qui créer une nouvelle 
-    grille avec de nouveaux éléments aillant les mêmes valeurs. Pour finir,nous avons \textit{bornRandomly} qui effectue des naissances aléatoire dans 
+    Une \textbf{Grille} est définie par des méthodes qui sont indispensables pour notre jeu. Nous avons la méthode \textit{nbVoisins} qui calcule le 
+    nombre de voisins d'une cellule donnée. Nous pouvons également faire une copie de notre grille avec la méthode \textit{copy} qui crée une nouvelle 
+    grille avec de nouveaux éléments ayant les mêmes valeurs. Pour finir, nous avons \textit{bornRandomly} qui effectue des naissances aléatoires dans 
     la grille.
 
-    Cette grille est remplie d'humain de type \textbf{Human} qui sont des objets qui hérite directement de la class \textbf{Element}. Un élément possède 
+    Cette grille est remplie d'humains de type \textbf{Human} qui sont des objets qui héritent directement de la classe \textbf{Element}. Un élément possède 
     une \textit{couleur} et une \textit{position}. La \textit{couleur} sert lors de l'affichage du jeu et la \textit{position} est tout simplement la 
-    positionn de l'élément danns la grille. La classe \textbf{Element} redéfini également la méthode \textit{equals} pour permettre aux éléments de se 
+    positionn de l'élément dans la grille. La classe \textbf{Element} redéfinit également la méthode \textit{equals} pour permettre aux éléments de se 
     comparer selon leur position dans la grille.
 
-    Pour finir cette partie de la conception, nos deux classes de jeu \textbf{Conway} et \textbf{ConwayHashLife} implémente l'interface \textbf{Jeu}.
-    Cette interface défini une nombre de méthodes obligatoire pour posséder le type \textbf{Jeu}. Dans ses méthodes, nous avons bien évidement \textit{coup}
-    qui permet de jouer un coup mais aussi \textit{getNbLigne} et \textit{getNbColonne} pour connaître la dimention de la grille.
+    Pour finir cette partie de la conception, nos deux classes de jeu \textbf{Conway} et \textbf{ConwayHashLife} implémentent l'interface \textbf{Jeu}.
+    Cette interface définit un nombre de méthodes obligatoires pour posséder le type \textbf{Jeu}. Dans ses méthodes, nous avons bien évidemment \textit{coup}
+    qui permet de jouer un coup mais aussi \textit{getNbLigne} et \textit{getNbColonne} pour connaître la dimension de la grille.
 
 
     \subsection{Structure de l'affichage}\label{sec:structMVC}
@@ -455,27 +456,27 @@ Enfin, nous nous interrogerons  sur l'extention du modèle  à d'autres types vo
 
     La Figure~\ref{archiCodeMVCConway} montre de façon simplifiée la structure de notre projet avec l'architecture MVC.
 
-    Sur cette figure, nous n'avons que \textbf{Conway} comme classe mais nous pouvons voir que toute les classes qui implémentent l'interface \textbf{Jeu}
-    sont aussi de type \textbf{ModeleEcoutable}. Ce qui inclu, comme le montre la Figure~\ref{archiCodeModeleConway}, que \textbf{ConwayHashLife} suit la 
+    Sur cette figure, nous n'avons que \textbf{Conway} comme classe mais nous pouvons voir que toutes les classes qui implémentent l'interface \textbf{Jeu}
+    sont aussi de type \textbf{ModeleEcoutable}. Ce qui inclut, comme le montre la Figure~\ref{archiCodeModeleConway}, que \textbf{ConwayHashLife} suit la 
     même architecture. 
 
     La structure MVC réside autour des interfaces \textbf{ModeleEcoutable} et \textbf{EcouteurModele}. \textbf{ModeleEcoutable} sera implémentée par le 
-    modéle, ça sera nos \textbf{Jeu} pour notre cas, pour que ces derniers puissent informer des ecouteurs lors de leur changements. Les écouteurs qui
-    implémenterons \textbf{EcouteurModele} devront se mettre à jour, le plus souvent en se rédessinant, une fois qu'ils seront informé d'un changement.
+    modèle, ça sera nos \textbf{Jeu} pour notre cas, pour que ces derniers puissent informer des écouteurs lors de leurs changements. Les écouteurs qui
+    implémenterons \textbf{EcouteurModele} devront se mettre à jour, le plus souvent en se redessinant, une fois qu'ils seront informés d'un changement.
 
     Sur notre figure, nous voyons que la classe \textbf{CanvasConway} hérite directement de la classe \textbf{Canvas} qui fait partie de la bibliothèque 
     graphique swing de Java. \textbf{CanvasConway} implémente deux interfaces, \textbf{EcouteurModele} pour faire suivre l'architecture MVC et 
     \textbf{CanvasAffichable} pour permettre à notre application de gérer son insertion. La classe \textbf{CanvasConway} est la partie Vue de l'architecture MVC.
 
-    Pour la partie Controleur, nous avons les classes à droite de la Figure~\ref{archiCodeMVCConway} qui hérite de la classe \textbf{JButton} qui est aussi une classe 
-    de la bibliothèque graphique de Java. La classe \textbf{ButtonCoupConway} appel la méthode \textit{coup} de la classe \textbf{Conway}. Quand à la classe 
-    \textbf{ButtonViderConway}, elle appel la méthode \textit{vider} toujours de la classe \textbf{Conway}. Ces deux méthodes, \textit{coup} et \textit{vider} donnerons 
-    l'informations à toute les classes qui les écoutent qu'il y a eu un changement et qu'une mise à jour est nécessaire.  
+    Pour la partie Contrôleur, nous avons les classes à droite de la Figure~\ref{archiCodeMVCConway} qui hérite de la classe \textbf{JButton} qui est aussi une classe 
+    de la bibliothèque graphique de Java. La classe \textbf{ButtonCoupConway} appelle la méthode \textit{coup} de la classe \textbf{Conway}. Quand à la classe 
+    \textbf{ButtonViderConway}, elle appelle la méthode \textit{vider} toujours de la classe \textbf{Conway}. Ces deux méthodes, \textit{coup} et \textit{vider} donneront 
+    l'informations à toutes les classes qui les écoutent qu'il y a eu un changement et qu'une mise à jour est nécessaire.  
 
 
     \subsection{Structure des paquetages}
 
-    En Java, nous rangeons nos classes dans des dossiers que nous appelons paquetages. Nous avons donc organiser notre code dans différents paquetages que la Figure~\ref{archiPackage} 
+    En Java, nous rangeons nos classes dans des dossiers que nous appelons paquetages. Nous avons donc organisé notre code dans différents paquetages que la Figure~\ref{archiPackage} 
     modélise.
 
     \begin{figure}[h!] 
@@ -484,22 +485,22 @@ Enfin, nous nous interrogerons  sur l'extention du modèle  à d'autres types vo
         \caption{\label{archiPackage} Architecture des paquetages du jeu} 
     \end{figure}
 
-    Au centre de cette figure, nous avons le paquetages \textit{game} qui regroupe tout notre modéle de jeu. Nous y retrouvons les classes \textbf{Conway} et \textbf{ConwayHashLife} 
+    Au centre de cette figure, nous avons le paquetage \textit{game} qui regroupe tout notre modèle de jeu. Nous y retrouvons les classes \textbf{Conway} et \textbf{ConwayHashLife} 
     mais aussi l'interface \textbf{Jeu}.
 
     Comme vu dans la Figure~\ref{archiCodeModeleConway}, les jeux de la vie suivent une règle qui se trouve dans le paquetage \textit{regles}. Nos jeux sont aussi remplis 
     d'humain qui sont aussi, pour rappel, des éléments de type \textbf{Element}. \textbf{Human} et \textbf{Element} sont regroupés dans le paquetage \textit{element}.
 
     Pour faire l'affichage mais aussi pouvoir faire des actions sur notre jeu, nous avons créé le paquetage \textit{affichage} qui comporte les classes de type \textbf{JButton} et 
-    \textbf{CanvasAffichable}. La classe \textbf{LancementConway} est le point d'entré de ce paquetage et se charge de lancer l'application graphique.
+    \textbf{CanvasAffichable}. La classe \textbf{LancementConway} est le point d'entrée de ce paquetage et se charge de lancer l'application graphique.
 
-    Comme expliqué dans la section~\ref{sec:structMVC}, notre application à besoin de classes pour appliquer l'architecture MVC. Ces deux classes, \textbf{ModeleEcoutable} et 
+    Comme expliqué dans la section~\ref{sec:structMVC}, notre application a besoin de classes pour appliquer l'architecture MVC. Ces deux classes, \textbf{ModeleEcoutable} et 
     \textbf{EcouteurModele} sont dans le paquetage \textit{util}.
 
     Le paquetage \textit{test} est le dossier où se trouve notre code qui se charge de tester le bon fonctionnement de notre jeu. La classe \textbf{TestLancement} permet de lancer
-    une batterie de test sur notre code.
+    une batterie de tests sur notre code.
     
-    Pour finir, le paquetage \textit{play} est le dossier qui éberge le point d'acccès de notre application. La classe \textbf{MenuFrame} permet de lancer une fenêtre de dialogue 
+    Pour finir, le paquetage \textit{play} est le dossier qui héberge le point d'accès de notre application. La classe \textbf{MenuFrame} permet de lancer une fenêtre de dialogue 
     avec l'utilisateur pour lui permettre de lancer une partie.
 
 
@@ -510,7 +511,7 @@ Enfin, nous nous interrogerons  sur l'extention du modèle  à d'autres types vo
     Pour pouvoir lancer notre application, il faut se situer dans le répertoire branches de notre répertoire git. Une fois au bon endroit, plusieurs options s'offrent à vous.
 
     \begin{itemize}
-        \item \texttt{ant compile} va vour permettre de compiler le code pour pouvoir l'éxécuter par la suite.
+        \item \texttt{ant compile} va vous permettre de compiler le code pour pouvoir l'exécuter par la suite.
         \item \texttt{ant play} va vous permettre de lancer le menu de départ pour lancer une partie du jeu de la vie.
         \item \texttt{ant test} permet de lancer des tests sur notre jeu pour savoir s'il fonctionne bien.
     \end{itemize}
@@ -519,7 +520,7 @@ Enfin, nous nous interrogerons  sur l'extention du modèle  à d'autres types vo
     \subsection{Rendu visuel de l'application}
 
     Nous avons conçu notre application pour que l'utilisateur puisse l'utiliser avec une interface simple et compréhensible. Lors du lancement de notre application, comme expliqué dans 
-    la Section~\ref{sec:lancement}, nous voyons apparaitre la fenêtre que nous voyons dans le Figure~\ref{renduMenu}.
+    la Section~\ref{sec:lancement}, nous voyons apparaître la fenêtre que nous voyons dans le Figure~\ref{renduMenu}.
 
     \begin{figure}[h!] 
         \centering
@@ -528,9 +529,9 @@ Enfin, nous nous interrogerons  sur l'extention du modèle  à d'autres types vo
     \end{figure}
 
     Dans cette fenêtre, nous demandons à l'utilisateur la taille de sa grille en lui faisant remplir les champs nombre de lignes et nombre de colonnes.
-    Nous demandons également le nombre d'éléments vivant au lancement. Ce nombre peut être 0 mais le champs doit être rempli avec cette valeur. Le renseignement suivant 
-    est pour la façon de stocker le jeu, en grille ou en arbre. Pour finir, le dernier renseignement est pûrement esthétique et demande si l'utilisateur s'il veut que ses 
-    éléments soit séparé par des lignes.
+    Nous demandons également le nombre d'éléments vivants au lancement. Ce nombre peut être 0 mais le champ doit être rempli avec cette valeur. Le renseignement suivant 
+    est pour la façon de stocker le jeu, en grille ou en arbre. Pour finir, le dernier renseignement est purement esthétique et demande si l'utilisateur veut que ses 
+    éléments soient séparés par des lignes.
 
     \begin{figure}[H]
         \centering
@@ -547,18 +548,18 @@ Enfin, nous nous interrogerons  sur l'extention du modèle  à d'autres types vo
         \end{minipage}
     \end{figure}
 
-    Dans cette Figure~\ref{renduAffichage}, nous avons l'affichage du joueur selon ses paramètres et ses paramètres esthétique. Cette affichage est mis à jour en temps réel dès 
+    Dans cette Figure~\ref{renduAffichage}, nous avons l'affichage du joueur selon ses paramètres et ses paramètres esthétiques. Cet affichage est mis à jour en temps réel dès 
     qu'une modification au jeu est faite. 
 
-    Pour commander le jeu et pouvoir lancer des coups, il faut utiliser la fenêtre de commandes que nous voyons dans la Figure~\ref{renduCommandes}. Le boutons coup de cette 
-    fenêtre nous permet de lancer un coup et unique coup sur le jeu. Bien évidement, l'utilisateur peut appuyer autant de fois qu'il le veut sur ce bouton pour faire autant de coup
-    qu'il désire. Mais pour faire des coups et laisser tourner le jeux en pleine autonomie, c'est avec le bouton lancer en vert qu'il faudra procéder. En appyuant dessus, ce dernier 
-    changera de couleur pour informer qu'il est enclanché et lancera des coups successif jusqu'à ce que l'utilisateur décide de recliquer dessus pour l'arrêter.
+    Pour commander le jeu et pouvoir lancer des coups, il faut utiliser la fenêtre de commandes que nous voyons dans la Figure~\ref{renduCommandes}. Le bouton coup de cette 
+    fenêtre nous permet de lancer un unique coup sur le jeu. Bien évidemment, l'utilisateur peut appuyer autant de fois qu'il le veut sur ce bouton pour faire autant de coups
+    qu'il désire. Mais pour faire des coups et laisser tourner le jeu en pleine autonomie, c'est avec le bouton lancer en vert qu'il faudra procéder. En appuyant dessus, ce dernier 
+    changera de couleur pour informer qu'il est enclenché et lancera des coups successifs jusqu'à ce que l'utilisateur décide de recliquer dessus pour l'arrêter.
     
     Le bouton fermer sert à fermer le jeu. Il ferme les fenêtres mais aussi quitte le jeu.
 
-    Le bouton vider sert lui à vider le jeu de tout ses humains vivants et donne une grille complétement vide. L'utilisateur peut ensuite cliquer sur le bouton ajout
-    pour voir la fenêtre visible dans le Figure~\ref{renduAjout} apparaitre.
+    Le bouton vider sert lui à vider le jeu de tous ses humains vivants et donne une grille complètement vide. L'utilisateur peut ensuite cliquer sur le bouton ajout
+    pour voir la fenêtre visible dans le Figure~\ref{renduAjout} apparaître.
 
     \begin{figure}[H]
         \centering
@@ -575,13 +576,13 @@ Enfin, nous nous interrogerons  sur l'extention du modèle  à d'autres types vo
         \end{minipage}
     \end{figure}
 
-    Cette fenêtre d'ajout demander à l'utilisateur le nombre d'élément qu'il veut ajouter et la façon dont il veut le faire, aléatoirement ou manuellement. Pour valider son choix, 
+    Cette fenêtre d'ajout demande à l'utilisateur le nombre d'éléments qu'il veut ajouter et la façon dont il veut le faire, aléatoirement ou manuellement. Pour valider son choix, 
     il suffit d'appuyer sur le bouton valider ou de fermer la fenêtre si aucun ajout ne veut être fait. Si l'utilisateur décide de le faire aléatoirement, alors la fenêtre se ferme
     et le nombre d'éléments décidé apparaît dans la fenêtre d'affichage qui est pour rappel la Figure~\ref{renduAffichage}.
     
-    L'utilisateur peut également décider dans la fenêtre de commande (Figure~\ref{renduCommandes}) de vouloir avoir des informations sur le jeu. Pour celà, il lui de cliquer 
-    sur le bouton info et la fenêtre d'information visible dans le Figure~\ref{renduInfo} apparaitra. Cette fenêtre permet de savoir le nombre d'élément vivant dans le jeu et 
-    est également mis à jour en temps réelle. 
+    L'utilisateur peut également décider dans la fenêtre de commande (Figure~\ref{renduCommandes}) de vouloir avoir des informations sur le jeu. Pour cela, il lui suffit de cliquer 
+    sur le bouton info et la fenêtre d'information visible dans le Figure~\ref{renduInfo} apparaîtra. Cette fenêtre permet de savoir le nombre d'éléments vivants dans le jeu et 
+    est également mis à jour en temps réel. 
 
     \subsection{Comparaison de performance}
         
