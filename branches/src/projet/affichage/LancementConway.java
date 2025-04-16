@@ -3,9 +3,7 @@ package projet.affichage;
 import java.awt.*;
 
 import projet.game.Jeu;
-import projet.rules.*;
-import projet.affichage.canvas.CanvasAffichable;
-import projet.affichage.canvas.CanvasConway;
+import projet.affichage.canvas.*;
 import projet.affichage.frame.*;
 
 /**
@@ -23,9 +21,9 @@ public class LancementConway {
      */
     public LancementConway(Jeu jeu, int version, boolean visibiliteLigne){
         // Création du canvas avec tests de la version
-        // version = 1 => avec une grille 
+        // version = 1 => avec une grille Mais 
         // version = 2 => avec un arbre
-        CanvasAffichable canvas = null;
+        CanvasConway canvas = null;
         if(version == 1){
             canvas = new CanvasConway(jeu, visibiliteLigne);
         }
@@ -38,7 +36,7 @@ public class LancementConway {
         new FrameConway(canvas);
 
         // Création de la Frame de commande 
-        new FrameCommande(jeu,(CanvasConway)canvas);
+        new FrameCommande(jeu,canvas);
 
     }
 }

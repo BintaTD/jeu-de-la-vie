@@ -22,7 +22,7 @@ public class FrameConway extends JFrame{
      * 
      * @param canvas le canvas du jeu de Conway
      */
-    public FrameConway(CanvasAffichable canvas){
+    public FrameConway(CanvasConway canvas){
         super(FrameConway.NAME);
 
         // Dimentionnage de la Frame en fonction du canvas
