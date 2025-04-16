@@ -51,7 +51,7 @@
 </target>
 
 <target name="packaging" depends="compile">
-	<jar jarfile="jeu.jar" basedir="${projet.bin.dir}" manifest="${basedir}/Manifest.txt"/>
+	<jar jarfile="jeux.jar" basedir="${projet.bin.dir}" manifest="${basedir}/Manifest.txt"/>
 </target>
 
 </project>
