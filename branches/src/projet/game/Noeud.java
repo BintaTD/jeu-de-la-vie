@@ -136,7 +136,6 @@ public class Noeud{
             }
             else{
                 Noeud res= petitNoeud();
-                voirNoeud(res);
                 return res;
             }
                 
@@ -218,7 +217,7 @@ public class Noeud{
     
 
 
-    voirGrille(miniGrille,4,4);
+    
 
 
     // Calculer la prochaine génération pour la zone centrale 4x4
@@ -250,7 +249,6 @@ public class Noeud{
         
     }
 
-    voirGrille(nextGen,4,4);
 
     Noeud res = new Noeud(
         new Noeud(new Noeud(nextGen[0][0]), new Noeud(nextGen[0][1]),
@@ -337,7 +335,9 @@ public class Noeud{
 
 
 
-
+    public Noeud coupHashLife(){
+        return evolution();
+    }
    
 
     /**

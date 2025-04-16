@@ -231,9 +231,9 @@ public class ConwayHashLife extends Grille implements Jeu {
     {
 
         Noeud arbre= grilleToNoeud(0,0,this.nbLigne);
-        arbre =arbre.coupHashLife();
+        Noeud arbremodif =arbre.coupHashLife();
         viderGrille();
-        noeudToGrille(arbre,0,0,this.nbLigne);
+        noeudToGrille(arbremodif,0,0,this.nbLigne);
 
         this.fireChangement();
     }

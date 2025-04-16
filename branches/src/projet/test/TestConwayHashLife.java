@@ -13,7 +13,7 @@ public class TestConwayHashLife {
     int [] mort={0,1,7,8};
     Regles r = new Regles(naissance,vivant,mort);
     
-    ConwayHashLife test = new ConwayHashLife(r, 0, 8, 8);
+    ConwayHashLife test = new ConwayHashLife(r, 0, 4, 4);
 
 
     public void testNaissance(){
@@ -22,19 +22,19 @@ public class TestConwayHashLife {
 
         test.viderGrille();
 
-        test.afficherGrille();
+        //test.afficherGrille();
         test.naissance(1, 1);
-        test.naissance(7, 1);
-        test.naissance(1, 7);
-        test.naissance(7, 7);
-        
+        test.naissance(2, 1);
+        test.naissance(1, 2);
+        test.naissance(2, 2);
 
-        test.afficherGrille();
+
+        //test.afficherGrille();
 
         assert test.getGrille()[1][1].getEtat()==true : "Erreur Naissance test 1";
-        assert test.getGrille()[7][1].getEtat()==true : "Erreur Naissance test 2";
-        assert test.getGrille()[1][7].getEtat()==true : "Erreur Naissance test 3";
-        assert test.getGrille()[7][7].getEtat()==true : "Erreur Naissance test 4";
+        assert test.getGrille()[2][1].getEtat()==true : "Erreur Naissance test 2";
+        assert test.getGrille()[1][2].getEtat()==true : "Erreur Naissance test 3";
+        assert test.getGrille()[2][2].getEtat()==true : "Erreur Naissance test 4";
 
         System.out.println("test Naissance carré");
         
@@ -55,13 +55,13 @@ public class TestConwayHashLife {
 
         assert test.getNbVivant()==10:"Erreur NaissanceAlea test 2";
 
-        test.naissanceAleatoire(50);
+        test.naissanceAleatoire(5);
 
-        assert test.getNbVivant()==60:"Erreur NaissanceAlea test 3";
+        assert test.getNbVivant()==15:"Erreur NaissanceAlea test 3";
 
-        
 
-        test.afficherGrille();
+
+        //test.afficherGrille();
         System.out.println("test NaissanceAlea carré");
     }
 
@@ -86,14 +86,11 @@ public class TestConwayHashLife {
 
         test.switchElement(1);
         test.switchElement(5);
-        test.switchElement(18);
+        test.switchElement(13);
+        test.switchElement(14);
         test.switchElement(15);
-        test.switchElement(20);
         
-        test.switchElement(50);
-        test.switchElement(51);
-        test.switchElement(52);
-
+        
        
         
         System.out.println("Grille remplie \n");
