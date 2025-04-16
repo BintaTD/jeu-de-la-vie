@@ -209,7 +209,8 @@ Enfin, nous nous interrogerons  sur l'extention du modèle  à d'autres types vo
 
     \subsection{Algorithme naif}\label{sec:naif}
 
-    Dans un premier temps, nous avons décidé d'implémenter un algorithme naïf sur notre jeu de Conway. Cette version naïve n'est pas optimale et devient très coûteuse en temps avec une grande grille de jeu.  
+    Dans un premier temps, nous avons décidé d'implémenter un algorithme naïf sur notre jeu de Conway. Cette version naïve n'est pas optimale et 
+    devient très coûteuse en temps avec une grande grille de jeu.  
 
     \begin{algorithm}[H]
         \DontPrintSemicolon % Pour ne pas imprimer les ";"
@@ -246,8 +247,8 @@ Enfin, nous nous interrogerons  sur l'extention du modèle  à d'autres types vo
     \end{algorithm}
 
     Au début de cet Algorithme \ref{algoConwayNaif}, nous commençons par définir deux variables, \textit{copyGrille} et \textit{compteur}. 
-    \textit{copyGrille} est une copie de la grille de notre objet, nous devons impérativement faire une copie pour que nos modifications ne se 
-    face pas sur la grille de nos calculs. L'autre variable, \textit{compteur} nous servira de compteur pour savoir où nous nous situons dans la 
+    \textit{copyGrille} est une copie de la grille de notre objet. Nous devons impérativement faire une copie pour que nos modifications ne se 
+    face pas sur la grille de nos calculs. L'autre variable, \textit{compteur}, nous servira de compteur pour savoir où nous nous situons dans la 
     grille.
 
     A la ligne 3 et 4, nous faisons une double boucle pour pouvoir parcourir l'intégralité de notre grille. 
@@ -412,7 +413,7 @@ Enfin, nous nous interrogerons  sur l'extention du modèle  à d'autres types vo
     mais une autre ou plusieurs autres classes.
     
     Dans un premier temps, nous allons voir la structure autour du jeu de Conway puis nous verrons ensuite sa place dans cette architecture pour lui permettre 
-    d'être au centre d'une application fonctionnelle.
+    d'être au centre d'une application fonctionnelle. Pour finir, nous verrons comment toutes ces classes sont rangées en paquetage.
 
     \subsection{Structure du jeu}
 
@@ -428,7 +429,7 @@ Enfin, nous nous interrogerons  sur l'extention du modèle  à d'autres types vo
     modèle des arbres. Ces deux classes possèdent une \textit{regle} qui est un objet de type \textbf{Regles} qui nous permet de déterminer
     le comportement à adopter lors d'un coup (voir la section \ref{sec:naif} pour l'explication d'un coup).  
 
-    Nous deux classes de jeu héritent également de la classe \textbf{Grille}. Chaque jeu malgré sa manière de stocker les valeurs à un lien très étroit avec
+    Nous deux classes de jeu héritent également de la classe \textbf{Grille}. Chaque jeu, malgré sa manière de stocker les valeurs, à un lien très étroit avec
     une grille. 
 
     Une \textbf{Grille} est définie par des méthodes qui sont indispensables pour notre jeu. Nous avons la méthode \textit{nbVoisins} qui calcule le 
@@ -461,16 +462,16 @@ Enfin, nous nous interrogerons  sur l'extention du modèle  à d'autres types vo
     même architecture. 
 
     La structure MVC réside autour des interfaces \textbf{ModeleEcoutable} et \textbf{EcouteurModele}. \textbf{ModeleEcoutable} sera implémentée par le 
-    modèle, ça sera nos \textbf{Jeu} pour notre cas, pour que ces derniers puissent informer des écouteurs lors de leurs changements. Les écouteurs qui
-    implémenterons \textbf{EcouteurModele} devront se mettre à jour, le plus souvent en se redessinant, une fois qu'ils seront informés d'un changement.
+    modèle, ça sera nos \textbf{Jeu} pour notre cas, pour que ces derniers puissent informer des écouteurs lors de leurs changements. Les écouteurs, qui
+    implémenterons \textbf{EcouteurModele}, devront se mettre à jour, le plus souvent en se redessinant, une fois qu'ils seront informés d'un changement.
 
     Sur notre figure, nous voyons que la classe \textbf{CanvasConway} hérite directement de la classe \textbf{Canvas} qui fait partie de la bibliothèque 
     graphique swing de Java. \textbf{CanvasConway} implémente deux interfaces, \textbf{EcouteurModele} pour faire suivre l'architecture MVC et 
     \textbf{CanvasAffichable} pour permettre à notre application de gérer son insertion. La classe \textbf{CanvasConway} est la partie Vue de l'architecture MVC.
 
-    Pour la partie Contrôleur, nous avons les classes à droite de la Figure~\ref{archiCodeMVCConway} qui hérite de la classe \textbf{JButton} qui est aussi une classe 
-    de la bibliothèque graphique de Java. La classe \textbf{ButtonCoupConway} appelle la méthode \textit{coup} de la classe \textbf{Conway}. Quand à la classe 
-    \textbf{ButtonViderConway}, elle appelle la méthode \textit{vider} toujours de la classe \textbf{Conway}. Ces deux méthodes, \textit{coup} et \textit{vider} donneront 
+    Pour la partie Contrôleur, nous avons les classes à droite de la Figure~\ref{archiCodeMVCConway} qui hérite de la classe \textbf{JButton}. La classe \textbf{JButton}  est aussi *
+    une classe de la bibliothèque graphique de Java. La classe \textbf{ButtonCoupConway} appelle la méthode \textit{coup} de la classe \textbf{Conway}. Quand à la classe 
+    \textbf{ButtonViderConway}, elle appelle la méthode \textit{vider}, toujours de la classe \textbf{Conway}. Ces deux méthodes, \textit{coup} et \textit{vider} donneront 
     l'informations à toutes les classes qui les écoutent qu'il y a eu un changement et qu'une mise à jour est nécessaire.  
 
 
@@ -500,20 +501,20 @@ Enfin, nous nous interrogerons  sur l'extention du modèle  à d'autres types vo
     Le paquetage \textit{test} est le dossier où se trouve notre code qui se charge de tester le bon fonctionnement de notre jeu. La classe \textbf{TestLancement} permet de lancer
     une batterie de tests sur notre code.
     
-    Pour finir, le paquetage \textit{play} est le dossier qui héberge le point d'accès de notre application. La classe \textbf{MenuFrame} permet de lancer une fenêtre de dialogue 
-    avec l'utilisateur pour lui permettre de lancer une partie.
+    Pour finir, le paquetage \textit{play} est le dossier qui héberge le point d'accès de notre application. La classe \textbf{MenuFrame} lance une fenêtre de dialogue 
+    avec l'utilisateur pour lui permettre de commencer une partie.
 
 
 \section{Résultats}
 
     \subsection{Lancement de l'application}\label{sec:lancement}
 
-    Pour pouvoir lancer notre application, il faut se situer dans le répertoire branches de notre répertoire git. Une fois au bon endroit, plusieurs options s'offrent à vous.
+    Pour pouvoir lancer notre application, il faut se situer dans le répertoire branches de notre répertoire git. Une fois au bon endroit, plusieurs options s'offrent à vous :
 
     \begin{itemize}
         \item \texttt{ant compile} va vous permettre de compiler le code pour pouvoir l'exécuter par la suite.
         \item \texttt{ant play} va vous permettre de lancer le menu de départ pour lancer une partie du jeu de la vie.
-        \item \texttt{ant test} permet de lancer des tests sur notre jeu pour savoir s'il fonctionne bien.
+        \item \texttt{ant test} permet de lancer des tests sur notre jeu.
     \end{itemize}
 
 
@@ -530,7 +531,7 @@ Enfin, nous nous interrogerons  sur l'extention du modèle  à d'autres types vo
 
     Dans cette fenêtre, nous demandons à l'utilisateur la taille de sa grille en lui faisant remplir les champs nombre de lignes et nombre de colonnes.
     Nous demandons également le nombre d'éléments vivants au lancement. Ce nombre peut être 0 mais le champ doit être rempli avec cette valeur. Le renseignement suivant 
-    est pour la façon de stocker le jeu, en grille ou en arbre. Pour finir, le dernier renseignement est purement esthétique et demande si l'utilisateur veut que ses 
+    est pour déterminer la façon dont le jeu sera stocké, en grille ou en arbre. Pour finir, le dernier renseignement est purement esthétique et demande si l'utilisateur veut que ses 
     éléments soient séparés par des lignes.
 
     \begin{figure}[H]
@@ -548,15 +549,15 @@ Enfin, nous nous interrogerons  sur l'extention du modèle  à d'autres types vo
         \end{minipage}
     \end{figure}
 
-    Dans cette Figure~\ref{renduAffichage}, nous avons l'affichage du joueur selon ses paramètres et ses paramètres esthétiques. Cet affichage est mis à jour en temps réel dès 
-    qu'une modification au jeu est faite. 
+    Dans cette Figure~\ref{renduAffichage}, nous avons l'affichage du joueur selon ses paramètres de jeu et ses paramètres esthétiques. Cet affichage est mis à jour en temps réel dès 
+    qu'une modification sur le jeu est faite. 
 
     Pour commander le jeu et pouvoir lancer des coups, il faut utiliser la fenêtre de commandes que nous voyons dans la Figure~\ref{renduCommandes}. Le bouton coup de cette 
     fenêtre nous permet de lancer un unique coup sur le jeu. Bien évidemment, l'utilisateur peut appuyer autant de fois qu'il le veut sur ce bouton pour faire autant de coups
-    qu'il désire. Mais pour faire des coups et laisser tourner le jeu en pleine autonomie, c'est avec le bouton lancer en vert qu'il faudra procéder. En appuyant dessus, ce dernier 
+    qu'il le désire. Mais pour faire des coups et laisser tourner le jeu en pleine autonomie, c'est avec le bouton lancer en vert qu'il faudra procéder. En appuyant dessus, ce dernier 
     changera de couleur pour informer qu'il est enclenché et lancera des coups successifs jusqu'à ce que l'utilisateur décide de recliquer dessus pour l'arrêter.
     
-    Le bouton fermer sert à fermer le jeu. Il ferme les fenêtres mais aussi quitte le jeu.
+    Le bouton fermer sert à fermer le jeu. Il ferme toutes les fenêtres mais aussi quitte le jeu.
 
     Le bouton vider sert lui à vider le jeu de tous ses humains vivants et donne une grille complètement vide. L'utilisateur peut ensuite cliquer sur le bouton ajout
     pour voir la fenêtre visible dans le Figure~\ref{renduAjout} apparaître.
