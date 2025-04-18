@@ -106,34 +106,6 @@ Le jeu répose sur trois règles fondamentales:
     \item Elle meurt par supopulation (nombre de voisin > 3) ou par isolement (nombre de voisins <2)
     \item Une cellule morte nait avec exactement 3 voisins
 \end{enumerate}
-%\paragraph{}
-
-%Le jeu de la vie (jdlv ou game of life) est un automate cellulaire évoluant sur une grille \cite{izhikevich2015game} (de taille théoriquement infinie) 
-%composée de cases carrées appelées cellules qui ont un état binaire (1 pour vivante et 0 pour morte). 
-%Les cellules évoluent dans le temps en fonction de leur voisinage (chaque cellule a 8 cellules voisines), 
-%ce qui modifie la grille à chaque étape d'évolution (appelée génération).Si une cellule vivante est entouré de 2 ou 3 cellules vivantes, 
-%elle reste vivante sinon elle meurt. Si une cellule non vivante est entourée de 3 cellules vivantes, elle devient vivante.
-
-
-%\begin{figure}[H]
-%\centering
-%\begin{minipage}{0.45\textwidth}
-%    \centering
-%    \includegraphics[width=0.4\textwidth]{images/cellule1.png}
-%\end{minipage}
-%\hspace{1cm}
-%\begin{minipage}{0.45\textwidth}
-    
-%    \raggedright
-%    une cellule et ses 8  voisines.
-%    \begin{itemize}
-%        \item 3 voisins → naissance dans une case vide
- %       \item 0, 1, 4, 5, 6, 7, 8 voisins → mort
- %       \item 2 ou 3 voisins → survie ou naissance
- %   \end{itemize}
-    
-%\end{minipage}
-%\end{figure}
 
 Exemple:
 
@@ -177,19 +149,6 @@ de cet automate cellulaire, en s'articulant autour de trois problematiques fonda
 Enfin, nous nous interrogerons  sur l'extention du modèle  à d'autres types voisinages(comme celui de margolus) et règles d'évolution pour simuler des systèmes dynamiques plus variés.
 
 
-
-%\begin{enumerate}
- %   \item Automate Cellulaire genérique
- %   \item Extention aux voisinages de Margolus
-%    \item Optimisation avec Hashlife
-%\end{enumerate}
-%\subsection{Automate Cellulaire genérique}
-
-%\subsection{Extention aux voisinages de Margolus}
-
-   
-
-%\subsection{Optimisation avec Hashlife}
 
 \section{Structure du projet}
 
@@ -330,7 +289,7 @@ Enfin, nous nous interrogerons  sur l'extention du modèle  à d'autres types vo
     Notre grille est un tableau de tableau possèdant des éléments de type \textbf{Element}.
     La ligne 5, on recupère les anciens étas du bloc 2x2 qu'on stocke dans etats avec la methode getEtat defini dans la classe Element.
     La ligne 11 on initialisela variable vivant a 0 et a partir de la ligne 12, a l'aide d'une boucle, on recupere le nombre  d'elements vivants du bloc 2x2 recuperer a l'aide de la variable etat
-    La ligne 16 la variable nouveauxEtats recupere les nouveaux etats des cellules du bloc 2x2 apres application de la methode appliquerReglesMargolus \ref{algoNouveauxEtats}, defini comme suit dans 
+    La ligne 16 la variable nouveauxEtats recupere les nouveaux etats des cellules du bloc 2x2 apres application de la methode appliquerReglesMargolus \ref{algoNouveauxEtats}.
     A la ligne 17, on applique la methode nvEtat \ref{algoNvEtats} a la grille, a la cellule defini par les coordonnées i,j et ses nouveaux etats.
     Aux lignes 20, 21,22,nous remplaçons la grille de notre objet par \textit{copyGrille} , on alterne la grille et on met a jour le nombre de cellule vivante dans la grille.
 
