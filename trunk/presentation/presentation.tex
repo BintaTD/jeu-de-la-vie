@@ -84,14 +84,28 @@
 
         \section{Architecture Générale}
         \begin{frame}
-
+            Nous avons donc organisé notre code dans différents paquetages que la Figure \ref{archiPackage} modélise.
             \frametitle{Architecture du code}
             \begin{figure}[h!] 
                 \centering
                 \includegraphics[width=1\textwidth]{images/diagrammePaquage.jpeg}
-                \caption{\label{archiCodeMVCConway} Architecture de l'affichage du jeu} 
+                \caption{\label{archiPackage} Architecture des paquetages du jeu}  
             \end{figure}
-              
+        \end{frame}
+
+        \begin{frame}
+            \begin{block}{Package}
+            \begin{enumerate}
+                \item Package Game 
+                \item Package affichage 
+                \item Package util 
+                \item Package Element 
+                \item Package play 
+                \item Package Test 
+                \item Rules
+            \end{enumerate}
+        \end{block}
+
         \end{frame}
 
         
@@ -100,7 +114,15 @@
         \begin{frame}
 
             \frametitle{Conception}
-            
+            Notre projet  sur le jeu de la vie poursuit 3 principaux objectifs.
+            \begin{enumerate}
+                \item Implementation d'une version naive
+                   
+                \item Extention aux voisinages de Margolus
+                   
+                \item Optimisation via Hashlife
+                    
+            \end{enumerate}
            
         \end{frame}
 

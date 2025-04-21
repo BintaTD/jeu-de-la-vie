@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2024.3.18)  18 APR 2025 23:31
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2024.3.18)  21 APR 2025 08:21
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -958,10 +958,10 @@ Overfull \vbox (1.72502pt too high) detected at line 52
 ] [3
 
 ]
-<images/diagrammePaquage.jpeg, id=179, 724.7075pt x 404.51125pt>
+<images/diagrammePaquage.jpeg, id=180, 724.7075pt x 404.51125pt>
 File: images/diagrammePaquage.jpeg Graphic file (type jpg)
 <use images/diagrammePaquage.jpeg>
-Package pdftex.def Info: images/diagrammePaquage.jpeg  used on input line 95.
+Package pdftex.def Info: images/diagrammePaquage.jpeg  used on input line 94.
 (pdftex.def)             Requested size: 307.28987pt x 171.52306pt.
  [4
 
@@ -971,6 +971,8 @@ Package pdftex.def Info: images/diagrammePaquage.jpeg  used on input line 95.
 
 ]
 [7
+
+] [8
 
 ]
 \tf@nav=\write6
@@ -983,40 +985,31 @@ Package pdftex.def Info: images/diagrammePaquage.jpeg  used on input line 95.
 \openout8 = `presentation.snm'.
 
  (./presentation.aux)
-
-Package rerunfilecheck Warning: File `presentation.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `presentation.out':
-(rerunfilecheck)             Before: B99CFD0A3ACC4567561CBDA5B4D7520F;532
-(rerunfilecheck)             After:  38684700213976D7996CE044331D56FC;621.
+Package rerunfilecheck Info: File `presentation.out' has not changed.
+(rerunfilecheck)             Checksum: 38684700213976D7996CE044331D56FC;621.
  ) 
 Here is how much of TeX's memory you used:
- 25022 strings out of 478287
- 477789 string characters out of 5849289
- 749809 words of memory out of 5000000
- 42718 multiletter control sequences out of 15000+600000
+ 25029 strings out of 478287
+ 478080 string characters out of 5849289
+ 749777 words of memory out of 5000000
+ 42724 multiletter control sequences out of 15000+600000
  477557 words of font info for 40 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  128i,14n,122p,418b,875s stack positions out of 5000i,500n,10000p,200000b,80000s
-pdfTeX warning (dest): name{Navigation8} has been referenced but does not exi
-st, replaced by a fixed one
-
- </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/ec/ecss1440.
-600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/ec/ecs
-s1095.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/
-ec/ecss0800.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jkn
-appen/ec/ecss0600.600pk>{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-t1.
-enc} </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/ec/ecss1
-200.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/ec
-/ecsx1440.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jknap
-pen/ec/ecsx2488.600pk></usr/share/texmf/fonts/type1/public/cm-super/sfss1000.pf
-b>
-Output written on presentation.pdf (7 pages, 113924 bytes).
+ </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/ec/ecss144
+0.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/ec/e
+css1095.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jknappe
+n/ec/ecss0800.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/j
+knappen/ec/ecss0600.600pk>{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-t
+1.enc} </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/ec/ecs
+s1200.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jknappen/
+ec/ecsx1440.600pk> </home/diallo2313/.texlive2021/texmf-var/fonts/pk/ljfour/jkn
+appen/ec/ecsx2488.600pk></usr/share/texmf/fonts/type1/public/cm-super/sfss1000.
+pfb>
+Output written on presentation.pdf (8 pages, 121467 bytes).
 PDF statistics:
- 439 PDF objects out of 1000 (max. 8388607)
- 268 compressed objects within 3 object streams
- 22 named destinations out of 1000 (max. 500000)
- 243 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 489 PDF objects out of 1000 (max. 8388607)
+ 299 compressed objects within 3 object streams
+ 23 named destinations out of 1000 (max. 500000)
+ 285 words of extra memory for PDF output out of 10000 (max. 10000000)
 
