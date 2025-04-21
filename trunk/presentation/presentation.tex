@@ -1,0 +1,132 @@
+\documentclass{beamer}
+\usepackage[french]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{listings} 
+\usetheme{Warsaw}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}[frame number]
+
+
+
+
+
+
+
+
+\begin{document}
+
+    
+    
+    %\includegraphics[width=4cm]{images/logo.png}
+    %\institute{Université Caen Normandie }
+    
+    \setbeamerfont{title}{size=\Huge,series=\bfseries}
+    \setbeamerfont{author}{size=\Large}
+    \setbeamerfont{institute}{size=\large,shape=\itshape}
+    \setbeamerfont{date}{size=\small}
+    
+    \titlegraphic{\includegraphics[width=3cm]{images/logo.png}}
+    \begin{frame}
+        \centering
+        \includegraphics[width=4cm]{images/logo.png}  
+        \vspace{1cm}
+        
+        {\Huge \textbf{Jeu De La Vie}}  
+        
+        \vspace{1cm}
+        
+        {\Large \textbf{Carlos Basse, Fatoumata Binta Diallo et Kilyan Donneger}}  
+        
+        \vspace{0.5cm}
+        
+        {\large Université Caen Normandie}  
+        
+        \vspace{0.5cm}
+        
+        {\small \today}  
+        
+        \vspace{1cm}
+        
+        
+    \end{frame}
+
+        \begin{frame}
+           
+            \tableofcontents
+        
+        \end{frame}
+
+        \section{Introduction}
+        \begin{frame}
+
+            \frametitle{Introduction}
+            \begin{block}{Présentation}
+            Le jeu de la vie de Conway, crée par John Horton Conway (1970), est un automate cellulaire oû des cellules naissent, vivent, ou meurent selon des règles simples.
+            \end{block}
+            \begin{block}{Principe}
+                \begin{enumerate}
+                    \item Grille de taille infinie
+                    \item Évolution basé sur le voisinage
+                    \item Regles simples
+                \end{enumerate}
+            \end{block}
+
+            \begin{block}{Objectif}
+                \begin{enumerate}
+                    \item Implementation naîve
+                    \item Extention aux voisinage de margolus
+                    \item Optimisation avec Hashlife
+                \end{enumerate}
+            \end{block}
+
+        \end{frame}
+
+        \section{Architecture Générale}
+        \begin{frame}
+
+            \frametitle{Architecture du code}
+            \begin{figure}[h!] 
+                \centering
+                \includegraphics[width=1\textwidth]{images/diagrammePaquage.jpeg}
+                \caption{\label{archiCodeMVCConway} Architecture de l'affichage du jeu} 
+            \end{figure}
+              
+        \end{frame}
+
+        
+
+        \section{Conception}
+        \begin{frame}
+
+            \frametitle{Conception}
+            
+           
+        \end{frame}
+
+        
+        
+
+       
+
+        \section{Résultat et Rendu Visuel}
+        \begin{frame}
+
+            \frametitle{Résulats}
+            
+            
+        
+            
+        \end{frame}
+
+        
+
+        \section{Conclusion}
+        \begin{frame}
+
+            \frametitle{Conclusion}
+            
+        \end{frame}
+
+        
+\end{document}
