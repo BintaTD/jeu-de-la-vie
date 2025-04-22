@@ -82,6 +82,27 @@
 
         \end{frame}
 
+        \section{Pourquoi ce projet ?}
+        \begin{frame}
+
+            \frametitle{Pourquoi ?}
+            Nous avons choisi ce projet car :
+            \begin{itemize}
+                \item Célebre et formateur
+                   
+                \item Approfondissement des bases
+                   
+                \item Variantes qui poussent au challenge
+                    
+            \end{itemize}
+
+            \begin{block}{en Outre}
+                Ce projet nous a fait decouvrir de nouvelles variantes de simulations 
+                et nous a permis de construire une architecture MVC complète
+            \end{block}
+
+        \end{frame}
+
         \section{Architecture Générale}
         \begin{frame}
             Nous avons donc organisé notre code dans différents paquetages que la Figure \ref{archiPackage} modélise.
@@ -135,19 +156,25 @@
 
         \end{frame}
 
-        
+        \section{Hashlife}
         \begin{frame}
 
-            \begin{block}{Règles de Margolus}
+            \frametitle{Hashlife}
+            L'algorithme Hashlife est une variante qui utilise des \textit{quadtree} (des arbres à quatre branches) ce qui permet
+            \begin{block}{Hashlife}
                 \begin{enumerate}
-                    \item Grille en bloc 2x2
-                    \item Recuperation des états
-                    \item Application des règles d'évolution via une méthode dédiée
-                    \item Mise à jour de la grille avec les nouveaux états
+                \item Un calcul plus rapide
+                   
+                \item Une meilleure navigation dans la grille 
+                   
+                \item Une economie de performences pour les plus petites machines
+                    
                 \end{enumerate}
             \end{block}
-
         \end{frame}
+
+
+        
 
        
 
@@ -155,7 +182,15 @@
         \begin{frame}
 
             \frametitle{Résulats}
-            
+            Ce projet du jeu de la vie nous a permis de fournir un code où
+            \begin{block}{Nous avons implémentés :}
+                \begin{itemize}
+                    \item Le jeu Original (Algorithme naïf)
+                    \item Une structure MVC fiable 
+                    \item La variante Margolus et 
+                    \item Hashlife en partie
+                \end{itemize}
+            \end{block}
             
         
             
