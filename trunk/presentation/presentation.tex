@@ -57,31 +57,6 @@
         
         \end{frame}
 
-        \section{Introduction}
-        \begin{frame}
-
-            \frametitle{Introduction}
-            \begin{block}{Présentation}
-            Le jeu de la vie de Conway, crée par John Horton Conway (1970), est un automate cellulaire oû des cellules naissent, vivent, ou meurent selon des règles simples.
-            \end{block}
-            \begin{block}{Principe}
-                \begin{enumerate}
-                    \item Grille de taille infinie
-                    \item Évolution basé sur le voisinage
-                    \item Regles simples
-                \end{enumerate}
-            \end{block}
-
-            \begin{block}{Objectif}
-                \begin{enumerate}
-                    \item Implementation naîve
-                    \item Extention aux voisinage de margolus
-                    \item Optimisation avec Hashlife
-                \end{enumerate}
-            \end{block}
-
-        \end{frame}
-
         \section{Pourquoi ce projet ?}
         \begin{frame}
 
@@ -102,39 +77,56 @@
             \end{block}
 
         \end{frame}
-
-        \section{Architecture Générale}
-        \begin{frame}
-            Nous avons donc organisé notre code dans différents paquetages que la Figure \ref{archiPackage} modélise.
-            \frametitle{Architecture du code}
-            \begin{figure}[h!] 
-                \centering
-                \includegraphics[width=1\textwidth]{images/diagrammePaquage.jpeg}
-                \caption{\label{archiPackage} Architecture des paquetages du jeu}  
-            \end{figure}
-        \end{frame}
-
-        \begin{frame}
-            \begin{block}{Package}
-            \begin{enumerate}
-                \item Package Game 
-                \item Package affichage 
-                \item Package util 
-                \item Package Element 
-                \item Package play 
-                \item Package Test 
-                \item Rules
-            \end{enumerate}
-            \end{block}
-
-        \end{frame}
-
         
 
-        \section{Conception}
+        \section{Jeu de la vie}
+        \begin{frame}
+            \frametitle{Présentation du jeu de la vie}
+            Le jeu de la jeu de la vie a été inventé par John Horton Conway vers 1970.
+
+            C'est un automate cellulaire où des cellules naissent et meurent en fonction de leur voisinage.
+
+            \begin{block}{Régle}
+                \begin{itemize}
+                    \item Cellule vivante \textbf{et} 3 voisins vivants => naissance à l'étape suivante
+                    \item Cellule avec 2 voisins vivants => garde son état actuel à l'état suivant 
+                    \item Cellule avec moins de 2 \textbf{ou} plus de 3 voisins vivants => décès à l'étape suivante 
+                \end{itemize}
+            \end{block}
+        \end{frame}
+
+        \begin{frame}
+            \frametitle{Exemple}
+
+            \begin{figure}[H]
+                \begin{minipage}{0.25\textwidth}
+                   \centering
+                    \includegraphics[width=0.75\linewidth]{images/cellule1.png}
+                    \caption{Décès de la case centrale}
+                 \end{minipage}
+                \hfill
+                 \begin{minipage}{0.25\textwidth}
+                     \centering
+                     \includegraphics[width=0.75\linewidth]{images/cellule3.png}
+                     \caption{Naissance de la case centrale}
+                 \end{minipage}
+                 \hfill
+                 \begin{minipage}{0.25\textwidth}
+                     \centering
+                     \includegraphics[width=0.75\linewidth]{images/cellule4.png}
+                     \caption{Aucun changement pour la case centrale}
+                 \end{minipage}
+             \end{figure}
+        \end{frame}
+
+
+
+        \section{Variantes}
         \begin{frame}
 
-            \frametitle{Conception}
+            \frametitle{Voisinage de Margolus}
+            % revoir le contenue de cette slide 
+
             Notre projet  sur le jeu de la vie poursuit 3 principaux objectifs.
             \begin{enumerate}
                 \item Implementation d'une version naive
@@ -156,7 +148,6 @@
 
         \end{frame}
 
-        \section{Hashlife}
         \begin{frame}
 
             \frametitle{Hashlife}
@@ -173,11 +164,29 @@
             \end{block}
         \end{frame}
 
+        \section{Affichage graphique}
+        \begin{frame}{Affichage}
 
-        
+            Utilisations de l'architecture MVC (Modèle, Vue, Contrôleur)
+
+            \begin{itemize}
+                \item Modèle : Jeu de la vie 
+                \item Vue : fenêtre graphique
+                \item Contôleur : lancement du coup
+            \end{itemize}
+            
+        \end{frame}
+
+        \begin{frame}{Affichage - Architecture}
+            \begin{figure}
+                \centering
+                \includegraphics[width=1\linewidth]{images/diagrammeMVC.jpeg}
+                \caption{\label{figArchiMvc}Structure de l'architecture}
+            \end{figure}
+
+        \end{frame}
 
        
-
         \section{Résultat et Rendu Visuel}
         \begin{frame}
 
@@ -192,17 +201,35 @@
                 \end{itemize}
             \end{block}
             
-        
-            
-        \end{frame}
-
-        
+        \end{frame}  
 
         \section{Conclusion}
         \begin{frame}
 
-            \frametitle{Conclusion}
+            \frametitle{Conclusion - Approfondissement}
+
+            Implémenter une application d'analyse de jeu de la vie.
             
+            \begin{itemize}
+                \item Informations sur les formes stables
+                \item Nombre de coups avant l'apparition de ces derniers
+                \item Anayle de diffèrentes situations de départs 
+            \end{itemize}
+            
+        \end{frame}
+
+        \begin{frame}
+            \frametitle{Conclusion}
+
+            Ce projet nous a permis : 
+
+            \begin{itemize}
+                \item d'apprendre à travailler en groupe
+                \item de construire une architecture d'application fonctionnel
+                \item de répondre à un cahier des charges 
+                \item résoudre des problèmes
+            \end{itemize}
+
         \end{frame}
 
         
