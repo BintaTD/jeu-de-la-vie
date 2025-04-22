@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2024.3.15)  22 APR 2025 12:13
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2024.3.18)  22 APR 2025 20:50
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -684,9 +684,9 @@ LaTeX Info: Redefining \textlatin on input line 3967.
 (/usr/share/texlive/texmf-dist/tex/generic/babel-french/french.ldf
 Language: french 2021/07/20 v3.5m French support from the babel system
 Package babel Info: Hyphen rules for 'acadian' set to \l@french
-(babel)             (\language63). Reported on input line 91.
+(babel)             (\language14). Reported on input line 91.
 Package babel Info: Hyphen rules for 'canadien' set to \l@french
-(babel)             (\language63). Reported on input line 92.
+(babel)             (\language14). Reported on input line 92.
 \FB@nonchar=\count331
 Package babel Info: Making : an active character on input line 430.
 Package babel Info: Making ; an active character on input line 431.
@@ -1052,7 +1052,7 @@ appen/ec/ecss1200.600pk> </home/donnege231/.texlive2021/texmf-var/fonts/pk/ljfo
 ur/jknappen/ec/ecsx1440.600pk> </home/donnege231/.texlive2021/texmf-var/fonts/p
 k/ljfour/jknappen/ec/ecsx2488.600pk></usr/share/texmf/fonts/type1/public/cm-sup
 er/sfss1000.pfb>
-Output written on presentation.pdf (12 pages, 171744 bytes).
+Output written on presentation.pdf (12 pages, 171731 bytes).
 PDF statistics:
  657 PDF objects out of 1000 (max. 8388607)
  416 compressed objects within 5 object streams
