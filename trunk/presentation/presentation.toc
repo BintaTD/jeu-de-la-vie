@@ -2,6 +2,6 @@
 \beamer@sectionintoc {1}{Pourquoi ce projet ?}{3}{0}{1}
 \beamer@sectionintoc {2}{Jeu de la vie}{4}{0}{2}
 \beamer@sectionintoc {3}{Variantes}{6}{0}{3}
-\beamer@sectionintoc {4}{Affichage graphique}{8}{0}{4}
-\beamer@sectionintoc {5}{Résultat et Rendu Visuel}{10}{0}{5}
-\beamer@sectionintoc {6}{Conclusion}{11}{0}{6}
+\beamer@sectionintoc {4}{Affichage graphique}{9}{0}{4}
+\beamer@sectionintoc {5}{Résultat et Rendu Visuel}{11}{0}{5}
+\beamer@sectionintoc {6}{Conclusion}{12}{0}{6}

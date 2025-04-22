@@ -3,6 +3,8 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{listings} 
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{\arabic{figure}}
 \usetheme{Warsaw}
 \setbeamertemplate{headline}{}
 \setbeamertemplate{footline}[frame number]
@@ -46,7 +48,7 @@
         
         {\small \today}  
         
-        \vspace{1cm}
+        
         
         
     \end{frame}
@@ -102,19 +104,19 @@
                 \begin{minipage}{0.25\textwidth}
                    \centering
                     \includegraphics[width=0.75\linewidth]{images/cellule1.png}
-                    \caption{Décès de la case centrale}
+                    \caption{\thefigure \vspace{0.1pt} Décès de la case centrale }
                  \end{minipage}
                 \hfill
                  \begin{minipage}{0.25\textwidth}
                      \centering
                      \includegraphics[width=0.75\linewidth]{images/cellule3.png}
-                     \caption{Naissance de la case centrale}
+                     \caption{\thefigure \vspace{0.1pt} Naissance de la case centrale}
                  \end{minipage}
                  \hfill
                  \begin{minipage}{0.25\textwidth}
                      \centering
                      \includegraphics[width=0.75\linewidth]{images/cellule4.png}
-                     \caption{Aucun changement pour la case centrale}
+                     \caption{\thefigure \vspace{0.1pt} Aucun changement pour la case centrale}
                  \end{minipage}
              \end{figure}
         \end{frame}
@@ -125,27 +127,45 @@
         \begin{frame}
 
             \frametitle{Voisinage de Margolus}
-            % revoir le contenue de cette slide 
-
-            Notre projet  sur le jeu de la vie poursuit 3 principaux objectifs.
-            \begin{enumerate}
-                \item Implementation d'une version naive
-                   
-                \item Extention aux voisinages de Margolus
-                   
-                \item Optimisation via Hashlife
-                    
-            \end{enumerate}
-
+            
             \begin{block}{Margolus}
+            l'une des variantes du jeu a été de l'etendre aux voisinages de margolus.
+            Cela consiste à  diviser la grille en des blocs de $2\times2$et d'appliquer nos règles et d'alterner la grille.
+            \end{block}
+            
+            \begin{block}{Règles de Margolus}
                 \begin{enumerate}
-                    \item Grille en bloc 2x2
-                    \item Recuperation des états
-                    \item Application des règles d'évolution via une méthode dédiée
-                    \item Mise à jour de la grille avec les nouveaux états
+                    \item 1 ou 0 cellules vivante dans le bloc , la cellule meurt
+                    \item 3 cellules vivantes, naissance d'une cellule
+                    \item 4 cellules vivantes, mort de deux cellules choisit aléatoirement
+                    \item 2 cellules vivantes, des cellules naissent ou meurent en fonction de leur voisine
                 \end{enumerate}
             \end{block}
 
+        \end{frame}
+
+        \begin{frame}
+            \frametitle{Exemple}
+
+            \begin{figure}[H]
+                \begin{minipage}{0.3\textwidth}
+                   \centering
+                    \includegraphics[width=0.75\linewidth]{images/jdlv.png}
+                    \caption{\thefigure \vspace{0.1pt} Grille 20x20 avec 200 cellules vivantes}
+                 \end{minipage}
+                \hfill
+                 \begin{minipage}{0.3\textwidth}
+                     \centering
+                     \includegraphics[width=0.75\linewidth]{images/conway.png}
+                     \caption{\thefigure \vspace{0.1pt} Règles classique après 5 coups}
+                 \end{minipage}
+                 \hfill
+                 \begin{minipage}{0.3\textwidth}
+                     \centering
+                     \includegraphics[width=0.75\linewidth]{images/margolus.png}
+                     \caption{\thefigure \vspace{0.1pt} Règles de margolus après 5 coups}
+                 \end{minipage}
+             \end{figure}
         \end{frame}
 
         \begin{frame}
@@ -224,10 +244,10 @@
             Ce projet nous a permis : 
 
             \begin{itemize}
-                \item d'apprendre à travailler en groupe
-                \item de construire une architecture d'application fonctionnel
-                \item de répondre à un cahier des charges 
-                \item résoudre des problèmes
+                \item D'apprendre à travailler en groupe
+                \item De construire une architecture d'application fonctionnel
+                \item De répondre à un cahier des charges 
+                \item Résoudre des problèmes
             \end{itemize}
 
         \end{frame}
